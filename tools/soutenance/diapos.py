@@ -598,27 +598,32 @@ b = bandeau(s, 6.25, "Moindre privilège : tout nouveau compte est Lecteur · se
 anime(s, [pic] + blocs + [b])
 
 # ---------------------------------------------------------------- 16. Démonstration
-s = slide("Démonstration en direct : le parcours d'un document", 4, "demo", presente=True)
+s = slide("Démonstration", 4, "demo", presente=True)
+parcours = [("Parcours 1 · un document", "Rita, rédactrice → Victor, validateur",
+             [("file-text", "Dépôt pour\nvérification"), ("circle-check", "Validation\npar le validateur"), ("history", "Trace dans\nle journal d'audit")]),
+            ("Parcours 2 · un courrier arrivé", "Camille, agent du courrier",
+             [("mail", "Enregistrement\nsans ouvrir le pli"), ("file-text", "Numéro ARR-2026-…\net récépissé PDF"), ("history", "Remise tracée\ndans le journal")])]
+blocs = []
+for r, (titre_p, qui, etapes) in enumerate(parcours):
+    y = 1.6 + r * 2.2
+    g = groupe(s)
+    rect(g, 0.6, y, 12.2, 1.95, fill=MIST, shape=MSO_SHAPE.ROUNDED_RECTANGLE, rayon=0.06)
+    rect(g, 0.6, y, 0.1, 1.95, fill=GOLD)
+    text(g, 0.95, y + 0.35, 3.4, 0.5, titre_p, size=19, bold=True, color=NAVY)
+    text(g, 0.95, y + 0.95, 3.4, 0.6, qui, size=14, color=GREY)
+    for i, (ic, l) in enumerate(etapes):
+        x = 4.75 + i * 2.85
+        pastille(g, x + 0.55, y + 0.2, 0.85, ic, fond=GOLD if i == 2 else NAVY)
+        text(g, x - 0.15, y + 1.1, 2.3, 0.8, l.split("\n"), size=13, bold=True, color=NAVY, align=PP_ALIGN.CENTER)
+        if i < 2:
+            rect(g, x + 2.17, y + 0.47, 0.45, 0.32, fill=GOLD, shape=MSO_SHAPE.RIGHT_ARROW)
+    blocs.append(g)
 g = groupe(s)
-etapes = [("file-text", "Dépôt"), ("circle-check", "Validation"), ("pen-tool", "Signature DG"), ("archive", "Archivage"), ("mail", "Courrier"), ("history", "Journal")]
-for i, (ic, l) in enumerate(etapes):
-    x = 0.75 + i * 2.05
-    pastille(g, x + 0.35, 1.65, 1.0, ic, fond=GOLD if i == 5 else NAVY)
-    text(g, x - 0.1, 2.75, 1.9, 0.4, f"{i + 1}. {l}", size=15, bold=True, color=NAVY, align=PP_ALIGN.CENTER)
-    if i < 5:
-        rect(g, x + 1.55, 2.0, 0.4, 0.3, fill=GOLD, shape=MSO_SHAPE.RIGHT_ARROW)
-t = [tuile(s, 0.6, 3.45, 3.95, 3.35, "eye-off", "Ce qu'on prouve", "Un lecteur ne voit pas un document confidentiel d'un autre département\nSans code TOTP, aucune donnée\nL'archivé n'est plus modifiable", size=15),
-     tuile(s, 4.72, 3.45, 3.95, 3.35, "qr-code", "Authenticité", "Le PDF signé porte un QR code\nPage publique /verifier : fichier reconnu ou refusé\nContenu jamais divulgué", size=15),
-     tuile(s, 8.84, 3.45, 3.95, 3.35, "history", "Traçabilité", "Courrier arrivé numéroté, scanné, remis\nDécharge de réception au départ\nJournal consultable, non modifiable", size=15)]
-anime(s, [g] + t)
-
-# ---------------------------------------------------------------- 17. Courrier et multi-organisation
-s = slide("Courrier physique et multi-organisation", 4, "courrier", presente=True)
-t = [tuile(s, 0.6, 1.65, 3.95, 4.15, "mail", "Courrier arrivée", "Enregistré sans ouvrir le pli\nNuméro ARR-2026-000123\nRécépissé PDF, numérisation, remise avec accusé\nPlis personnels jamais scannés", size=15),
-     tuile(s, 4.72, 1.65, 3.95, 4.15, "send", "Courrier départ", "Demande depuis un document validé\nNuméro DEP-…, bordereau, relances\nAccusé prouvé par une décharge\nAucune destruction automatique", size=15),
-     tuile(s, 8.84, 1.65, 3.95, 4.15, "building-2", "Multi-organisation", "Un code, deux organisations\nSolaris · Agence API\nCloisonnement posé par la base\nIdentité visuelle par configuration", size=15)]
-b = bandeau(s, 6.1, "Validé : 36 migrations rejouées sans erreur · 169 + 15 tests SQL · parcours automatisé de 42 contrôles", fond=GREENL, couleur=GREEN, nom_icone="circle-check", size=16, h=0.7)
-anime(s, t + [b])
+rect(g, 6.27, 3.6, 0.8, 0.36, fill=GOLD, shape=MSO_SHAPE.ROUNDED_RECTANGLE, rayon=0.5)
+text(g, 6.27, 3.6, 0.8, 0.36, "ou", size=14, bold=True, color=WHITE, align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
+blocs.insert(1, g)
+blocs.append(bandeau(s, 6.1, "En direct : connexion avec double authentification · référence et statut posés par la base · chaque action inscrite au journal", nom_icone="scan-eye", size=15, h=0.65))
+anime(s, blocs)
 
 # ================================================================ Partie 5
 intercalaire(5, "Synthèse et conclusion", "Ce que le projet coûte, ce qui a été vérifié,\net ce qu'il reste à faire.", "flag", "div5")
