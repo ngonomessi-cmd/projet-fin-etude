@@ -221,12 +221,17 @@ Le stage a nourri un projet entrepreneurial. Je suis **cofondateur de RECERT**, 
 qui intervient dans le recrutement, les certifications et formations, le développement d'applications et
 de plateformes, et l'audit de sécurité et des systèmes.
 
-Fort de l'expérience acquise sur la plateforme d'ARCHIA365, j'ai développé pour RECERT **ma propre
-plateforme d'entraînement aux certifications**, un **site web** et une **application mobile** couplée à
-la plateforme, actuellement en test fermé sur Google Play.
+Fort de l'expérience acquise sur la plateforme d'ARCHIA365, j'ai développé pour RECERT trois outils
+complémentaires :
 
-Contrairement à un outil centré sur un seul éditeur, la plateforme RECERT couvre les quatre grands
-écosystèmes du cloud et des logiciels d'entreprise :
+| Outil | Rôle |
+|---|---|
+| **Site web de RECERT** | Présentation de l'entreprise et de ses services |
+| **Plateforme d'entraînement aux certifications** | Prolongement du site : entraînement aux examens et suivi de la progression |
+| **Application mobile** | Rédaction de CV et de lettres de motivation, orientation dans les choix de carrière ; en test fermé sur Google Play |
+
+La plateforme d'entraînement couvre les quatre grands écosystèmes du cloud et des logiciels
+d'entreprise :
 
 | Indicateur | Valeur actuelle |
 |---|---|
@@ -234,8 +239,8 @@ Contrairement à un outil centré sur un seul éditeur, la plateforme RECERT cou
 | Certifications proposées | 26 |
 | Questions d'entraînement | Plus de 4 100 |
 
-Pour servir ce catalogue sur ordinateur comme sur téléphone, j'ai fait le choix d'une architecture
-moderne, pensée dès le départ pour le web et le mobile :
+Pour servir ce catalogue sur ordinateur comme sur téléphone, directement dans le navigateur, j'ai fait
+le choix d'une architecture moderne :
 
 ![Architecture de la plateforme RECERT](docs/figures/stage-architecture.png)
 
@@ -259,11 +264,11 @@ du Cameroun** : une mission de diagnostic a été validée et doit se tenir en f
 
 | Bloc du titre ISRC | Ce que le stage m'a apporté |
 |---|---|
-| Concevoir une infrastructure sécurisée | Plan de classification adapté à une petite structure ; architecture web et mobile pour RECERT (26 certifications, plus de 4 100 questions) |
+| Concevoir une infrastructure sécurisée | Plan de classification adapté à une petite structure ; architecture de la plateforme d'entraînement RECERT (26 certifications, plus de 4 100 questions) |
 | Déployer l'infrastructure | Administration d'un tenant Microsoft 365 et de SharePoint ; déploiement continu avec GitHub et Vercel |
 | Sécuriser | Étiquettes de sensibilité et politiques Purview ; sécurité au niveau de la base (RLS) ; SC-900 |
 | Manager la performance | Recette de la plateforme d'ARCHIA365 et retours utilisateurs ; suivi de l'usage des étiquettes |
-| Gérer les nouveaux projets | Création de RECERT, application mobile, préparation du diagnostic pour la Cour suprême du Cameroun |
+| Gérer les nouveaux projets | Création de RECERT : site, plateforme d'entraînement et application mobile d'aide à l'emploi ; préparation du diagnostic pour la Cour suprême du Cameroun |
 
 Ce stage m'a permis de passer de la théorie des certifications à la pratique : administrer un
 environnement Microsoft 365 réel, protéger des données avec Purview et contribuer à la qualité d'une

@@ -6,7 +6,7 @@ from flux import Flux
 
 def architecture():
     d = Flux(1120, 410)
-    d.boite(20, 60, 230, 74, "Apprenant", "navigateur web ou\napplication mobile", fond=C["gris_pale"], bord=C["gris"])
+    d.boite(20, 60, 230, 74, "Apprenant", "navigateur web\n(ordinateur ou téléphone)", fond=C["gris_pale"], bord=C["gris"])
     d.boite(20, 230, 230, 74, "Formateur / administrateur", "gestion des questions,\ndes examens et des comptes", fond=C["gris_pale"], bord=C["gris"])
     d.fond.append(f'<rect x="340" y="30" width="320" height="330" rx="8" fill="{C["bleu_pale"]}" stroke="{C["bleu"]}" stroke-width="1.4"/>')
     d.texte(500, 56, "Application Next.js / React", 16, C["marine"], gras=True)
