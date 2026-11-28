@@ -23,10 +23,12 @@ Un plan de gestion de crise cyber est formalisé, couvrant :
 
 - la **cellule de crise** (RSSI, DSI, Direction Générale, MOM-TECH, communication) et son mode
   d'activation ;
-- les **scénarios de crise** prioritaires pour un établissement bancaire : rançongiciel, fuite de données
-  clients, indisponibilité des moyens de paiement, fraude massive ;
-- la **procédure de notification** réglementaire (CNIL sous 72h en cas de violation de données, ACPR
-  pour tout incident majeur affectant les services bancaires) ;
+- les **scénarios de crise** prioritaires pour Solaris : rançongiciel bloquant la prise en charge des
+  déchets, fuite d'informations sur les matières de la plateforme radioactive, perte des registres de
+  traçabilité des déchets dangereux, vol de données de recherche et développement ;
+- la **procédure de notification** réglementaire : CNIL sous 72 h en cas de violation de données
+  personnelles, ANSSI (alerte précoce sous 24 h, notification sous 72 h) au titre de NIS2, autorité de
+  sûreté nucléaire pour tout incident touchant la plateforme radioactive ;
 - des **exercices de crise** semestriels (simulation d'incident) pour tester la procédure en conditions
   réelles.
 
@@ -40,8 +42,9 @@ journalisation mises en place dans les lots précédents :
 ![Architecture du SOC : sources d'événements, Microsoft Sentinel et analystes](../figures/soc.png)
 
 L'exploitation de l'**intelligence artificielle** (analyse comportementale — UEBA) permet de détecter des
-scénarios spécifiques au secteur bancaire : connexions atypiques à des heures inhabituelles,
-enchaînement de transactions suspectes dans SolarisAid, exfiltration massive de documents depuis la GED
+scénarios propres à Solaris : connexions atypiques à des heures inhabituelles, extractions massives de
+données clients dans SolarisAid, consultation inhabituelle des dossiers de la plateforme radioactive,
+exfiltration de documents depuis la GED
 — un axe différenciant porté par le pôle IA & Data de MOM-TECH.
 
 Sentinel est enrichi par des flux de **renseignement sur les menaces** (*threat intelligence*) : les

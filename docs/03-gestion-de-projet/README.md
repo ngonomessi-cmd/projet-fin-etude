@@ -17,7 +17,7 @@ démarche ITIL v4.
 Un **Comité de Pilotage (COPIL)** est institué, réunissant mensuellement :
 
 - côté Solaris : le Directeur des Systèmes d'Information (sponsor), le RSSI, un représentant de la
-  Direction Conformité & Sécurité ;
+  Direction QSE ;
 - côté MOM-TECH : le Chef de projet et les deux responsables de sous-équipe (Architecture Système /
   Réseau & Sécurité).
 
@@ -39,6 +39,6 @@ utilisateurs pilotes.
 |---|---|---|
 | Avancement du planning (% tâches terminées / prévues) | ≥ 95 % à chaque jalon | Hebdomadaire |
 | Taux de constats d'audit traités | 100 % des constats de criticité élevée avant recette | À chaque COPIL |
-| Disponibilité des services pendant la migration | Aucune interruption des moyens de paiement | Continu |
+| Disponibilité des services pendant la migration | Aucun arrêt total d'un service (cahier des charges §2) | Continu |
 | Respect du budget | Écart ≤ 5 % du budget alloué au projet | Mensuel |
 | Incidents de sécurité pendant le déploiement | 0 incident majeur | Continu |

@@ -42,7 +42,7 @@ poste et d'horaires dont un membre de l'équipe aurait besoin.
 | Population | Besoin | Accès retenu | Sécurité |
 |---|---|---|---|
 | Collaborateurs en télétravail | Messagerie, Teams, documents, applications web internes | Microsoft 365 en direct ; applications internes publiées par Entra ID Application Proxy, sans VPN | MFA et accès conditionnel : poste géré par Intune et conforme exigé |
-| Métiers sensibles en télétravail | Accès à SolarisAid | Bureau virtuel VMware Horizon, via la passerelle Horizon en DMZ | MFA ; aucune donnée bancaire stockée sur le poste |
+| Métiers sensibles en télétravail | Accès à SolarisAid | Bureau virtuel VMware Horizon, via la passerelle Horizon en DMZ | MFA ; aucune donnée sensible stockée sur le poste |
 | Nomades (commerciaux, direction) | Accès complet au réseau interne | VPN IPsec FortiClient vers les FortiGate | Certificat machine et MFA ; contrôle de conformité du poste |
 | Administrateurs | Administration des équipements | Bastion PAM uniquement, via le VPN | Entra PIM : droits accordés à la demande et limités dans le temps |
 

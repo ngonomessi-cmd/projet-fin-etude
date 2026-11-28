@@ -22,10 +22,12 @@ cycle d'audit récurrent, conforme à la démarche d'amélioration continue ITIL
 
 ### Contexte
 
-L'audit a révélé que les documents internes sensibles de Solaris (dossiers de crédit, pièces KYC,
-rapports de conformité) sont stockés sur un serveur de fichiers classique, sans classification ni
-traçabilité des accès (constat **C5**). Cette lacune expose l'établissement à un risque de fuite de
-données et à une non-conformité RGPD/secret bancaire.
+L'audit a révélé que les documents sensibles de Solaris (dossiers de la plateforme radioactive,
+bordereaux de suivi des déchets dangereux, contrats avec les établissements de santé, rapports de
+recherche et développement) sont stockés sur un serveur de fichiers classique, sans classification ni
+traçabilité des accès (constat **C5**), et que les obligations de la CNIL ne sont pas tenues (constat
+**C10**). Ces lacunes exposent l'entreprise à une fuite d'informations intéressant la sûreté nucléaire
+ou le secret des affaires, et aux sanctions de la CNIL.
 
 ### Solution retenue : une GED sécurisée réalisée par MOM-TECH
 
@@ -76,8 +78,8 @@ Pourquoi une GED dédiée plutôt qu'un espace SharePoint :
 - **Les règles d'accès sont portées par la base de données** et non par une configuration à maintenir :
   elles se testent, se rejouent et s'auditent ; un défaut de l'interface n'ouvre aucune donnée.
 - **Circuit réglementé de bout en bout** : création, validation, signature, archivage scellé et courrier
-  physique sont intégrés dans un même outil, ce qui répond à l'exigence de traçabilité du secret bancaire
-  et du contrôle ACPR.
+  physique sont intégrés dans un même outil, ce qui répond aux exigences de traçabilité des déchets
+  dangereux, de la sûreté nucléaire et de la CNIL.
 - **Maîtrise des coûts** : aucune licence supplémentaire pour la GED, qui s'appuie sur des composants libres.
 - **Réutilisabilité** : la même plateforme sert plusieurs organisations (cf. chapitre « Lot F (suite) »).
 - SharePoint Online / OneDrive restent disponibles pour la collaboration courante (Lot C), sans porter les
@@ -85,12 +87,15 @@ Pourquoi une GED dédiée plutôt qu'un espace SharePoint :
 
 Contrepartie assumée : MOM-TECH assure l'exploitation et les évolutions de cette plateforme dans le cadre du
 [contrat de maintenance](../08-bilan-financier-recette/contrat-maintenance.md). Son hébergement (cluster de
-virtualisation du [Lot G](lot-g-pra-pca.md) ou cloud) est une décision de la Direction Conformité &
-Sécurité de Solaris.
+virtualisation du [Lot G](lot-g-pra-pca.md) ou cloud) est une décision de la DSI et de la direction QSE de Solaris.
 
 ## Bénéfices attendus
 
-- Protection renforcée des documents bancaires sensibles, conforme RGPD et secret bancaire.
-- Traçabilité complète des accès et des modifications, exploitable en cas de contrôle ACPR.
+- Protection renforcée des documents sensibles des quatre plateformes, conforme au RGPD et au secret des
+  affaires.
+- Traçabilité complète des accès et des modifications, exploitable en cas de contrôle de la CNIL ou de
+  l'autorité de sûreté nucléaire.
+- Durées de conservation appliquées automatiquement (archivage scellé), ce qui comble l'écart RGPD du
+  constat C10.
 - Documents produits directement dans l'outil, donc classés et référencés dès leur création.
 - Réduction du risque d'abus de privilèges administrateur.

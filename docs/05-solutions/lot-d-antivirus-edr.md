@@ -28,6 +28,7 @@ directement au constat **C1** (absence de SOC) traité par ailleurs.
 
 ## Bénéfices attendus
 
-- Détection et réponse centralisées sur l'ensemble du parc (920 postes, ~15 serveurs).
+- Détection et réponse centralisées sur l'ensemble du parc (≈ 980 postes PC et Mac, ≈ 15 serveurs).
 - Réduction du délai moyen de détection d'un incident (MTTD) par la corrélation SIEM.
-- Conformité renforcée avec les exigences ACPR de sécurisation des postes de travail.
+- Conformité renforcée avec les exigences de NIS2 et les recommandations de l'ANSSI sur la sécurisation
+  des postes de travail.

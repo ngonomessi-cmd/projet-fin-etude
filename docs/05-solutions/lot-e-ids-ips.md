@@ -11,7 +11,7 @@ R5 (absence de segmentation/DMZ), C1 (absence de détection) — cf. audits
   en coupure sur l'ensemble des flux inter-VLAN et sur les flux entrants/sortants Internet, sur les deux
   sites.
 - Signatures mises à jour automatiquement (FortiGuard), avec profils de protection renforcés sur le
-  **VLAN 20 (application bancaire SolarisAid)** et la DMZ.
+  **VLAN 20 (métiers sensibles : SolarisAid, Oracle, plateformes)** et la DMZ.
 - Journaux IPS envoyés vers **Microsoft Sentinel** (cf. [SOC](cybersecurity-framework-soc.md)) pour
   corrélation avec les événements EDR et identité.
 - Positionnement complémentaire d'une sonde de détection réseau (NDR) sur le cœur de réseau du siège
@@ -27,5 +27,5 @@ stratégie de détection globale du SOC.
 
 ## Bénéfices attendus
 
-- Blocage en temps réel des tentatives d'intrusion sur les flux bancaires.
+- Blocage en temps réel des tentatives d'intrusion sur les flux des plateformes sensibles.
 - Visibilité consolidée des tentatives d'intrusion au sein du SOC.

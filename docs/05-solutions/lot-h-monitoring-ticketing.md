@@ -1,9 +1,9 @@
 # Lot H — Monitoring et ticketing
 
-## Constat traité
+## Constats traités
 
-S6 (absence d'outil centralisé de gestion des correctifs et de supervision) — cf.
-[audit systèmes](../04-audit-existant/audit-systemes.md).
+S6 (absence d'outil centralisé de gestion des correctifs et de supervision), R8 (lenteurs et saturations
+jamais mesurées) — cf. [audits systèmes et réseau](../04-audit-existant/).
 
 ## Solution proposée
 
@@ -17,6 +17,9 @@ S6 (absence d'outil centralisé de gestion des correctifs et de supervision) —
 - Remontée automatique des alertes critiques (rupture de lien, panne matérielle) vers le SOC
   (cf. [cybersecurity framework et SOC](cybersecurity-framework-soc.md)) pour distinguer un incident
   d'exploitation d'un incident de sécurité.
+- **Mesure des temps de réponse** ressentis par les utilisateurs : sondes PRTG sur l'ouverture de
+  session, SolarisAid et le serveur de fichiers, depuis Paris et depuis Lyon. Elles établissent la
+  situation de départ, puis prouvent le gain de performance demandé au §3.1 du cahier des charges.
 
 ## Justification
 
@@ -27,4 +30,5 @@ l'exploitation par l'équipe interne de Solaris après transfert de compétences
 ## Bénéfices attendus
 
 - Détection proactive des anomalies avant impact utilisateur.
-- Traçabilité complète du traitement des incidents, exploitable pour le reporting ACPR.
+- Traçabilité complète du traitement des incidents, exploitable pour les contrôles de la CNIL et
+  les obligations de notification d'incident de NIS2.

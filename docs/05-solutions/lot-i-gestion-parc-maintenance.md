@@ -2,7 +2,8 @@
 
 ## Constats traités
 
-S7 (absence d'outil de gestion de parc), R6 (équipements hors garantie) — cf.
+S7 (absence d'outil de gestion de parc), R6 (équipements hors garantie), S9 (anciens serveurs de Lyon
+sans rôle connu) — cf.
 [audits systèmes et réseau](../04-audit-existant/).
 
 ## Solution proposée
@@ -15,6 +16,12 @@ S7 (absence d'outil de gestion de parc), R6 (équipements hors garantie) — cf.
   - maintenance corrective (intervention sur incident, SLA par criticité) ;
   - astreinte pour les composants critiques identifiés au PRA/PCA ;
   - reporting mensuel des indicateurs de service (disponibilité, incidents, tickets traités).
+
+- **Traitement des anciens serveurs de Lyon** (constat S9), que personne n'ose débrancher : l'agent
+  d'inventaire et une capture de trafic de deux semaines établissent ce que chaque serveur fait et qui
+  l'utilise. Les données utiles (dont le partage « sauvage ») sont migrées vers SharePoint ou le serveur de
+  fichiers central, les rôles encore utiles sont repris sur le cluster virtualisé, puis chaque serveur est
+  d'abord isolé du réseau pendant deux semaines (test d'arrêt réversible) avant son retrait définitif.
 
 Le détail contractuel (niveaux de service, pénalités, durée) est présenté dans le
 [bilan financier et la recette](../08-bilan-financier-recette/).

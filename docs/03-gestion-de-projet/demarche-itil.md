@@ -29,8 +29,8 @@ sur les seuls processus séquentiels historiques d'ITIL v3.
 
 - **Gestion des changements (Change Enablement)** : chaque intervention en production (migration
   réseau, bascule SolarisAid) est soumise à une procédure de changement documentée, validée en COPIL,
-  avec un plan de retour arrière — directement lié à l'exigence contractuelle de non-interruption des
-  moyens de paiement.
+  avec un plan de retour arrière — directement lié à l'exigence contractuelle de ne jamais arrêter
+  totalement un service.
 - **Gestion de la sécurité de l'information** : intégrée dès la phase de conception (SOC/SIEM, IAM/MFA,
   GED sécurisée), conformément au principe *security by design* porté par MOM-TECH.
 - **Gestion de la continuité des services** : formalisation du PRA/PCA avec RPO/RTO définis par service

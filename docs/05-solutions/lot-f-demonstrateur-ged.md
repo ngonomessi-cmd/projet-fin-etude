@@ -169,8 +169,9 @@ pour la messagerie et les données (compétence C16).
 
 ## 8. Service du courrier physique
 
-Le service du courrier étend la GED au courrier papier, très présent dans un établissement bancaire
-(mises en demeure, courriers de l'autorité de supervision, pièces de dossiers).
+Le service du courrier étend la GED au courrier papier, très présent chez Solaris
+(courriers de l'autorité de sûreté nucléaire et des préfectures, bordereaux de suivi des déchets
+dangereux, contrats signés avec les hôpitaux).
 
 - **Courrier arrivée** : enregistrement sans ouvrir le pli (numéro `ARR-2026-000123`, attribué par la
   base), récépissé PDF, numérisation par scanner ou photos de téléphone assemblées en PDF, remise au
