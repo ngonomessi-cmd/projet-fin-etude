@@ -167,7 +167,7 @@ Minimisation (rôle `lecteur` par défaut), cloisonnement par département et pa
 La GED ne porte pas seule la continuité bancaire. La continuité est assurée par les Lots A et G (HA, PRA/PCA, RPO/RTO). La base PostgreSQL est exportable et réinstallable ailleurs.
 
 **9. Comment avez-vous testé ?**
-Rejeu des 33 migrations sur base vierge ; tests SQL (169 sur le courrier de l'Agence, 15 sur celui de KHS, circuit documentaire, visibilité, signature, archivage) ; parcours automatisé dans un navigateur (42 contrôles) ; compilation de production ; audit des dépendances et mise à niveau de Next.js vers la version corrigée (16.4.5).
+Rejeu des 36 migrations sur base vierge ; tests SQL (169 sur le courrier de l'Agence, 15 sur celui de KHS, circuit documentaire, visibilité, signature, archivage) ; parcours automatisé dans un navigateur (42 contrôles) ; compilation de production ; audit des dépendances et mise à niveau de Next.js vers la version corrigée (16.4.5).
 
 **10. Quelles vulnérabilités restent ?**
 Deux avis sur des dépendances transitives : `image-size` (via la génération PowerPoint, qui ne traite que le logo PNG/JPEG de l'organisation) et `uuid` (via la bibliothèque Excel, cas non utilisé). Non exploitables dans cet usage ; à surveiller.

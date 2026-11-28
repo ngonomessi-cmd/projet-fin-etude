@@ -126,7 +126,7 @@ function FormulaireConnexion() {
                   nom="departement"
                   libelle={t("Département", "Department")}
                   requis
-                  placeholder={t("ex. Conformité, Crédit, Audit", "e.g. Compliance, Credit, Audit")}
+                  placeholder={t("ex. Finance, Qualité, Audit", "e.g. Finance, Quality, Audit")}
                 />
               </>
             )}

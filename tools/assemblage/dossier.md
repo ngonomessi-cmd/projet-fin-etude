@@ -1585,7 +1585,7 @@ Les catégories de conservation du courrier sont paramétrées par organisation.
 ### 10. Validation, limites et évolutions
 
 **Vérifications réalisées :**
-- rejeu intégral des 33 migrations sur une base vierge, sans erreur ;
+- rejeu intégral des 36 migrations sur une base vierge, sans erreur ;
 - tests SQL de la sécurité : 169 tests sur le courrier de l'Agence et 15 sur celui de Solaris, auxquels
   s'ajoutent les tests du circuit documentaire, de la visibilité, de la signature et de l'archivage ;
 - 20 tests du rôle superviseur : droits sur les contenus de tous les départements, refus de chaque
