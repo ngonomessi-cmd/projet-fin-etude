@@ -12,19 +12,27 @@ def N(titre, *sous, classe="", enfants=None, pile=False):
 
 
 # ---------------------------------------------------------------- organigrammes
-def organigramme_khs():
+def organigramme_solaris():
     r = N("Direction Générale", classe="n0", enfants=[
+        N("Directions des plateformes", "opérations et commerce", classe="n1", pile=True, enfants=[
+            N("Résidus radioactifs"),
+            N("Déchets chimiques"),
+            N("Déchets médicaux"),
+            N("Tri sélectif", "recherche et développement"),
+        ]),
         N("Direction des Systèmes d'Information", "DSI — maîtrise d'ouvrage", classe="n1", pile=True, enfants=[
             N("Responsable", "Infrastructure & Réseau"),
-            N("Responsable", "Support utilisateurs"),
-            N("Responsable", "Sécurité SI (interne)"),
+            N("Responsable", "Support utilisateurs (Paris, Lyon)"),
             N("Chef de projet interne", "référent de MOM-TECH"),
         ]),
-        N("Direction des Risques", "& Contrôle interne", classe="n1"),
-        N("Direction Commerciale", classe="n1"),
-        N("Direction Conformité", "& Sécurité (RSSI)", classe="n1"),
+        N("Direction QSE", "Qualité-Sécurité-Environnement", classe="n1", pile=True, enfants=[
+            N("RSSI"),
+            N("Délégué à la protection", "des données (DPO)"),
+        ]),
+        N("Direction financière", "dont la paye", classe="n1"),
+        N("Ressources humaines", classe="n1"),
     ])
-    page("organigramme-khs", arbre(r), CSS_ARBRE)
+    page("organigramme-solaris", arbre(r), CSS_ARBRE)
 
 
 def organigramme_momtech():
@@ -43,11 +51,11 @@ def organigramme_momtech():
 
 def obs():
     r = N("Comité de pilotage (COPIL)", "Projet Migration & Sécurisation SI", classe="n0", enfants=[
-        N("KHS Bank — maîtrise d'ouvrage", classe="nor", enfants=[
+        N("Solaris — maîtrise d'ouvrage", classe="nor", enfants=[
             N("Direction des Systèmes d'Information", "sponsor du projet", enfants=[
                 N("Responsable", "Infrastructure & Réseau")]),
-            N("Direction Conformité & Sécurité", "RSSI", enfants=[
-                N("Référent", "RGPD / conformité")]),
+            N("Direction QSE", "RSSI", enfants=[
+                N("DPO", "RGPD / CNIL, NIS2")]),
         ]),
         N("MOM-TECH — maîtrise d'œuvre", classe="n1", enfants=[
             N("Chef de projet", "Ingénieur Architecture Système", enfants=[
@@ -96,7 +104,7 @@ WBS = [
                        "Plan de migration (pré-migration / migration / post-migration)", "Commandes et livraison du matériel"]),
     ("Déploiement", ["Réseau : câblage, équipements, VPN, segmentation",
                      "Systèmes : virtualisation, stockage, sauvegarde, AD/DNS/DHCP, messagerie, postes clients",
-                     "Réalisation de la GED sécurisée (Lot F)", "Cybersécurité : SOC/SIEM, EDR, IAM/MFA, PRA/PCA", "Migration de l'application métier KHS-Core"]),
+                     "Réalisation de la GED sécurisée (Lot F)", "Cybersécurité : SOC/SIEM, EDR, IAM/MFA, PRA/PCA", "Migration de l'application métier SolarisAid"]),
     ("Tests, Recette et Finalisation", ["Tests de déploiement (par lot)", "Cahier de tests et recette", "Validation client (PV de recette)",
                                         "Formation des utilisateurs et des équipes techniques", "Documentation d'installation et d'exploitation",
                                         "Contrat de maintenance", "Bilan financier et facturation"]),
@@ -104,7 +112,7 @@ WBS = [
 
 
 def wbs():
-    page("wbs", branches("Projet Migration & Sécurisation du SI de KHS Bank", WBS, True), CSS_PILE)
+    page("wbs", branches("Projet Migration & Sécurisation du SI de Solaris", WBS, True), CSS_PILE)
 
 
 def pbs():
@@ -114,7 +122,7 @@ def pbs():
         c = [x.strip() for x in l.strip().strip("|").split("|")]
         if len(c) == 2 and c[0] not in ("Branche", "---") and not c[0].startswith("-"):
             cols.append((c[0], [x.strip()[0].upper() + x.strip()[1:] for x in c[1].split(",")]))
-    page("pbs", branches("Projet Migration & Sécurisation du SI de KHS Bank", cols, False), CSS_PILE)
+    page("pbs", branches("Projet Migration & Sécurisation du SI de Solaris", cols, False), CSS_PILE)
 
 
 # ---------------------------------------------------------------- matrice des risques
@@ -164,4 +172,4 @@ def matrice_risques():
 
 
 if __name__ == "__main__":
-    organigramme_khs(); organigramme_momtech(); obs(); wbs(); pbs(); matrice_risques()
+    organigramme_solaris(); organigramme_momtech(); obs(); wbs(); pbs(); matrice_risques()

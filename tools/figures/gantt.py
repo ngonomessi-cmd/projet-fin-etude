@@ -56,8 +56,8 @@ LIENS = [
     ("Conception cybersécurité", "Validation architecture"), ("Rapport d'audit", "Conception de la GED"), ("Conception de la GED", "Validation architecture"),
     ("Validation architecture", "Consultation"), ("Consultation", "Plan de migration"), ("Plan de migration", "Commande"),
     ("Commande", "Réseau ("), ("Commande", "Systèmes ("), ("Plan de migration", "Réalisation de la GED"), ("Réalisation de la GED", "Tests de déploiement"),
-    ("Réseau (", "Cybersécurité ("), ("Cybersécurité (", "Migration de KHS"),
-    ("Migration de KHS", "Tests de déploiement"), ("Tests de déploiement", "Cahier de tests"),
+    ("Réseau (", "Cybersécurité ("), ("Cybersécurité (", "Migration de SolarisAid"),
+    ("Migration de SolarisAid", "Tests de déploiement"), ("Tests de déploiement", "Cahier de tests"),
     ("Cahier de tests", "Validation client"), ("Validation client", "Formation"), ("Formation", "Documentation"),
 ]
 

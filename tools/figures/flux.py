@@ -43,7 +43,7 @@ def zero_trust():
     d.boite(800, 200, 160, 56, "Accès refusé", "événement journalisé", fond=C["rouge_clair"], bord=C["rouge"], couleur=C["rouge"])
     d.fleche([(x + W / 2, 270), (x + W / 2, 302)], texte="Oui", tx=x + W / 2 + 22, ty=292, ancre="start")
     d.boite(x - 40, 302, W + 80, 46, "Accès limité au périmètre autorisé", "segmentation VLAN et filtrage du pare-feu", fond=C["bleu_pale"])
-    cols = [(30, "Application bancaire KHS-Core", "VLAN 20 : filtrage applicatif\ndu pare-feu, journalisation"),
+    cols = [(30, "Application métier SolarisAid", "VLAN 20 : filtrage applicatif\ndu pare-feu, journalisation"),
             (350, "GED sécurisée (Lot F)", "classification, journal d'audit\nimmuable, signature"),
             (670, "Administration et ressources internes", "VPN + MFA, bastion PAM\n(Entra PIM)")]
     for cx0, t, s in cols:
