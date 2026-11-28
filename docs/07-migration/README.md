@@ -1,7 +1,8 @@
 # Plan de migration
 
 Cette section détaille la mise en œuvre opérationnelle de l'[architecture cible](../06-architecture/), en
-respectant la contrainte contractuelle de non-interruption des services bancaires.
+respectant la contrainte du cahier des charges : une gêne temporaire est admise, mais jamais l'arrêt total
+d'un service ni l'incapacité durable de l'ensemble des services.
 
 - [Prérequis techniques d'installation](prerequis-installation.md) — VM, RAM, disque, OS, frameworks.
 - [Étapes de pré-migration](pre-migration.md)

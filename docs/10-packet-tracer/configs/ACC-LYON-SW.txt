@@ -4,12 +4,12 @@ configure terminal
 hostname ACC-LYON-SW
 enable secret Cisco123!
 no ip domain-lookup
-banner motd #KHS Bank - Acces LYON - Acces reserve MOM-TECH#
+banner motd #Solaris - Acces LYON - Acces reserve MOM-TECH#
 
 vlan 10
  name BUREAUTIQUE
 vlan 20
- name BANCAIRE-KHSCORE
+ name METIER-SOLARISAID
 vlan 99
  name MANAGEMENT
 vlan 999
@@ -37,7 +37,7 @@ interface FastEthernet0/2
 exit
 
 interface FastEthernet0/3
- description PC-BANCAIRE-LYON-1
+ description PC-METIER-LYON-1
  switchport mode access
  switchport access vlan 20
  switchport port-security
@@ -53,7 +53,7 @@ interface Vlan99
 exit
 ip default-gateway 10.20.3.1
 username admmomtech privilege 15 secret Cisco123!
-ip domain-name khsbank.internal
+ip domain-name solaris.internal
 crypto key generate rsa modulus 2048
 line vty 0 15
  login local

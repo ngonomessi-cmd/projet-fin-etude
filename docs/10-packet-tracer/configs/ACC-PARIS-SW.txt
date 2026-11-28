@@ -1,16 +1,16 @@
 ! ACC-PARIS-SW — Switch 2960-24TT — accès unique du siège
-! (postes bureautique, poste bancaire, borne Wi-Fi, téléphone IP)
+! (postes bureautique, poste métier, borne Wi-Fi, téléphone IP)
 enable
 configure terminal
 hostname ACC-PARIS-SW
 enable secret Cisco123!
 no ip domain-lookup
-banner motd #KHS Bank - Acces PARIS - Acces reserve MOM-TECH#
+banner motd #Solaris - Acces PARIS - Acces reserve MOM-TECH#
 
 vlan 10
  name BUREAUTIQUE
 vlan 20
- name BANCAIRE-KHSCORE
+ name METIER-SOLARISAID
 vlan 40
  name WIFI-INVITES
 vlan 50
@@ -51,7 +51,7 @@ interface FastEthernet0/3
 exit
 
 interface FastEthernet0/4
- description PC-BANCAIRE-PARIS-1
+ description PC-METIER-PARIS-1
  switchport mode access
  switchport access vlan 20
  switchport port-security
@@ -102,7 +102,7 @@ interface Vlan99
 exit
 ip default-gateway 10.10.12.1
 username admmomtech privilege 15 secret Cisco123!
-ip domain-name khsbank.internal
+ip domain-name solaris.internal
 crypto key generate rsa modulus 2048
 line vty 0 15
  login local

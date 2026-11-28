@@ -51,11 +51,11 @@ FortiGate) qui n'existent pas dans le catalogue de Packet Tracer. La maquette ut
   routage) entre les deux routeurs de site, représentant le VPN (Virtual Private Network — réseau privé
   virtuel) IPsec du dossier réel. Le tunnel GRE est fiable et intégralement supporté par PT ; l'ajout
   d'IPsec par-dessus (GRE over IPsec) est indiqué en option dans les configurations routeur.
-- **Échelle réduite** : un seul poste par VLAN plutôt que les 920 postes réels — le plan d'adressage
+- **Échelle réduite** : un seul poste par VLAN plutôt que les 980 postes réels — le plan d'adressage
   (VLSM) reste néanmoins identique à celui du dossier, pour démontrer la cohérence entre la conception
   papier et la maquette pratique.
 - **Un seul switch d'accès et un seul serveur par site** (au lieu de deux) : les VLAN client (postes,
-  bancaire, Wi-Fi, VOIP) partagent le même commutateur d'accès, et un même serveur Packet Tracer cumule
+  métier, Wi-Fi, VOIP) partagent le même commutateur d'accès, et un même serveur Packet Tracer cumule
   DHCP, DNS et fichiers — cela ne change ni les VLAN, ni les règles de sécurité, seulement le nombre
   d'appareils à placer et câbler.
 - **Wi-Fi et téléphonie IP démontrés uniquement à Paris** : la compétence (VLAN voix, VLAN invités

@@ -65,13 +65,14 @@ faciliter l'accès aux locaux et aux équipements pour les interventions program
 ## Article 6 — Prix et facturation
 
 Conformément au [bilan financier](bilan-financier.md), la facturation récurrente s'élève à
-**≈ 125 440 € par mois** (licences, maintenance réseau, astreinte SOC, maintenance infrastructure,
-sauvegarde/réplication), payable mensuellement à terme échu.
+**≈ 134 260 € par mois** (licences, maintenance réseau, astreinte SOC, maintenance infrastructure,
+sauvegarde/réplication, licences de création), payable mensuellement à terme échu.
 
 ## Article 7 — Confidentialité
 
-Le Prestataire s'engage à respecter la confidentialité des données bancaires et personnelles auxquelles
-il pourrait avoir accès dans le cadre de ses interventions, conformément au RGPD et au secret bancaire,
+Le Prestataire s'engage à respecter la confidentialité des données sensibles et personnelles auxquelles
+il pourrait avoir accès dans le cadre de ses interventions, conformément au RGPD, au secret des affaires
+et aux règles de protection des informations nucléaires,
 et à faire signer une clause de confidentialité à l'ensemble de ses collaborateurs intervenant sur le
 périmètre Solaris.
 

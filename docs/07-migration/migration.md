@@ -17,7 +17,10 @@ continuité des étapes suivantes.
 Déploiement du cluster VMware vSphere (HA/DRS) sur les deux sites. Migration des machines virtuelles
 existantes par conversion **P2V/V2V**. Mise en place de la réplication du stockage (Veeam) entre Paris et
 Lyon. Ajout de nouveaux contrôleurs de domaine (Windows Server 2022) en coexistence avec l'AD 2016
-existant, puis transfert des rôles FSMO et décommissionnement des anciens contrôleurs.
+existant, puis transfert des rôles FSMO et décommissionnement des anciens contrôleurs. Les données du
+partage « sauvage » de Lyon sont reprises, puis les anciens serveurs de Lyon sont isolés deux semaines
+avant leur retrait définitif (cf. [Lot I](../05-solutions/lot-i-gestion-parc-maintenance.md)). Le serveur
+d'impression devient une machine virtuelle redondée.
 
 ## Étape 3 — Identité et bureautique (Microsoft 365 / Entra ID)
 
@@ -48,6 +51,7 @@ maintenance nocturne avec plan de retour arrière activable en moins d'une heure
 
 ## Étape 7 — Postes clients
 
-Déploiement des nouvelles images Windows 11 (client lourd) et des postes clients légers/VDI (VMware
-Horizon), par vagues de service, avec double fonctionnement temporaire (ancien + nouveau poste)
+Déploiement des nouvelles images Windows 11 (client lourd), des postes clients légers/VDI (VMware
+Horizon) et des Mac des équipes de création, par vagues de service, après validation du groupe pilote
+(cf. [Lot J](../05-solutions/lot-j-deploiements-mises-a-jour.md)), avec double fonctionnement temporaire (ancien + nouveau poste)
 jusqu'à validation par l'utilisateur, puis décommissionnement du matériel obsolète.

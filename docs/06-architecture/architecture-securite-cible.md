@@ -4,7 +4,7 @@
 
 ![Logique d'accès zero trust](../figures/zero-trust.png)
 
-Chaque accès, qu'il concerne l'application bancaire, la GED ou l'administration des équipements, est
+Chaque accès, qu'il concerne l'application métier SolarisAid, la GED ou l'administration des équipements, est
 conditionné à une authentification forte et journalisé — principe de sécurité *zero trust* : aucune
 confiance implicite n'est accordée du seul fait d'être connecté au réseau interne.
 
@@ -29,5 +29,5 @@ par MOM-TECH.
 | Détection & réponse | SOC / SIEM / SOAR, IA comportementale | [SOC](../05-solutions/cybersecurity-framework-soc.md) |
 
 Cette lecture en couches (« defense in depth ») garantit qu'une défaillance ou un contournement d'un
-mécanisme unique n'expose jamais directement les données bancaires ou personnelles des clients de
-Solaris.
+mécanisme unique n'expose jamais directement les données sensibles des plateformes ni les données personnelles des
+clients et des collaborateurs de Solaris.

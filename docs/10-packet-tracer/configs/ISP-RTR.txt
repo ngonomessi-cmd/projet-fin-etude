@@ -4,7 +4,7 @@ configure terminal
 hostname ISP-RTR
 enable secret Cisco123!
 no ip domain-lookup
-banner motd #Equipement ISP simule - hors perimetre KHS Bank#
+banner motd #Equipement ISP simule - hors perimetre Solaris#
 
 interface GigabitEthernet0/0
  description LIEN-VERS-RTR-PARIS

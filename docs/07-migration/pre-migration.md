@@ -17,8 +17,8 @@
 5. **Formation préalable des référents pilotes** sur les nouveaux outils (Teams, SharePoint, GLPI) avant
    la généralisation.
 6. **Définition des fenêtres de maintenance**, en dehors des heures ouvrées et hors périodes de forte
-   activité bancaire (évitant notamment les périodes de fin de mois, sensibles pour les opérations de
-   clôture).
+   activité (pics de demandes de prise en charge, clôtures comptables et paye de fin de mois), et
+   coordonnées avec les responsables des quatre plateformes.
 7. **Validation formelle du plan de retour arrière** pour chaque étape critique de la
    [migration](migration.md) (bascule réseau, migration AD, migration SolarisAid), avec test de
    restauration effectif en environnement de recette.

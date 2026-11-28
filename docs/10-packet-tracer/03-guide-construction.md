@@ -55,4 +55,4 @@ L'ordre compte : chaque étape dépend de la précédente pour être testable.
 ## 5. Sauvegarder
 
 Une fois l'ensemble opérationnel, enregistrez le projet (`Fichier → Enregistrer sous`) au format
-`.pkt`, par exemple `KHSBank-MOMTECH-Maquette.pkt`, et passez au [plan de test](05-plan-de-test.md).
+`.pkt`, par exemple `Solaris-MOMTECH-Maquette.pkt`, et passez au [plan de test](05-plan-de-test.md).

@@ -20,7 +20,7 @@ configurent principalement via leur **onglet graphique** (Desktop / Config / Ser
 
 | Nom | Adresse IP |
 |---|---|
-| khscore.khsbank.internal | 10.10.4.10 |
+| solarisaid.solaris.internal | 10.10.4.10 |
 
 **Onglet Services → HTTP** : activé (page d'accueil éditable, ex. « Portail intranet Solaris »).
 **Onglet Services → FTP** : activé, créer un utilisateur (ex. `momtech` / `Cisco123!`) avec droits
@@ -47,17 +47,17 @@ que le NAT (Network Address Translation) fonctionne depuis les deux sites.
 | Équipement | Configuration |
 |---|---|
 | PC-BUR-PARIS-1 | DHCP (automatique, VLAN 10) |
-| PC-BANCAIRE-PARIS-1 | IP statique `10.10.4.10` / `255.255.255.192` / passerelle `10.10.4.1` / DNS `10.10.4.70` |
+| PC-METIER-PARIS-1 | IP statique `10.10.4.10` / `255.255.255.192` / passerelle `10.10.4.1` / DNS `10.10.4.70` |
 | LAPTOP-WIFI-PARIS-1 | **Filaire** (module Wi-Fi incompatible dans PT, cf. [01](01-topologie-et-cablage.md)) — DHCP, VLAN 40 (invités), branché sur ACC-PARIS-SW Fa0/6 |
 | IPPHONE-PARIS-1 | DHCP automatique via VLAN voix (aucune configuration manuelle) |
 | PC-BUR-LYON-1 | DHCP (VLAN 10) |
-| PC-BANCAIRE-LYON-1 | IP statique `10.20.1.10` / `255.255.255.224` / passerelle `10.20.1.1` / DNS `10.20.1.40` |
+| PC-METIER-LYON-1 | IP statique `10.20.1.10` / `255.255.255.224` / passerelle `10.20.1.1` / DNS `10.20.1.40` |
 
 ## Borne Wi-Fi (AP-PARIS)
 
 Sur `AP-PARIS`, onglet **Config → Port1 (Wireless)** :
-- SSID : `KHS-GUEST-PARIS`
-- Authentification : **WPA2-PSK**, phrase de passe `KhsGuest2026!`
+- SSID : `SOLARIS-GUEST-PARIS`
+- Authentification : **WPA2-PSK**, phrase de passe `SolGuest2026!`
 - Canal : laisser par défaut
 
 > Cette borne ne fait que ponter le VLAN invités (40) déjà défini sur son port filaire d'accès — aucune

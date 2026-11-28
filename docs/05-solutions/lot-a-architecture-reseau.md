@@ -31,7 +31,7 @@ Plan d'adressage VLAN unifié entre les deux sites :
 | VLAN | Usage | Isolation |
 |---|---|---|
 | VLAN 10 | Postes bureautique | ACL inter-VLAN restrictives |
-| VLAN 20 | Métiers sensibles : SolarisAid, applications de gestion Oracle, postes des plateformes radioactive, chimique et médicale | Isolé, accès filtré par pare-feu applicatif |
+| VLAN 20 | Métiers sensibles : serveurs SolarisAid et applications de gestion Oracle, postes de la plateforme radioactive | Isolé, accès filtré par pare-feu applicatif |
 | VLAN 30 | Serveurs | Isolé, accès administrateurs uniquement |
 | VLAN 40 | Wi-Fi invités | Accès Internet uniquement, aucun accès au LAN interne |
 | VLAN 50 | Téléphonie (VOIP) | QoS dédiée |

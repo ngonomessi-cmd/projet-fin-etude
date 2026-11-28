@@ -50,10 +50,10 @@ Switch# configure terminal
 Switch(config)# hostname CORE-PARIS
 CORE-PARIS(config)# enable secret <mot_de_passe_complexe>
 CORE-PARIS(config)# banner motd #
-ACCES RESERVE - KHS BANK - Toute connexion non autorisee est interdite et tracee.
+ACCES RESERVE - SOLARIS - Toute connexion non autorisee est interdite et tracee.
 #
 CORE-PARIS(config)# username admmomtech privilege 15 secret <mot_de_passe_complexe>
-CORE-PARIS(config)# ip domain-name khsbank.internal
+CORE-PARIS(config)# ip domain-name solaris.internal
 CORE-PARIS(config)# crypto key generate rsa modulus 2048
 CORE-PARIS(config)# line vty 0 15
 CORE-PARIS(config-line)# transport input ssh
@@ -76,7 +76,7 @@ CORE-PARIS(config)# vlan 10
 CORE-PARIS(config-vlan)# name BUREAUTIQUE
 CORE-PARIS(config-vlan)# exit
 CORE-PARIS(config)# vlan 20
-CORE-PARIS(config-vlan)# name BANCAIRE-KHSCORE
+CORE-PARIS(config-vlan)# name METIER-SOLARISAID
 CORE-PARIS(config-vlan)# exit
 CORE-PARIS(config)# vlan 30
 CORE-PARIS(config-vlan)# name SERVEURS
@@ -119,7 +119,7 @@ CORE-PARIS(config-if)# description BUREAUTIQUE
 CORE-PARIS(config-if)# ip address 10.10.0.1 255.255.252.0
 CORE-PARIS(config-if)# exit
 CORE-PARIS(config)# interface Vlan20
-CORE-PARIS(config-if)# description BANCAIRE-KHSCORE
+CORE-PARIS(config-if)# description METIER-SOLARISAID
 CORE-PARIS(config-if)# ip address 10.10.4.1 255.255.255.192
 CORE-PARIS(config-if)# exit
 CORE-PARIS(config)# interface Vlan30
@@ -163,7 +163,7 @@ CORE-PARIS(config-if)# ip helper-address 10.10.4.66
 CORE-PARIS(config-if)# exit
 ```
 
-*Explication :* le VLAN 20 (bancaire) et le VLAN 99 (management) ne disposent volontairement pas de
+*Explication :* le VLAN 20 (métier) et le VLAN 99 (management) ne disposent volontairement pas de
 relais DHCP : les hôtes qui y résident (serveurs applicatifs, équipements réseau) reçoivent une adresse
 **IP fixe**, conformément à la politique de sécurité (traçabilité renforcée sur ces segments sensibles).
 
@@ -207,8 +207,8 @@ CORE-PARIS(config-if)# exit
 *Explication :* cette ACL interdit tout trafic du VLAN invités vers l'ensemble des VLAN internes de
 Solaris (10.10.0.0/20), tout en autorisant la sortie vers Internet — conforme au constat d'audit R5 et à
 la segmentation définie dans l'[architecture réseau cible](../06-architecture/architecture-reseau-cible.md).
-Une ACL similaire, plus stricte, isole le VLAN 20 (bancaire) de manière à n'autoriser que les flux
-applicatifs strictement nécessaires entre les postes conseillers et les serveurs SolarisAid.
+Une ACL similaire, plus stricte, isole le VLAN 20 (métier) de manière à n'autoriser que les flux
+applicatifs strictement nécessaires entre les postes métier et les serveurs SolarisAid.
 
 ## 10. Étape 8 — Supervision
 
