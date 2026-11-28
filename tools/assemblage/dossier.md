@@ -311,6 +311,15 @@ Un **Comité de Pilotage (COPIL)** est institué, réunissant mensuellement :
 Le COPIL valide les livrables de chaque phase, arbitre les risques remontés et autorise le passage à la
 phase suivante (jalons de type *Go/No-Go*).
 
+### Méthode de conduite : phases ITIL et itérations agiles
+
+Le projet suit un découpage en six phases validées en COPIL, imposé par la démarche ITIL v4 et par les
+jalons contractuels. À l'intérieur des phases de déploiement, le travail est organisé de façon agile :
+chaque sous-équipe avance par itérations de deux semaines, avec une réunion quotidienne courte, un
+tableau des tâches partagé et une revue en fin d'itération avec les référents de KHS Bank. Les priorités
+sont ajustées à chaque revue selon les risques remontés (registre des risques) et les retours des
+utilisateurs pilotes.
+
 ### Indicateurs de suivi du projet
 
 | Indicateur | Cible | Fréquence de suivi |
@@ -613,6 +622,11 @@ L'audit a été mené par les deux sous-équipes projet, en s'appuyant sur : la 
 fournie par la DSI de KHS Bank, des relevés techniques sur site (câblage, baies, configurations
 d'équipements), des entretiens avec le Responsable Infrastructure & Réseau, le RSSI et un panel
 d'utilisateurs représentatif de chaque service.
+
+Les entretiens sont complétés par un **questionnaire en ligne** adressé à l'ensemble des collaborateurs :
+lenteurs ressenties et moments de la journée concernés, applications utilisées, besoins de mobilité et de
+travail à distance, difficultés d'accessibilité éventuelles. Ses résultats ont servi à définir les profils
+d'usage du Lot B et les besoins d'accès distants.
 
 ## Audit réseau
 
@@ -921,6 +935,7 @@ l'ensemble des exigences réglementaires (RGPD, ACPR, DSP2, PCI-DSS) identifiée
 
 - Préparation de la cybersecurity framework et mise en place du SOC
   (cahier des charges §5, §6, §7)
+- Exigences transverses : RSE, accessibilité et travail à distance
 
 ## Lot A — Architecture réseau (switches, routeurs, DMZ, accès distants) et services DHCP/DNS
 
@@ -1738,6 +1753,10 @@ scénarios spécifiques au secteur bancaire : connexions atypiques à des heures
 enchaînement de transactions suspectes dans KHS-Core, exfiltration massive de documents depuis la GED
 — un axe différenciant porté par le pôle IA & Data de MOM-TECH.
 
+Sentinel est enrichi par des flux de **renseignement sur les menaces** (*threat intelligence*) : les
+indicateurs de compromission publiés par Microsoft et par le CERT-FR de l'ANSSI (adresses, domaines,
+empreintes de fichiers malveillants) sont importés et rapprochés automatiquement des journaux.
+
 #### Planning préliminaire de réalisation
 
 | Étape | Contenu | Phase du projet |
@@ -1765,6 +1784,59 @@ playbooks de réponse automatisée.
 Une démonstration du SOC est réalisée en environnement de recette avant mise en production, avec
 injection d'événements de test (simulation d'attaque) pour valider la chaîne complète de détection et de
 réponse.
+
+## Exigences transverses : RSE, accessibilité et travail à distance
+
+Ces trois exigences ne relèvent d'aucun lot en particulier : elles s'appliquent à l'ensemble des
+solutions retenues. Elles répondent aux obligations de KHS Bank en matière de responsabilité sociétale
+(RSE), d'inclusion des collaborateurs en situation de handicap et de continuité du travail hors des locaux.
+
+### 1. Responsabilité sociétale et numérique responsable (Green IT)
+
+| Levier | Mesure retenue | Lot concerné |
+|---|---|---|
+| Consolidation des serveurs | La dizaine de serveurs physiques hétérogènes est remplacée par 4 hôtes ESXi en cluster : moins de matériel à alimenter et à refroidir, avec la fonction DPM de vSphere qui met en veille les hôtes peu chargés la nuit | Lot 3 |
+| Durée de vie des postes | Les ≈ 600 postes métiers passent en client léger (VDI) : la puissance est mutualisée au centre de données et les terminaux se renouvellent beaucoup moins souvent qu'un PC complet | Lot B |
+| Fin de vie du matériel | Les postes et équipements remplacés sont d'abord proposés au réemploi (dons à des associations, après effacement certifié des données), puis confiés à une filière agréée de recyclage des DEEE, avec certificat de destruction des supports de stockage | Lot I |
+| Sobriété d'usage | Stratégies d'alimentation Windows 11 déployées par Intune (veille automatique, extinction programmée hors horaires), impression recto verso par défaut | Lots B, J |
+| Mesure | La supervision (PRTG/Zabbix) remonte la consommation électrique des baies et des hôtes : un indicateur annuel kWh par utilisateur est présenté au COPIL de clôture puis suivi dans le contrat de maintenance | Lots H, I |
+| Achats | Critères environnementaux dans les appels d'offres matériels : labels énergétiques, disponibilité des pièces détachées, reprise du matériel en fin de vie par le constructeur | Planification |
+
+Le volet social de la RSE est couvert par l'accompagnement des équipes internes : aucune suppression de
+poste n'est prévue (cahier des charges §2), et les requalifications s'appuient sur le plan de formation
+et le transfert de compétences du contrat de maintenance.
+
+### 2. Accessibilité et prise en compte du handicap
+
+**Pour les utilisateurs.** Windows 11 et Microsoft 365 intègrent nativement le lecteur d'écran Narrateur,
+la loupe, les sous-titres en direct dans Teams et le vérificateur d'accessibilité des documents Office :
+ces outils sont activés dans l'image système du Lot B et présentés pendant les formations. Les postes
+adaptés existants (grands écrans, claviers spécifiques, plages braille) sont recensés pendant
+l'inventaire, conservés et testés avant la migration de leur utilisateur.
+
+**Pour les applications.** Les interfaces web publiées par KHS Bank, dont la GED, sont vérifiées
+au regard du référentiel général d'amélioration de l'accessibilité (RGAA) : navigation au clavier,
+contrastes, textes alternatifs. Les écarts relevés sont inscrits au plan d'amélioration continue.
+
+**Pour les formations.** Les sessions se tiennent en petits groupes, avec supports accessibles et
+possibilité de formation individuelle. Le référent handicap de KHS Bank est associé à la planification.
+
+**Pour l'équipe projet.** Les plannings et les feuilles de route tiennent compte des aménagements de
+poste et d'horaires dont un membre de l'équipe aurait besoin.
+
+### 3. Travail à distance et accès nomades
+
+| Population | Besoin | Accès retenu | Sécurité |
+|---|---|---|---|
+| Collaborateurs en télétravail | Messagerie, Teams, documents, applications web internes | Microsoft 365 en direct ; applications internes publiées par Entra ID Application Proxy, sans VPN | MFA et accès conditionnel : poste géré par Intune et conforme exigé |
+| Métiers sensibles en télétravail | Accès à KHS-Core | Bureau virtuel VMware Horizon, via la passerelle Horizon en DMZ | MFA ; aucune donnée bancaire stockée sur le poste |
+| Nomades (commerciaux, direction) | Accès complet au réseau interne | VPN IPsec FortiClient vers les FortiGate | Certificat machine et MFA ; contrôle de conformité du poste |
+| Administrateurs | Administration des équipements | Bastion PAM uniquement, via le VPN | Entra PIM : droits accordés à la demande et limités dans le temps |
+
+Le dimensionnement des liens Internet tient compte de ce trafic : un lien principal et un lien de secours
+de deux opérateurs différents par site. Pour la suite, la fonction **SD-WAN** des FortiGate, déjà
+présente dans l'équipement, permettra de répartir le trafic entre les deux liens selon sa criticité
+(KHS-Core et la voix en priorité), sans recourir à un réseau MPLS opérateur plus coûteux.
 
 ```{=openxml}
 <w:p><w:r><w:br w:type="page"/></w:r></w:p>
@@ -2854,253 +2926,9 @@ FortiGate) qui n'existent pas dans le catalogue de Packet Tracer. La maquette ut
   (les cœurs se connectent directement à l'accès), imprimante et second poste bureautique retirés
   (aucune compétence réseau notée n'en dépendait).
 
-## Topologie et câblage
-
-> Version allégée (20 équipements au lieu de 28) : mêmes compétences démontrées (VLAN, HSRP, ACL, NAT,
-> VPN, DHCP, sécurité des ports), avec un seul switch d'accès et un seul serveur par site, moins
-> d'appareils terminaux redondants. Voir les simplifications assumées.
-
-### 1. Inventaire des équipements
-
-#### Site Paris (siège)
-
-| Nom | Modèle Packet Tracer | Rôle |
-|---|---|---|
-| RTR-PARIS | Router 2911 | Routeur de bordure (Internet + tunnel GRE) |
-| FW-PARIS | ASA 5505 | Pare-feu périmétrique (NAT, ACL) |
-| CORE-PARIS-SW1 | Multilayer Switch 3560-24PS | Cœur N3, HSRP actif |
-| CORE-PARIS-SW2 | Multilayer Switch 3560-24PS | Cœur N3, HSRP secours |
-| ACC-PARIS-SW | Switch 2960-24TT | Accès unique (postes, bancaire, Wi-Fi, VOIP) |
-| AP-PARIS | AccessPoint-PT | Borne Wi-Fi (VLAN invités) |
-| SRV-PARIS | Server-PT | DHCP + DNS + fichiers (HTTP/FTP), un seul serveur |
-| PC-BUR-PARIS-1 | PC-PT | Poste bureautique (VLAN 10) |
-| PC-BANCAIRE-PARIS-1 | PC-PT | Poste application KHS-Core (VLAN 20) |
-| LAPTOP-WIFI-PARIS-1 | Laptop-PT | Poste invité (VLAN 40) — **branché en filaire**, cf. note ci-dessous |
-| IPPHONE-PARIS-1 | IP Phone-PT | Téléphonie (VLAN 50, voix) |
-
-#### Site Lyon (secondaire)
-
-| Nom | Modèle Packet Tracer | Rôle |
-|---|---|---|
-| RTR-LYON | Router 2911 | Routeur de bordure |
-| FW-LYON | ASA 5505 | Pare-feu périmétrique |
-| CORE-LYON-SW | Multilayer Switch 3560-24PS | Cœur + distribution + passerelle (pas d'HSRP) |
-| ACC-LYON-SW | Switch 2960-24TT | Accès |
-| SRV-LYON | Server-PT | DHCP + DNS |
-| PC-BUR-LYON-1 | PC-PT | Poste bureautique |
-| PC-BANCAIRE-LYON-1 | PC-PT | Poste KHS-Core |
-
-#### Internet simulé
-
-| Nom | Modèle Packet Tracer | Rôle |
-|---|---|---|
-| ISP-RTR | Router 2911 | Représente le fournisseur d'accès Internet |
-| SRV-INTERNET-TEST | Server-PT | Cible de test (ping, DNS, HTTP) « côté Internet » |
-
-> **Note — LAPTOP-WIFI-PARIS-1 en filaire :** le module Wi-Fi (WPC300N) s'est révélé incompatible avec
-> le modèle Laptop-PT dans certaines versions de Packet Tracer ("Module Not Compatible"). Le laptop est
-> donc connecté par câble, sur un port d'accès VLAN 40 dédié de ACC-PARIS-SW — la compétence démontrée
-> (isolement du VLAN invités) reste strictement identique, seul le support physique change.
-
-**Total : 20 équipements** (contre 28 dans la version initiale — Wi-Fi et téléphonie ne sont démontrés
-qu'à Paris, un site suffit à prouver la compétence ; un seul serveur et un seul switch d'accès par site).
-
-### 2. Ce qui change par rapport à la version initiale
-
-| Suppression | Remplacé par |
-|---|---|
-| DIST-PARIS-SW | Les deux cœurs se connectent **directement** à ACC-PARIS-SW (2 liens redondants) |
-| ACC-PARIS-SW2 | Fusionné dans **ACC-PARIS-SW**, qui porte tous les VLAN clients |
-| SRV-FICHIERS-PARIS | Fusionné dans **SRV-PARIS** (un serveur Packet Tracer peut cumuler DHCP, DNS, HTTP, FTP) |
-| PC-BUR-PARIS-2 | Un seul poste bureautique suffit à prouver le VLAN 10 |
-| PRINT-PARIS-1 | Aucune compétence réseau notée n'en dépend |
-| AP-LYON, LAPTOP-WIFI-LYON-1, IPPHONE-LYON-1 | Wi-Fi et VOIP déjà démontrés à Paris |
-
-### 3. Plan de câblage
-
-| Périphérique A | Interface A | Câble | Périphérique B | Interface B |
-|---|---|---|---|---|
-| RTR-PARIS | GigabitEthernet0/0 | Automatique | ISP-RTR | GigabitEthernet0/0 |
-| RTR-LYON | GigabitEthernet0/0 | Automatique | ISP-RTR | GigabitEthernet0/1 |
-| ISP-RTR | GigabitEthernet0/2 | Automatique | SRV-INTERNET-TEST | FastEthernet0 |
-| RTR-PARIS | GigabitEthernet0/1 | Automatique | FW-PARIS | Ethernet0/0 (outside) |
-| FW-PARIS | Ethernet0/1 (inside) | Automatique | CORE-PARIS-SW1 | FastEthernet0/1 |
-| FW-PARIS | Ethernet0/2 (inside) | Automatique | CORE-PARIS-SW2 | FastEthernet0/1 |
-| RTR-LYON | GigabitEthernet0/1 | Automatique | FW-LYON | Ethernet0/0 (outside) |
-| FW-LYON | Ethernet0/1 (inside) | Automatique | CORE-LYON-SW | FastEthernet0/1 |
-| CORE-PARIS-SW1 | FastEthernet0/2 | Automatique | CORE-PARIS-SW2 | FastEthernet0/2 |
-| CORE-PARIS-SW1 | FastEthernet0/3 | Automatique | SRV-PARIS | FastEthernet0 |
-| CORE-PARIS-SW1 | FastEthernet0/4 | Automatique | ACC-PARIS-SW | FastEthernet0/1 |
-| CORE-PARIS-SW2 | FastEthernet0/3 | Automatique | ACC-PARIS-SW | FastEthernet0/2 |
-| ACC-PARIS-SW | FastEthernet0/3 | Automatique | PC-BUR-PARIS-1 | FastEthernet0 |
-| ACC-PARIS-SW | FastEthernet0/4 | Automatique | PC-BANCAIRE-PARIS-1 | FastEthernet0 |
-| ACC-PARIS-SW | FastEthernet0/5 | Automatique | AP-PARIS | Port0 |
-| ACC-PARIS-SW | FastEthernet0/6 | Automatique | LAPTOP-WIFI-PARIS-1 | FastEthernet0 |
-| ACC-PARIS-SW | FastEthernet0/7 | Automatique | IPPHONE-PARIS-1 | Port Switch |
-| CORE-LYON-SW | FastEthernet0/2 | Automatique | SRV-LYON | FastEthernet0 |
-| CORE-LYON-SW | FastEthernet0/3 | Automatique | ACC-LYON-SW | FastEthernet0/1 |
-| ACC-LYON-SW | FastEthernet0/2 | Automatique | PC-BUR-LYON-1 | FastEthernet0 |
-| ACC-LYON-SW | FastEthernet0/3 | Automatique | PC-BANCAIRE-LYON-1 | FastEthernet0 |
-
-### 4. Schéma logique
-
-![Vue logique de la maquette Packet Tracer : adressage, redondance et liaisons](docs/figures/maquette-logique.png)
-
-## Plan d'adressage
-
-Le plan VLAN et VLSM reprend **exactement** celui du dossier,
-pour démontrer la cohérence entre la conception et la maquette. Seules les adresses des liaisons
-routeur/pare-feu/WAN (non présentes dans le dossier, propres à la construction Packet Tracer) sont
-ajoutées ici.
-
-### Site Paris
-
-| VLAN | Usage | Réseau | Masque | Passerelle (HSRP, virtuelle) | CORE-PARIS-SW1 (physique) | CORE-PARIS-SW2 (physique) |
-|---|---|---|---|---|---|---|
-| 10 | Bureautique | 10.10.0.0/22 | 255.255.252.0 | 10.10.0.1 | 10.10.0.2 | 10.10.0.3 |
-| 20 | Bancaire (KHS-Core) | 10.10.4.0/26 | 255.255.255.192 | 10.10.4.1 | 10.10.4.2 | 10.10.4.3 |
-| 30 | Serveurs | 10.10.4.64/27 | 255.255.255.224 | 10.10.4.65 | 10.10.4.66 | 10.10.4.67 |
-| 40 | Wi-Fi invités | 10.10.8.0/24 | 255.255.255.0 | 10.10.8.1 | 10.10.8.2 | 10.10.8.3 |
-| 50 | VOIP | 10.10.10.0/23 | 255.255.254.0 | 10.10.10.1 | 10.10.10.2 | 10.10.10.3 |
-| 99 | Management | 10.10.12.0/26 | 255.255.255.192 | 10.10.12.1 | 10.10.12.2 | 10.10.12.3 |
-| 999 | Native (inutilisé, durcissement) | — | — | — | — | — |
-
-**Adresses des hôtes Paris :**
-
-| Hôte | VLAN | Adresse IP | Passerelle |
-|---|---|---|---|
-| PC-BUR-PARIS-1 | 10 | DHCP (plage 10.10.0.10–200) | 10.10.0.1 |
-| PC-BANCAIRE-PARIS-1 | 20 | 10.10.4.10/26 | 10.10.4.1 |
-| SRV-PARIS (DHCP+DNS+fichiers) | 30 | 10.10.4.70/27 (statique) | 10.10.4.65 |
-| LAPTOP-WIFI-PARIS-1 | 40 | DHCP (plage 10.10.8.10–200) | 10.10.8.1 |
-| IPPHONE-PARIS-1 | 50 | DHCP (plage 10.10.10.10–200) | 10.10.10.1 |
-
-### Liaisons routées Paris (hors dossier, propres à la maquette)
-
-| Liaison | Réseau /30 | Extrémité A | Extrémité B |
-|---|---|---|---|
-| RTR-PARIS ↔ ISP-RTR | 203.0.113.0/30 | RTR-PARIS Gi0/0 = .2 | ISP-RTR Gi0/0 = .1 |
-| RTR-PARIS ↔ FW-PARIS | 10.10.254.0/30 | RTR-PARIS Gi0/1 = .1 | FW-PARIS Eth0/0 (outside) = .2 |
-| FW-PARIS ↔ CORE-PARIS-SW1/SW2 (VLAN 100, transit partagé) | 10.10.254.8/29 | FW-PARIS Eth0/1+0/2 (inside) = .9 | CORE-PARIS-SW1 = .10 · CORE-PARIS-SW2 = .11 · adresse virtuelle HSRP = .12 |
-| CORE-PARIS-SW1 ↔ ACC-PARIS-SW | trunk VLAN 10,20,40,50,99 | Fa0/1 | Fa0/1 |
-| CORE-PARIS-SW2 ↔ ACC-PARIS-SW | trunk VLAN 10,20,40,50,99 | Fa0/1 | Fa0/2 |
-| Tunnel GRE Paris (Tunnel0) | 172.16.0.0/30 | RTR-PARIS = .1 | (RTR-LYON = .2) |
-
-### Site Lyon
-
-| VLAN | Usage | Réseau | Masque | Passerelle (CORE-LYON-SW) |
-|---|---|---|---|---|
-| 10 | Bureautique | 10.20.0.0/24 | 255.255.255.0 | 10.20.0.1 |
-| 20 | Bancaire (KHS-Core) | 10.20.1.0/27 | 255.255.255.224 | 10.20.1.1 |
-| 30 | Serveurs | 10.20.1.32/28 | 255.255.255.240 | 10.20.1.33 |
-| 40 | Wi-Fi invités | 10.20.2.0/25 | 255.255.255.128 | 10.20.2.1 |
-| 50 | VOIP | 10.20.2.128/25 | 255.255.255.128 | 10.20.2.129 |
-| 99 | Management | 10.20.3.0/27 | 255.255.255.224 | 10.20.3.1 |
-
-**Adresses des hôtes Lyon :**
-
-| Hôte | VLAN | Adresse IP | Passerelle |
-|---|---|---|---|
-| PC-BUR-LYON-1 | 10 | DHCP (plage 10.20.0.10–200) | 10.20.0.1 |
-| PC-BANCAIRE-LYON-1 | 20 | 10.20.1.10/27 | 10.20.1.1 |
-| SRV-LYON (DHCP+DNS) | 30 | 10.20.1.40/28 (statique) | 10.20.1.33 |
-
-### Liaisons routées Lyon
-
-| Liaison | Réseau /30 | Extrémité A | Extrémité B |
-|---|---|---|---|
-| RTR-LYON ↔ ISP-RTR | 203.0.113.4/30 | RTR-LYON Gi0/0 = .6 | ISP-RTR Gi0/1 = .5 |
-| RTR-LYON ↔ FW-LYON | 10.20.254.0/30 | RTR-LYON Gi0/1 = .1 | FW-LYON Eth0/0 (outside) = .2 |
-| FW-LYON ↔ CORE-LYON-SW | 10.20.254.4/30 | FW-LYON Eth0/1 (inside) = .5 | CORE-LYON-SW Gi0/1 = .6 |
-| Tunnel GRE Lyon (Tunnel0) | 172.16.0.0/30 | RTR-LYON = .2 | (RTR-PARIS = .1) |
-
-### Internet simulé
-
-| Liaison | Réseau /30 | Extrémité A | Extrémité B |
-|---|---|---|---|
-| ISP-RTR ↔ SRV-INTERNET-TEST | 203.0.113.8/30 | ISP-RTR Gi0/2 = .9 | SRV-INTERNET-TEST = .10 |
-
-### Logique de routage (résumé)
-
-- **RTR-PARIS / RTR-LYON** : route par défaut vers `ISP-RTR` (Internet) + route statique spécifique vers
-  le réseau distant (10.20.0.0/16 ou 10.10.0.0/16) via le **Tunnel0**.
-- **FW-PARIS / FW-LYON** : route par défaut vers le routeur de site (`outside`) ; exemption de NAT
-  (Network Address Translation) pour le trafic à destination du site distant (trafic inter-site jamais
-  traduit, uniquement le trafic réellement destiné à Internet).
-- **CORE-PARIS-SW1/2 / CORE-LYON-SW** : route par défaut vers le pare-feu (`inside`).
-
-Cette logique est détaillée avec la syntaxe exacte dans les fichiers de configs/.
-
-## Plan de test
-
-Cohérent avec le cahier de tests du dossier, adapté à ce qui
-est concrètement observable dans la maquette Packet Tracer.
-
-### Tests fonctionnels de base
-
-| # | Test | Méthode | Résultat attendu |
-|---|---|---|---|
-| PT01 | Connectivité locale | `ping 10.10.0.1` depuis PC-BUR-PARIS-1 | Réponse OK (passerelle HSRP) |
-| PT02 | Attribution DHCP | `ipconfig` sur PC-BUR-PARIS-1 | IP dans `10.10.0.0/22`, passerelle `10.10.0.1` |
-| PT03 | Inter-VLAN autorisé | `ping` de PC-BANCAIRE-PARIS-1 vers SRV-PARIS (10.10.4.70) | Réponse OK |
-| PT04 | Isolation VLAN invités | `ping 10.10.0.10` depuis LAPTOP-WIFI-PARIS-1 | **Échoue** (bloqué par `ACL-INVITES`) |
-| PT05 | Accès Internet des invités | `ping 203.0.113.10` (SRV-INTERNET-TEST) depuis LAPTOP-WIFI-PARIS-1 | Réponse OK (l'ACL bloque le LAN interne, pas Internet) |
-| PT06 | NAT sortant | `ping 203.0.113.10` depuis PC-BANCAIRE-PARIS-1, puis `show ip nat translations` sur RTR-PARIS | Une entrée de traduction apparaît |
-| PT07 | Connectivité inter-site | `ping` de PC-BUR-PARIS-1 vers PC-BUR-LYON-1 | Réponse OK, via le tunnel GRE |
-| PT08 | Exemption de NAT inter-site | `show ip nat translations` sur RTR-PARIS après PT07 | **Aucune** entrée pour la destination 10.20.x.x |
-| PT09 | Téléphonie | Sur IPPHONE-PARIS-1, vérifier l'obtention d'une IP dans `10.10.10.0/23` | Voice VLAN fonctionnel |
-| PT10 | Filtrage du pare-feu | Depuis RTR-PARIS (zone *outside*), `ping 10.10.254.2` (interface outside de l'ASA) puis `ping 10.10.0.11` (PC-BUR-PARIS-1) | Les deux **échouent** : l'ASA reste muet côté Internet et l'ACL `OUTSIDE-IN` n'admet en entrée que le LAN de Lyon — alors que la route existe (`10.10.0.0/16 via 10.10.254.2`, utilisée avec succès par PT07) |
-
-### Tests de résilience (les plus importants pour la soutenance)
-
-#### PT11 — Bascule HSRP (Hot Standby Router Protocol)
-
-1. Lancer un `ping -t 10.10.0.1` en continu depuis PC-BUR-PARIS-1 (onglet Desktop → Command Prompt).
-2. Sur CORE-PARIS-SW1, exécuter `show standby brief` pour confirmer qu'il est **Active**.
-3. Mettre CORE-PARIS-SW1 hors service : le 3560 de Packet Tracer n'a pas d'interrupteur, on coupe donc
-   tous ses ports (`interface range FastEthernet0/1 - 24 , GigabitEthernet0/1 - 2` puis `shutdown`),
-   ce qui équivaut, vu du réseau, à une perte totale de l'équipement.
-4. Observer le ping : quelques paquets perdus puis reprise automatique — CORE-PARIS-SW2 devient actif.
-5. Vérifier avec `show standby brief` sur CORE-PARIS-SW2 qu'il est passé à l'état **Active**.
-
-**Résultat attendu :** interruption de quelques secondes maximum, aucune reconfiguration manuelle
-nécessaire — démontre la suppression du point de défaillance unique identifié en audit (constat **R1**).
-
-#### PT12 — Redondance de l'uplink cœur → pare-feu
-
-1. Avec CORE-PARIS-SW1 toujours éteint (suite du test précédent), tenter `ping 203.0.113.10` depuis
-   PC-BANCAIRE-PARIS-1.
-2. **Résultat attendu :** la réponse fonctionne toujours — le trafic emprunte désormais CORE-PARIS-SW2,
-   raccordé indépendamment au pare-feu via le VLAN de transit 100 (cf. README).
-3. Rallumer CORE-PARIS-SW1 et vérifier, avec `show standby brief`, qu'il reprend le rôle actif après
-   convergence (préemption activée).
-
-#### PT13 — Panne du lien inter-site
-
-1. Débrancher (ou désactiver l'interface Tunnel0/l'interface physique sous-jacente) le lien entre
-   RTR-PARIS et ISP-RTR.
-2. Tenter `ping` de PC-BUR-PARIS-1 vers PC-BUR-LYON-1.
-3. **Résultat attendu :** échec — confirme que la redondance inter-site réelle nécessiterait un second
-   tunnel sur un second lien FAI, comme documenté dans le
-   Lot A du dossier (simplification assumée de la
-   maquette, cf. README).
-
-### Vérifications complémentaires (commandes `show`)
-
-| Commande | Où | Ce qu'elle prouve |
-|---|---|---|
-| `show vlan brief` | Tous les switches | VLAN correctement créés et ports assignés |
-| `show ip interface brief` | Cœurs, routeurs | Toutes les interfaces `up/up` |
-| `show standby brief` | CORE-PARIS-SW1/SW2 | État HSRP (Active/Standby, priorités) |
-| `show ip route` | RTR-PARIS, RTR-LYON, cœurs | Présence des routes par défaut et de la route inter-site |
-| `show ip nat translations` / `show ip nat statistics` | RTR-PARIS, RTR-LYON | NAT actif uniquement pour le trafic Internet |
-| `show interfaces trunk` | Tous les switches | VLAN autorisés cohérents avec le plan |
-| `show port-security` | Switches d'accès | Nombre d'adresses MAC autorisées par port |
-| `show crypto session` *(si IPsec ajouté en option)* | RTR-PARIS, RTR-LYON | Tunnel IPsec établi au-dessus du GRE |
-
 ## Résultats de la recette de la maquette
 
-La recette de la maquette a été menée le 15 novembre 2026 en suivant le plan de test.
+La recette de la maquette a été menée le 15 novembre 2026 en suivant le plan de test (topologie, plan d'adressage et plan de test détaillés en annexe B).
 Chaque test a été exécuté sur la maquette réelle ; les résultats ci-dessous sont ceux relevés à l'écran (le
 relevé chronologique complet figure dans le journal de recette).
 
@@ -3433,7 +3261,251 @@ d'anomalies comportementales, lutte anti-fraude).
 **Livrables :** architecture du SOC ; planning préliminaire de réalisation ; plan de test global ; plan de
 formation ; contrat de support ; démonstration sur plateforme de test.
 
-## Annexe B — Maquette Packet Tracer : construction et configuration des postes
+## Annexe B — Maquette Packet Tracer : topologie, adressage, tests, construction et configuration des postes
+
+### Topologie et câblage
+
+> Version allégée (20 équipements au lieu de 28) : mêmes compétences démontrées (VLAN, HSRP, ACL, NAT,
+> VPN, DHCP, sécurité des ports), avec un seul switch d'accès et un seul serveur par site, moins
+> d'appareils terminaux redondants. Voir les simplifications assumées.
+
+#### 1. Inventaire des équipements
+
+##### Site Paris (siège)
+
+| Nom | Modèle Packet Tracer | Rôle |
+|---|---|---|
+| RTR-PARIS | Router 2911 | Routeur de bordure (Internet + tunnel GRE) |
+| FW-PARIS | ASA 5505 | Pare-feu périmétrique (NAT, ACL) |
+| CORE-PARIS-SW1 | Multilayer Switch 3560-24PS | Cœur N3, HSRP actif |
+| CORE-PARIS-SW2 | Multilayer Switch 3560-24PS | Cœur N3, HSRP secours |
+| ACC-PARIS-SW | Switch 2960-24TT | Accès unique (postes, bancaire, Wi-Fi, VOIP) |
+| AP-PARIS | AccessPoint-PT | Borne Wi-Fi (VLAN invités) |
+| SRV-PARIS | Server-PT | DHCP + DNS + fichiers (HTTP/FTP), un seul serveur |
+| PC-BUR-PARIS-1 | PC-PT | Poste bureautique (VLAN 10) |
+| PC-BANCAIRE-PARIS-1 | PC-PT | Poste application KHS-Core (VLAN 20) |
+| LAPTOP-WIFI-PARIS-1 | Laptop-PT | Poste invité (VLAN 40) — **branché en filaire**, cf. note ci-dessous |
+| IPPHONE-PARIS-1 | IP Phone-PT | Téléphonie (VLAN 50, voix) |
+
+##### Site Lyon (secondaire)
+
+| Nom | Modèle Packet Tracer | Rôle |
+|---|---|---|
+| RTR-LYON | Router 2911 | Routeur de bordure |
+| FW-LYON | ASA 5505 | Pare-feu périmétrique |
+| CORE-LYON-SW | Multilayer Switch 3560-24PS | Cœur + distribution + passerelle (pas d'HSRP) |
+| ACC-LYON-SW | Switch 2960-24TT | Accès |
+| SRV-LYON | Server-PT | DHCP + DNS |
+| PC-BUR-LYON-1 | PC-PT | Poste bureautique |
+| PC-BANCAIRE-LYON-1 | PC-PT | Poste KHS-Core |
+
+##### Internet simulé
+
+| Nom | Modèle Packet Tracer | Rôle |
+|---|---|---|
+| ISP-RTR | Router 2911 | Représente le fournisseur d'accès Internet |
+| SRV-INTERNET-TEST | Server-PT | Cible de test (ping, DNS, HTTP) « côté Internet » |
+
+> **Note — LAPTOP-WIFI-PARIS-1 en filaire :** le module Wi-Fi (WPC300N) s'est révélé incompatible avec
+> le modèle Laptop-PT dans certaines versions de Packet Tracer ("Module Not Compatible"). Le laptop est
+> donc connecté par câble, sur un port d'accès VLAN 40 dédié de ACC-PARIS-SW — la compétence démontrée
+> (isolement du VLAN invités) reste strictement identique, seul le support physique change.
+
+**Total : 20 équipements** (contre 28 dans la version initiale — Wi-Fi et téléphonie ne sont démontrés
+qu'à Paris, un site suffit à prouver la compétence ; un seul serveur et un seul switch d'accès par site).
+
+#### 2. Ce qui change par rapport à la version initiale
+
+| Suppression | Remplacé par |
+|---|---|
+| DIST-PARIS-SW | Les deux cœurs se connectent **directement** à ACC-PARIS-SW (2 liens redondants) |
+| ACC-PARIS-SW2 | Fusionné dans **ACC-PARIS-SW**, qui porte tous les VLAN clients |
+| SRV-FICHIERS-PARIS | Fusionné dans **SRV-PARIS** (un serveur Packet Tracer peut cumuler DHCP, DNS, HTTP, FTP) |
+| PC-BUR-PARIS-2 | Un seul poste bureautique suffit à prouver le VLAN 10 |
+| PRINT-PARIS-1 | Aucune compétence réseau notée n'en dépend |
+| AP-LYON, LAPTOP-WIFI-LYON-1, IPPHONE-LYON-1 | Wi-Fi et VOIP déjà démontrés à Paris |
+
+#### 3. Plan de câblage
+
+| Périphérique A | Interface A | Câble | Périphérique B | Interface B |
+|---|---|---|---|---|
+| RTR-PARIS | GigabitEthernet0/0 | Automatique | ISP-RTR | GigabitEthernet0/0 |
+| RTR-LYON | GigabitEthernet0/0 | Automatique | ISP-RTR | GigabitEthernet0/1 |
+| ISP-RTR | GigabitEthernet0/2 | Automatique | SRV-INTERNET-TEST | FastEthernet0 |
+| RTR-PARIS | GigabitEthernet0/1 | Automatique | FW-PARIS | Ethernet0/0 (outside) |
+| FW-PARIS | Ethernet0/1 (inside) | Automatique | CORE-PARIS-SW1 | FastEthernet0/1 |
+| FW-PARIS | Ethernet0/2 (inside) | Automatique | CORE-PARIS-SW2 | FastEthernet0/1 |
+| RTR-LYON | GigabitEthernet0/1 | Automatique | FW-LYON | Ethernet0/0 (outside) |
+| FW-LYON | Ethernet0/1 (inside) | Automatique | CORE-LYON-SW | FastEthernet0/1 |
+| CORE-PARIS-SW1 | FastEthernet0/2 | Automatique | CORE-PARIS-SW2 | FastEthernet0/2 |
+| CORE-PARIS-SW1 | FastEthernet0/3 | Automatique | SRV-PARIS | FastEthernet0 |
+| CORE-PARIS-SW1 | FastEthernet0/4 | Automatique | ACC-PARIS-SW | FastEthernet0/1 |
+| CORE-PARIS-SW2 | FastEthernet0/3 | Automatique | ACC-PARIS-SW | FastEthernet0/2 |
+| ACC-PARIS-SW | FastEthernet0/3 | Automatique | PC-BUR-PARIS-1 | FastEthernet0 |
+| ACC-PARIS-SW | FastEthernet0/4 | Automatique | PC-BANCAIRE-PARIS-1 | FastEthernet0 |
+| ACC-PARIS-SW | FastEthernet0/5 | Automatique | AP-PARIS | Port0 |
+| ACC-PARIS-SW | FastEthernet0/6 | Automatique | LAPTOP-WIFI-PARIS-1 | FastEthernet0 |
+| ACC-PARIS-SW | FastEthernet0/7 | Automatique | IPPHONE-PARIS-1 | Port Switch |
+| CORE-LYON-SW | FastEthernet0/2 | Automatique | SRV-LYON | FastEthernet0 |
+| CORE-LYON-SW | FastEthernet0/3 | Automatique | ACC-LYON-SW | FastEthernet0/1 |
+| ACC-LYON-SW | FastEthernet0/2 | Automatique | PC-BUR-LYON-1 | FastEthernet0 |
+| ACC-LYON-SW | FastEthernet0/3 | Automatique | PC-BANCAIRE-LYON-1 | FastEthernet0 |
+
+#### 4. Schéma logique
+
+![Vue logique de la maquette Packet Tracer : adressage, redondance et liaisons](docs/figures/maquette-logique.png)
+
+### Plan d'adressage
+
+Le plan VLAN et VLSM reprend **exactement** celui du dossier,
+pour démontrer la cohérence entre la conception et la maquette. Seules les adresses des liaisons
+routeur/pare-feu/WAN (non présentes dans le dossier, propres à la construction Packet Tracer) sont
+ajoutées ici.
+
+#### Site Paris
+
+| VLAN | Usage | Réseau | Masque | Passerelle (HSRP, virtuelle) | CORE-PARIS-SW1 (physique) | CORE-PARIS-SW2 (physique) |
+|---|---|---|---|---|---|---|
+| 10 | Bureautique | 10.10.0.0/22 | 255.255.252.0 | 10.10.0.1 | 10.10.0.2 | 10.10.0.3 |
+| 20 | Bancaire (KHS-Core) | 10.10.4.0/26 | 255.255.255.192 | 10.10.4.1 | 10.10.4.2 | 10.10.4.3 |
+| 30 | Serveurs | 10.10.4.64/27 | 255.255.255.224 | 10.10.4.65 | 10.10.4.66 | 10.10.4.67 |
+| 40 | Wi-Fi invités | 10.10.8.0/24 | 255.255.255.0 | 10.10.8.1 | 10.10.8.2 | 10.10.8.3 |
+| 50 | VOIP | 10.10.10.0/23 | 255.255.254.0 | 10.10.10.1 | 10.10.10.2 | 10.10.10.3 |
+| 99 | Management | 10.10.12.0/26 | 255.255.255.192 | 10.10.12.1 | 10.10.12.2 | 10.10.12.3 |
+| 999 | Native (inutilisé, durcissement) | — | — | — | — | — |
+
+**Adresses des hôtes Paris :**
+
+| Hôte | VLAN | Adresse IP | Passerelle |
+|---|---|---|---|
+| PC-BUR-PARIS-1 | 10 | DHCP (plage 10.10.0.10–200) | 10.10.0.1 |
+| PC-BANCAIRE-PARIS-1 | 20 | 10.10.4.10/26 | 10.10.4.1 |
+| SRV-PARIS (DHCP+DNS+fichiers) | 30 | 10.10.4.70/27 (statique) | 10.10.4.65 |
+| LAPTOP-WIFI-PARIS-1 | 40 | DHCP (plage 10.10.8.10–200) | 10.10.8.1 |
+| IPPHONE-PARIS-1 | 50 | DHCP (plage 10.10.10.10–200) | 10.10.10.1 |
+
+#### Liaisons routées Paris (hors dossier, propres à la maquette)
+
+| Liaison | Réseau /30 | Extrémité A | Extrémité B |
+|---|---|---|---|
+| RTR-PARIS ↔ ISP-RTR | 203.0.113.0/30 | RTR-PARIS Gi0/0 = .2 | ISP-RTR Gi0/0 = .1 |
+| RTR-PARIS ↔ FW-PARIS | 10.10.254.0/30 | RTR-PARIS Gi0/1 = .1 | FW-PARIS Eth0/0 (outside) = .2 |
+| FW-PARIS ↔ CORE-PARIS-SW1/SW2 (VLAN 100, transit partagé) | 10.10.254.8/29 | FW-PARIS Eth0/1+0/2 (inside) = .9 | CORE-PARIS-SW1 = .10 · CORE-PARIS-SW2 = .11 · adresse virtuelle HSRP = .12 |
+| CORE-PARIS-SW1 ↔ ACC-PARIS-SW | trunk VLAN 10,20,40,50,99 | Fa0/1 | Fa0/1 |
+| CORE-PARIS-SW2 ↔ ACC-PARIS-SW | trunk VLAN 10,20,40,50,99 | Fa0/1 | Fa0/2 |
+| Tunnel GRE Paris (Tunnel0) | 172.16.0.0/30 | RTR-PARIS = .1 | (RTR-LYON = .2) |
+
+#### Site Lyon
+
+| VLAN | Usage | Réseau | Masque | Passerelle (CORE-LYON-SW) |
+|---|---|---|---|---|
+| 10 | Bureautique | 10.20.0.0/24 | 255.255.255.0 | 10.20.0.1 |
+| 20 | Bancaire (KHS-Core) | 10.20.1.0/27 | 255.255.255.224 | 10.20.1.1 |
+| 30 | Serveurs | 10.20.1.32/28 | 255.255.255.240 | 10.20.1.33 |
+| 40 | Wi-Fi invités | 10.20.2.0/25 | 255.255.255.128 | 10.20.2.1 |
+| 50 | VOIP | 10.20.2.128/25 | 255.255.255.128 | 10.20.2.129 |
+| 99 | Management | 10.20.3.0/27 | 255.255.255.224 | 10.20.3.1 |
+
+**Adresses des hôtes Lyon :**
+
+| Hôte | VLAN | Adresse IP | Passerelle |
+|---|---|---|---|
+| PC-BUR-LYON-1 | 10 | DHCP (plage 10.20.0.10–200) | 10.20.0.1 |
+| PC-BANCAIRE-LYON-1 | 20 | 10.20.1.10/27 | 10.20.1.1 |
+| SRV-LYON (DHCP+DNS) | 30 | 10.20.1.40/28 (statique) | 10.20.1.33 |
+
+#### Liaisons routées Lyon
+
+| Liaison | Réseau /30 | Extrémité A | Extrémité B |
+|---|---|---|---|
+| RTR-LYON ↔ ISP-RTR | 203.0.113.4/30 | RTR-LYON Gi0/0 = .6 | ISP-RTR Gi0/1 = .5 |
+| RTR-LYON ↔ FW-LYON | 10.20.254.0/30 | RTR-LYON Gi0/1 = .1 | FW-LYON Eth0/0 (outside) = .2 |
+| FW-LYON ↔ CORE-LYON-SW | 10.20.254.4/30 | FW-LYON Eth0/1 (inside) = .5 | CORE-LYON-SW Gi0/1 = .6 |
+| Tunnel GRE Lyon (Tunnel0) | 172.16.0.0/30 | RTR-LYON = .2 | (RTR-PARIS = .1) |
+
+#### Internet simulé
+
+| Liaison | Réseau /30 | Extrémité A | Extrémité B |
+|---|---|---|---|
+| ISP-RTR ↔ SRV-INTERNET-TEST | 203.0.113.8/30 | ISP-RTR Gi0/2 = .9 | SRV-INTERNET-TEST = .10 |
+
+#### Logique de routage (résumé)
+
+- **RTR-PARIS / RTR-LYON** : route par défaut vers `ISP-RTR` (Internet) + route statique spécifique vers
+  le réseau distant (10.20.0.0/16 ou 10.10.0.0/16) via le **Tunnel0**.
+- **FW-PARIS / FW-LYON** : route par défaut vers le routeur de site (`outside`) ; exemption de NAT
+  (Network Address Translation) pour le trafic à destination du site distant (trafic inter-site jamais
+  traduit, uniquement le trafic réellement destiné à Internet).
+- **CORE-PARIS-SW1/2 / CORE-LYON-SW** : route par défaut vers le pare-feu (`inside`).
+
+Cette logique est détaillée avec la syntaxe exacte dans les fichiers de configs/.
+
+### Plan de test
+
+Cohérent avec le cahier de tests du dossier, adapté à ce qui
+est concrètement observable dans la maquette Packet Tracer.
+
+#### Tests fonctionnels de base
+
+| # | Test | Méthode | Résultat attendu |
+|---|---|---|---|
+| PT01 | Connectivité locale | `ping 10.10.0.1` depuis PC-BUR-PARIS-1 | Réponse OK (passerelle HSRP) |
+| PT02 | Attribution DHCP | `ipconfig` sur PC-BUR-PARIS-1 | IP dans `10.10.0.0/22`, passerelle `10.10.0.1` |
+| PT03 | Inter-VLAN autorisé | `ping` de PC-BANCAIRE-PARIS-1 vers SRV-PARIS (10.10.4.70) | Réponse OK |
+| PT04 | Isolation VLAN invités | `ping 10.10.0.10` depuis LAPTOP-WIFI-PARIS-1 | **Échoue** (bloqué par `ACL-INVITES`) |
+| PT05 | Accès Internet des invités | `ping 203.0.113.10` (SRV-INTERNET-TEST) depuis LAPTOP-WIFI-PARIS-1 | Réponse OK (l'ACL bloque le LAN interne, pas Internet) |
+| PT06 | NAT sortant | `ping 203.0.113.10` depuis PC-BANCAIRE-PARIS-1, puis `show ip nat translations` sur RTR-PARIS | Une entrée de traduction apparaît |
+| PT07 | Connectivité inter-site | `ping` de PC-BUR-PARIS-1 vers PC-BUR-LYON-1 | Réponse OK, via le tunnel GRE |
+| PT08 | Exemption de NAT inter-site | `show ip nat translations` sur RTR-PARIS après PT07 | **Aucune** entrée pour la destination 10.20.x.x |
+| PT09 | Téléphonie | Sur IPPHONE-PARIS-1, vérifier l'obtention d'une IP dans `10.10.10.0/23` | Voice VLAN fonctionnel |
+| PT10 | Filtrage du pare-feu | Depuis RTR-PARIS (zone *outside*), `ping 10.10.254.2` (interface outside de l'ASA) puis `ping 10.10.0.11` (PC-BUR-PARIS-1) | Les deux **échouent** : l'ASA reste muet côté Internet et l'ACL `OUTSIDE-IN` n'admet en entrée que le LAN de Lyon — alors que la route existe (`10.10.0.0/16 via 10.10.254.2`, utilisée avec succès par PT07) |
+
+#### Tests de résilience (les plus importants pour la soutenance)
+
+##### PT11 — Bascule HSRP (Hot Standby Router Protocol)
+
+1. Lancer un `ping -t 10.10.0.1` en continu depuis PC-BUR-PARIS-1 (onglet Desktop → Command Prompt).
+2. Sur CORE-PARIS-SW1, exécuter `show standby brief` pour confirmer qu'il est **Active**.
+3. Mettre CORE-PARIS-SW1 hors service : le 3560 de Packet Tracer n'a pas d'interrupteur, on coupe donc
+   tous ses ports (`interface range FastEthernet0/1 - 24 , GigabitEthernet0/1 - 2` puis `shutdown`),
+   ce qui équivaut, vu du réseau, à une perte totale de l'équipement.
+4. Observer le ping : quelques paquets perdus puis reprise automatique — CORE-PARIS-SW2 devient actif.
+5. Vérifier avec `show standby brief` sur CORE-PARIS-SW2 qu'il est passé à l'état **Active**.
+
+**Résultat attendu :** interruption de quelques secondes maximum, aucune reconfiguration manuelle
+nécessaire — démontre la suppression du point de défaillance unique identifié en audit (constat **R1**).
+
+##### PT12 — Redondance de l'uplink cœur → pare-feu
+
+1. Avec CORE-PARIS-SW1 toujours éteint (suite du test précédent), tenter `ping 203.0.113.10` depuis
+   PC-BANCAIRE-PARIS-1.
+2. **Résultat attendu :** la réponse fonctionne toujours — le trafic emprunte désormais CORE-PARIS-SW2,
+   raccordé indépendamment au pare-feu via le VLAN de transit 100 (cf. README).
+3. Rallumer CORE-PARIS-SW1 et vérifier, avec `show standby brief`, qu'il reprend le rôle actif après
+   convergence (préemption activée).
+
+##### PT13 — Panne du lien inter-site
+
+1. Débrancher (ou désactiver l'interface Tunnel0/l'interface physique sous-jacente) le lien entre
+   RTR-PARIS et ISP-RTR.
+2. Tenter `ping` de PC-BUR-PARIS-1 vers PC-BUR-LYON-1.
+3. **Résultat attendu :** échec — confirme que la redondance inter-site réelle nécessiterait un second
+   tunnel sur un second lien FAI, comme documenté dans le
+   Lot A du dossier (simplification assumée de la
+   maquette, cf. README).
+
+#### Vérifications complémentaires (commandes `show`)
+
+| Commande | Où | Ce qu'elle prouve |
+|---|---|---|
+| `show vlan brief` | Tous les switches | VLAN correctement créés et ports assignés |
+| `show ip interface brief` | Cœurs, routeurs | Toutes les interfaces `up/up` |
+| `show standby brief` | CORE-PARIS-SW1/SW2 | État HSRP (Active/Standby, priorités) |
+| `show ip route` | RTR-PARIS, RTR-LYON, cœurs | Présence des routes par défaut et de la route inter-site |
+| `show ip nat translations` / `show ip nat statistics` | RTR-PARIS, RTR-LYON | NAT actif uniquement pour le trafic Internet |
+| `show interfaces trunk` | Tous les switches | VLAN autorisés cohérents avec le plan |
+| `show port-security` | Switches d'accès | Nombre d'adresses MAC autorisées par port |
+| `show crypto session` *(si IPsec ajouté en option)* | RTR-PARIS, RTR-LYON | Tunnel IPsec établi au-dessus du GRE |
 
 ### Guide de construction pas-à-pas
 
