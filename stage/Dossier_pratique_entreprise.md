@@ -257,8 +257,8 @@ en cas d'erreur dans l'interface. Chaque modification suit une chaîne de déplo
 
 ![Chaîne de déploiement continu](docs/figures/stage-deploiement.png)
 
-Avec mon associée, je prépare également la mise en place d'un **portail numérique pour la Cour suprême
-du Cameroun** : une mission de diagnostic a été validée et doit se tenir en fin d'année.
+Avec mon associée, je prépare également la mise en place d'un **portail numérique pour une institution
+de l'État camerounais** : une mission de diagnostic a été validée et doit se tenir en fin d'année.
 
 # Bilan
 
@@ -268,7 +268,7 @@ du Cameroun** : une mission de diagnostic a été validée et doit se tenir en f
 | Déployer l'infrastructure | Administration d'un tenant Microsoft 365 et de SharePoint ; déploiement continu avec GitHub et Vercel |
 | Sécuriser | Étiquettes de sensibilité et politiques Purview ; sécurité au niveau de la base (RLS) ; SC-900 |
 | Manager la performance | Recette de la plateforme d'ARCHIA365 et retours utilisateurs ; suivi de l'usage des étiquettes |
-| Gérer les nouveaux projets | Création de RECERT : site, plateforme d'entraînement et application mobile d'aide à l'emploi ; préparation du diagnostic pour la Cour suprême du Cameroun |
+| Gérer les nouveaux projets | Création de RECERT : site, plateforme d'entraînement et application mobile d'aide à l'emploi ; préparation du diagnostic pour une institution de l'État camerounais |
 
 Ce stage m'a permis de passer de la théorie des certifications à la pratique : administrer un
 environnement Microsoft 365 réel, protéger des données avec Purview et contribuer à la qualité d'une
