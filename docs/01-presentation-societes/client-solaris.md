@@ -36,7 +36,7 @@ clients et le respect des exigences ACPR/RGPD.
 ## Infrastructure et contexte technique (synthèse)
 
 KHS Bank exploite un système d'information vieillissant, hérité de choix technologiques successifs non
-harmonisés entre le siège et le site de Lyon (cf. [cahier des charges](../02-cahier-des-charges/cahier-des-charges-khs-bank.md)
+harmonisés entre le siège et le site de Lyon (cf. [cahier des charges](../02-cahier-des-charges/cahier-des-charges-solaris.md)
 pour le détail complet) : postes sous Windows 8, annuaire Active Directory 2016, messagerie
 Exchange 2013, base SQL Server 2012, liaison VPN unique entre sites sans redondance. Cette dette
 technique, conjuguée à l'absence de SOC et de PCA formalisé, constitue le principal facteur de risque

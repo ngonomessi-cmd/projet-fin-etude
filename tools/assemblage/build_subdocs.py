@@ -22,7 +22,7 @@ COVER_TEMPLATE = """::: {{custom-style="Title"}}
 
 &nbsp;
 
-**Client :** KHS Bank
+**Client :** Solaris
 
 **Prestataire :** MOM-TECH
 
@@ -33,24 +33,24 @@ COVER_TEMPLATE = """::: {{custom-style="Title"}}
 
 DOCS = [
     {
-        "out": "Presentation_des_societes_KHS_Bank_MOM-TECH.md",
+        "out": "Presentation_des_societes_Solaris_MOM-TECH.md",
         "title": "PRÉSENTATION DES SOCIÉTÉS",
-        "subtitle": "Client : KHS Bank — Prestataire : MOM-TECH",
+        "subtitle": "Client : Solaris — Prestataire : MOM-TECH",
         "parts": [
-            "01-presentation-societes/client-khs-bank.md",
+            "01-presentation-societes/client-solaris.md",
             "01-presentation-societes/prestataire-mom-tech.md",
         ],
     },
     {
         "out": "Etude_cahier_des_charges_et_evaluation_du_besoin.md",
         "title": "ÉTUDE DU CAHIER DES CHARGES  \nET ÉVALUATION DU BESOIN",
-        "subtitle": "Migration et sécurisation du système d'information de KHS Bank",
+        "subtitle": "Évolution et sécurisation du système d'information de Solaris",
         "parts": [
             "02-cahier-des-charges/etude-cahier-des-charges.md",
         ],
         "annex": {
-            "title": "Annexe — Cahier des charges KHS Bank (texte intégral)",
-            "file": "02-cahier-des-charges/cahier-des-charges-khs-bank.md",
+            "title": "Annexe — Cahier des charges Solaris (texte intégral)",
+            "file": "02-cahier-des-charges/cahier-des-charges-solaris.md",
         },
     },
 ]

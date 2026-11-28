@@ -2,7 +2,7 @@
 
 ## Synthèse du projet
 
-Le [cahier des charges](../02-cahier-des-charges/cahier-des-charges-khs-bank.md) de KHS Bank exprimait
+Le [cahier des charges](../02-cahier-des-charges/cahier-des-charges-solaris.md) de KHS Bank exprimait
 un besoin double : moderniser un système d'information vieillissant et hétérogène, et le mettre en
 conformité avec les exigences strictes du secteur bancaire (ACPR, DSP2, PCI-DSS, RGPD). L'
 [audit de l'existant](../04-audit-existant/) a mis en évidence dix-sept constats de criticité élevée (sur 23 relevés),

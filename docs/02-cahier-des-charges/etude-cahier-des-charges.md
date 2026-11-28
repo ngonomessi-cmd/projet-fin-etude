@@ -1,6 +1,6 @@
 # Étude du cahier des charges et évaluation du besoin
 
-> Analyse du [cahier des charges KHS Bank](cahier-des-charges-khs-bank.md) par MOM-TECH, préalable à
+> Analyse du [cahier des charges KHS Bank](cahier-des-charges-solaris.md) par MOM-TECH, préalable à
 > toute proposition de solution. Cette étude structure les besoins exprimés par domaine, formalise les
 > contraintes à respecter et fixe la méthode d'audit qui sera mise en œuvre (cf. [audit de l'existant](../04-audit-existant/)).
 

@@ -1,6 +1,6 @@
 # Gestion de projet — Migration et sécurisation du SI de KHS Bank
 
-Cette section formalise la gestion de projet exigée par le [cahier des charges](../02-cahier-des-charges/cahier-des-charges-khs-bank.md) :
+Cette section formalise la gestion de projet exigée par le [cahier des charges](../02-cahier-des-charges/cahier-des-charges-solaris.md) :
 structuration en deux sous-équipes, instance de pilotage, gestion des risques, indicateurs de suivi,
 démarche ITIL v4.
 

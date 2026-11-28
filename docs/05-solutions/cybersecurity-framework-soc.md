@@ -1,6 +1,6 @@
 # Préparation de la cybersecurity framework et mise en place du SOC
 
-*Répond aux sections 5, 6 et 7 du [cahier des charges KHS Bank](../02-cahier-des-charges/cahier-des-charges-khs-bank.md).*
+*Répond aux sections 5, 6 et 7 du [cahier des charges KHS Bank](../02-cahier-des-charges/cahier-des-charges-solaris.md).*
 
 ## 1. Cybersecurity framework
 

@@ -1,6 +1,6 @@
 # Propositions de solutions
 
-Chaque lot du [cahier des charges](../02-cahier-des-charges/cahier-des-charges-khs-bank.md) est traité
+Chaque lot du [cahier des charges](../02-cahier-des-charges/cahier-des-charges-solaris.md) est traité
 individuellement, avec un fil conducteur cohérent :
 
 - **Réseau** : Cisco (cœur/distribution/accès) + Fortinet (pare-feu/IPS), en cohérence avec le parc

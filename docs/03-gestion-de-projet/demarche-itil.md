@@ -1,6 +1,6 @@
 # Démarche ITIL v4
 
-Le [cahier des charges](../02-cahier-des-charges/cahier-des-charges-khs-bank.md) impose que la démarche
+Le [cahier des charges](../02-cahier-des-charges/cahier-des-charges-solaris.md) impose que la démarche
 projet s'appuie sur le référentiel **ITIL v4**. MOM-TECH structure donc le projet autour du **Système de
 Valeur des Services (SVS)** et de sa **chaîne de valeur des services (Service Value Chain)**, plutôt que
 sur les seuls processus séquentiels historiques d'ITIL v3.

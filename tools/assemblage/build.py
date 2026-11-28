@@ -67,7 +67,7 @@ def h1(title: str) -> str:
 
 PARTS = [
     ("1. Présentation des sociétés", [
-        "01-presentation-societes/client-khs-bank.md",
+        "01-presentation-societes/client-solaris.md",
         "01-presentation-societes/prestataire-mom-tech.md",
     ]),
     ("2. Étude du cahier des charges et évaluation du besoin", [
@@ -140,8 +140,8 @@ PARTS = [
 ]
 
 ANNEXES = [
-    ("Annexe A — Cahier des charges KHS Bank (texte intégral)", [
-        "02-cahier-des-charges/cahier-des-charges-khs-bank.md",
+    ("Annexe A — Cahier des charges Solaris (texte intégral)", [
+        "02-cahier-des-charges/cahier-des-charges-solaris.md",
     ]),
     ("Annexe B — Maquette Packet Tracer : topologie, adressage, tests, construction et configuration des postes", [
         "10-packet-tracer/01-topologie-et-cablage.md",
@@ -161,7 +161,7 @@ DOSSIER DE MISE EN SITUATION PROFESSIONNELLE
 :::
 
 ::: {custom-style="Subtitle"}
-Migration et sécurisation du système d'information de KHS Bank
+Évolution et sécurisation du système d'information de Solaris
 :::
 
 **Titre RNCP Ingénieur Systèmes, Réseaux et Cybersécurité — Niveau 7 (EU)**
@@ -170,7 +170,7 @@ Migration et sécurisation du système d'information de KHS Bank
 
 &nbsp;
 
-**Client :** KHS Bank
+**Client :** Solaris
 
 **Prestataire :** MOM-TECH
 
