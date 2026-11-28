@@ -29,7 +29,7 @@ Julien Joël NGONO MESSI conduit la présentation (ouverture, enchaînements, cl
 | 16 à 21 | GED sécurisée (Lot F), preuve de sécurité, démonstration, courrier | **Julien Joël** |
 | 22 à 26 | Bilan financier, recette, conclusion | *à répartir* (clôture par Julien Joël) |
 
-Chaque changement de présentateur se fait par une phrase de passage (« Je passe la parole à … pour … ») ; prévoir deux répétitions complètes.
+Chaque changement de présentateur se fait par une phrase de passage (« La parole est maintenant à … pour … ») ; prévoir deux répétitions complètes.
 
 # 3. Trame orale diapositive par diapositive
 
@@ -37,12 +37,12 @@ Les mêmes textes figurent dans les notes du fichier PowerPoint (mode présentat
 
 | N° | Message à faire passer | Phrase d'accroche |
 |---:|---|---|
-| 1 | Sujet, rôle, plan | « Je vais vous présenter l'évolution et la sécurisation du système d'information de Solaris, réalisées pour MOM-TECH. » |
+| 1 | Sujet, rôle, plan | « Nous allons vous présenter l'évolution et la sécurisation du système d'information de Solaris, réalisées pour MOM-TECH. » |
 | 2 | Annoncer le plan | « Quatre temps, puis deux démonstrations. » |
 | 3 | Intercalaire : Partie 1, les acteurs | « Commençons par les acteurs du projet. » |
 | 4 | Solaris : écologie industrielle, données très sensibles, SI vieillissant | « Quatre plateformes, dont les résidus radioactifs ; 980 utilisateurs sur deux sites ; des lenteurs qui poussent certains vers la 4G et le FTP. » |
 | 5 | MOM-TECH : trois pôles, équipe de 4 ingénieurs | « Notre conviction : la sécurité se pense dès la conception. » |
-| 6 | L'équipe : 4 ingénieurs et leurs rôles ; Julien Joël présente le Lot F et la maquette réseau | « J'ai réalisé la GED sécurisée et la maquette Packet Tracer ; je vous les présente. » |
+| 6 | L'équipe : 4 ingénieurs et leurs rôles ; Julien Joël présente le Lot F et la maquette réseau | « Nous avons réalisé la GED sécurisée et la maquette Packet Tracer ; nous vous les présentons. » |
 | 7 | Intercalaire : Partie 2, le cahier des charges | « Voyons ce que demandait le cahier des charges. » |
 | 8 | Cinq objectifs, contraintes fortes, 26 semaines | « Le point dur : une gêne temporaire est admise, jamais l'arrêt total d'un service. » |
 | 9 | Intercalaire : Partie 3, les actions réalisées | « Passons aux actions réalisées. » |
@@ -50,9 +50,9 @@ Les mêmes textes figurent dans les notes du fichier PowerPoint (mode présentat
 | 11 | Audit : 21 constats critiques (sur 29) en 3 axes | « Redondance, détection et continuité, protection des données sensibles. » |
 | 12 | Trois piliers pour limiter la fragmentation des éditeurs | « Moins d'éditeurs, moins de failles d'intégration. » |
 | 13 | Architecture cible et migration en 7 étapes | « Coexistence progressive : aucun arrêt total. Et en cas de crise, un site temporaire ouvert en moins d'une heure. » |
-| 14 | Maquette Packet Tracer : deux sites, HSRP, VLAN, ASA, GRE | « Pour ne pas rester sur le papier, j'ai construit l'architecture réseau dans Packet Tracer, avec le même plan d'adressage que le dossier. » |
-| 15 | La recette réalisée : 13/13 conformes, bascule en 6 s, 11 anomalies corrigées | « Je coupe le cœur actif pendant un ping continu : six secondes de coupure, puis le second cœur reprend seul. C'est la fin du point de défaillance unique R1. Et la recette a trouvé onze anomalies, toutes corrigées. » |
-| 16 | Intercalaire : Partie 4, la GED sécurisée | « J'en viens au cœur de mon travail : la GED sécurisée. » |
+| 14 | Maquette Packet Tracer : deux sites, HSRP, VLAN, ASA, GRE | « Pour ne pas rester sur le papier, nous avons construit l'architecture réseau dans Packet Tracer, avec le même plan d'adressage que le dossier. » |
+| 15 | La recette réalisée : 13/13 conformes, bascule en 6 s, 11 anomalies corrigées | « Nous coupons le cœur actif pendant un ping continu : six secondes de coupure, puis le second cœur reprend seul. C'est la fin du point de défaillance unique R1. Et la recette a trouvé onze anomalies, toutes corrigées. » |
+| 16 | Intercalaire : Partie 4, la GED sécurisée | « Nous en venons au cœur de notre travail : la GED sécurisée. » |
 | 17 | Lot F : une GED réalisée par MOM-TECH, avec ateliers Word/Excel/PowerPoint intégrés | « Les agents créent leurs documents directement dans la GED : ils naissent classés, référencés et tracés. Microsoft 365 reste le socle des postes et de l'identité. » |
 | 18 | La sécurité est dans la base, pas dans le code | « Même si l'application avait un défaut, la base refuserait l'accès. » |
 | 19 | Preuve en situation : un rédacteur refusé | « Voici le site déployé : un rédacteur force l'adresse d'administration. Refus à trois niveaux : menu, page, et surtout la base. » |
@@ -62,7 +62,7 @@ Les mêmes textes figurent dans les notes du fichier PowerPoint (mode présentat
 | 23 | ≈ 5,0 M€ d'investissement, ≈ 1,6 M€/an, ≈ 13 % du budget | « Le coût récurrent laisse de la marge sur le budget de 12 M€, et on rend environ 28 700 heures de travail par an. » |
 | 24 | Recette : tous les tests de l'extrait sont conformes | « Chaque exigence critique a un test et un résultat attendu. » |
 | 25 | Objectifs atteints, perspectives | « 21 constats critiques traités, aucun arrêt de service. Prochaines étapes : l'IA pour anticiper les pics de crise, un cloud souverain. » |
-| 26 | Remerciements | « Je suis à votre disposition pour vos questions. » |
+| 26 | Remerciements | « Nous sommes à votre disposition pour vos questions. » |
 
 # 4. Scénario de démonstration (8 à 10 minutes)
 
