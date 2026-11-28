@@ -24,3 +24,8 @@ L'audit a été mené par les deux sous-équipes projet, en s'appuyant sur : la 
 fournie par la DSI de KHS Bank, des relevés techniques sur site (câblage, baies, configurations
 d'équipements), des entretiens avec le Responsable Infrastructure & Réseau, le RSSI et un panel
 d'utilisateurs représentatif de chaque service.
+
+Les entretiens sont complétés par un **questionnaire en ligne** adressé à l'ensemble des collaborateurs :
+lenteurs ressenties et moments de la journée concernés, applications utilisées, besoins de mobilité et de
+travail à distance, difficultés d'accessibilité éventuelles. Ses résultats ont servi à définir les profils
+d'usage du Lot B et les besoins d'accès distants.

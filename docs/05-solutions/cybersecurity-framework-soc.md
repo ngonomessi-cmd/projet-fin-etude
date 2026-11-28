@@ -44,6 +44,10 @@ scénarios spécifiques au secteur bancaire : connexions atypiques à des heures
 enchaînement de transactions suspectes dans KHS-Core, exfiltration massive de documents depuis la GED
 — un axe différenciant porté par le pôle IA & Data de MOM-TECH.
 
+Sentinel est enrichi par des flux de **renseignement sur les menaces** (*threat intelligence*) : les
+indicateurs de compromission publiés par Microsoft et par le CERT-FR de l'ANSSI (adresses, domaines,
+empreintes de fichiers malveillants) sont importés et rapprochés automatiquement des journaux.
+
 ### Planning préliminaire de réalisation
 
 | Étape | Contenu | Phase du projet |

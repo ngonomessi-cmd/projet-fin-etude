@@ -1,6 +1,6 @@
 # Résultats de la recette de la maquette
 
-La recette de la maquette a été menée le 15 novembre 2026 en suivant le [plan de test](05-plan-de-test.md).
+La recette de la maquette a été menée le 15 novembre 2026 en suivant le [plan de test](05-plan-de-test.md) (topologie, plan d'adressage et plan de test détaillés en annexe B).
 Chaque test a été exécuté sur la maquette réelle ; les résultats ci-dessous sont ceux relevés à l'écran (le
 relevé chronologique complet figure dans le [journal de recette](07-journal-de-recette.md)).
 

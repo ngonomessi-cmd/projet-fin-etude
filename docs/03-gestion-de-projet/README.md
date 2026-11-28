@@ -24,6 +24,15 @@ Un **Comité de Pilotage (COPIL)** est institué, réunissant mensuellement :
 Le COPIL valide les livrables de chaque phase, arbitre les risques remontés et autorise le passage à la
 phase suivante (jalons de type *Go/No-Go*).
 
+## Méthode de conduite : phases ITIL et itérations agiles
+
+Le projet suit un découpage en six phases validées en COPIL, imposé par la démarche ITIL v4 et par les
+jalons contractuels. À l'intérieur des phases de déploiement, le travail est organisé de façon agile :
+chaque sous-équipe avance par itérations de deux semaines, avec une réunion quotidienne courte, un
+tableau des tâches partagé et une revue en fin d'itération avec les référents de KHS Bank. Les priorités
+sont ajustées à chaque revue selon les risques remontés (registre des risques) et les retours des
+utilisateurs pilotes.
+
 ## Indicateurs de suivi du projet
 
 | Indicateur | Cible | Fréquence de suivi |

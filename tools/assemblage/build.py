@@ -105,6 +105,7 @@ PARTS = [
         "05-solutions/lot-j-deploiements-mises-a-jour.md",
         "05-solutions/lots-complementaires.md",
         "05-solutions/cybersecurity-framework-soc.md",
+        "05-solutions/exigences-transverses.md",
     ]),
     ("6. Architecture cible", [
         "06-architecture/README.md",
@@ -134,9 +135,6 @@ PARTS = [
     ]),
     ("10. Maquette Cisco Packet Tracer", [
         "10-packet-tracer/README.md",
-        "10-packet-tracer/01-topologie-et-cablage.md",
-        "10-packet-tracer/02-plan-adressage.md",
-        "10-packet-tracer/05-plan-de-test.md",
         "10-packet-tracer/06-resultats-recette.md",
     ]),
 ]
@@ -145,7 +143,10 @@ ANNEXES = [
     ("Annexe A — Cahier des charges KHS Bank (texte intégral)", [
         "02-cahier-des-charges/cahier-des-charges-khs-bank.md",
     ]),
-    ("Annexe B — Maquette Packet Tracer : construction et configuration des postes", [
+    ("Annexe B — Maquette Packet Tracer : topologie, adressage, tests, construction et configuration des postes", [
+        "10-packet-tracer/01-topologie-et-cablage.md",
+        "10-packet-tracer/02-plan-adressage.md",
+        "10-packet-tracer/05-plan-de-test.md",
         "10-packet-tracer/03-guide-construction.md",
         "10-packet-tracer/04-configuration-serveurs-et-postes.md",
     ]),

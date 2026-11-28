@@ -57,3 +57,4 @@ l'ensemble des exigences réglementaires (RGPD, ACPR, DSP2, PCI-DSS) identifiée
 
 - [Préparation de la cybersecurity framework et mise en place du SOC](cybersecurity-framework-soc.md)
   (cahier des charges §5, §6, §7)
+- [Exigences transverses : RSE, accessibilité et travail à distance](exigences-transverses.md)

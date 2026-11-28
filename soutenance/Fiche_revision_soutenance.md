@@ -45,7 +45,7 @@ qu'il faut être le plus solide.
 | C02 | Analyse de l'audit | Matrice de criticité, 17 constats élevés, trois axes : redondance, détection/continuité, protection des données |
 | C03 | Besoins et choix des ressources | Local (cluster VMware 2 sites), cloud (M365, sauvegarde immuable), hybride (Entra ID Connect) |
 | C04 | Besoins des utilisateurs | Profils : métiers sensibles (conseillers, back-office, ≈ 600) en client léger VDI ; fonctions support et nomades (≈ 320) en client lourd chiffré BitLocker (Lot B) |
-| C05 | Conformité, RGPD, ITIL, RSE | RGPD/ACPR/DSP2/PCI-DSS dans chaque lot, ANSSI, ITIL v4 (4 dimensions, chaîne de valeur). **RSE et accessibilité : voir § 4** |
+| C05 | Conformité, RGPD, ITIL, RSE | RGPD/ACPR/DSP2/PCI-DSS dans chaque lot, ANSSI, ITIL v4 (4 dimensions, chaîne de valeur), RSE et accessibilité (§ 4) |
 | C06 | HA et budget | Aucun point de défaillance unique : stack Catalyst, FortiGate en HA, double FAI, cluster VMware. Budget tenu (11 % du budget annuel) |
 
 ## BC02 — Déployer l'infrastructure (coef. 5)
@@ -64,7 +64,7 @@ qu'il faut être le plus solide.
 | C11 | SIEM, SOC, règles de pare-feu | Microsoft Sentinel (SIEM/SOAR, UEBA), SOC 24/7, règles FortiGate, segmentation |
 | C12 | Simulation d'attaque, IDS/IPS, PSSI, bascule | Simulations d'incident et exercices de crise semestriels, pentest externe annuel (ANSSI), IPS FortiGate, PSSI, plan de cyber-crise |
 | C13 | AV, IDS/IPS, SIEM, zones | Defender for Endpoint (EDR/XDR), IPS, Sentinel ; zones : DMZ, VLAN bancaire isolé, invités isolés (preuve PT04) |
-| C14-15 | Accès distants | Entra ID Application Proxy et accès conditionnel avec MFA, VPN IPsec redondant entre sites (double FAI). **Télétravail : voir § 4** |
+| C14-15 | Accès distants | Entra ID Application Proxy et accès conditionnel avec MFA, VPN IPsec redondant entre sites (double FAI). Télétravail : § 4 |
 | C16 | PSSI, MFA, IAM, AD | MFA Conditional Access (DSP2), Entra ID hybride, PIM pour les comptes à privilèges, Defender for Office 365 contre le phishing |
 | C17 | CNIL, RGPD, droits d'accès | Classification et DLP Purview, GED avec droits par rôle et département, archivage scellé |
 | C18 | ACL, chiffrement | ACL inter-VLAN, BitLocker, TLS, URL signées de 5 min dans la GED, sauvegarde immuable |
@@ -90,21 +90,20 @@ qu'il faut être le plus solide.
 | C29-30 | Formation, transfert de compétences | Plan de formation (utilisateurs + équipes internes, 90 k€), référents désignés, réponse au risque P4 |
 | C31 | Anglais technique | **Épreuve écrite à part** : compte-rendu de veille à partir de sources anglophones |
 
-# 4. Points faibles à anticiper (le dossier en parle peu ou pas)
+# 4. Les sujets ajoutés au dossier : à savoir présenter
 
-Ces réponses sont des **propositions à formuler à l'oral** : présentez-les comme ce que MOM-TECH
-prévoit ou recommande, pas comme des éléments déjà décrits dans le dossier.
+Ces sujets, cités par la grille, ont été ajoutés au dossier. Sachez dire où ils se trouvent.
 
-| Sujet | Réponse prête |
-|---|---|
-| **RSE / Green IT** (titre du BC01) | Mutualisation des serveurs par la virtualisation (moins d'énergie), réemploi ou recyclage DEEE des 920 anciens postes, VDI qui prolonge la vie des postes légers, supervision de la consommation |
-| **Accessibilité / handicap** (C03, C05, C24, C30) | Postes Windows 11 et M365 avec outils d'accessibilité natifs (lecteur d'écran, sous-titres Teams), formations adaptées et en petits groupes, aménagement des plannings et des postes pour les membres de l'équipe concernés |
-| **Télétravail** (C14-15) | Accès aux applications publiées via Entra ID Application Proxy, sans VPN client, avec MFA et accès conditionnel. Alternative : VPN SSL FortiClient sur les FortiGate |
-| **MPLS / SD-WAN** (C14) | Choix retenu : VPN IPsec sur deux FAI. Le SD-WAN FortiGate est l'évolution naturelle (pilotage des liens) |
-| **Méthode agile** (C24) | Pilotage en cycle en V par phases (ITIL), mais déploiement par itérations et lots, avec points d'avancement hebdomadaires |
-| **Enquêtes utilisateurs** (C26) | Entretiens avec le panel d'utilisateurs pendant l'audit, profils d'usage du Lot B |
-| **Threat intelligence** (C12) | Flux de renseignement intégrés à Sentinel et Defender (Microsoft Threat Intelligence) |
-| **KHS Bank au lieu de Solaris** | Le modèle demande à être adapté ; tous les lots et exigences du modèle sont traités |
+| Sujet | Où | L'essentiel |
+|---|---|---|
+| **RSE / Green IT** (titre du BC01, C05) | Partie 5, « Exigences transverses » | Consolidation sur 4 hôtes ESXi (veille DPM la nuit), VDI qui allonge la vie des postes, réemploi puis recyclage DEEE avec destruction certifiée des disques, stratégies d'alimentation Intune, indicateur kWh par utilisateur, critères environnementaux dans les achats |
+| **Accessibilité / handicap** (C03, C05, C24, C30) | Partie 5, « Exigences transverses » | Outils natifs Windows 11 et M365 (Narrateur, sous-titres Teams, vérificateur Office), postes adaptés recensés et testés, RGAA pour la GED et les applications web, formations en petits groupes, référent handicap associé |
+| **Télétravail et nomades** (C14-15) | Partie 5, « Exigences transverses » | Applications via Entra ID Application Proxy (sans VPN) ; KHS-Core via bureau virtuel Horizon ; nomades en VPN IPsec FortiClient avec certificat et MFA ; administrateurs via bastion PAM et Entra PIM |
+| **MPLS / SD-WAN** (C14) | Même section | Deux FAI par site ; le SD-WAN des FortiGate répartit le trafic selon sa criticité, sans MPLS opérateur |
+| **Méthode agile** (C24) | Partie 3, « Méthode de conduite » | Six phases ITIL validées en COPIL ; dans le déploiement, itérations de deux semaines, réunion quotidienne, revue avec les référents KHS |
+| **Enquête utilisateurs** (C26) | Partie 4, introduction de l'audit | Entretiens + questionnaire en ligne à tous les collaborateurs (lenteurs, applications, mobilité, accessibilité) |
+| **Threat intelligence** (C12) | Partie 5, SOC | Indicateurs de compromission Microsoft et CERT-FR (ANSSI) importés dans Sentinel |
+| **KHS Bank au lieu de Solaris** | Annexe A, en tête | Le modèle demande à être adapté ; tous les lots et exigences du modèle sont traités |
 
 # 5. Ce que vous devez pouvoir faire en direct
 
