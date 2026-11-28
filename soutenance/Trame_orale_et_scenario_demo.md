@@ -1,5 +1,5 @@
 ---
-title: "Soutenance KHS Bank — Trame orale, scénario de démonstration et questions du jury"
+title: "Soutenance Solaris — Trame orale, scénario de démonstration et questions du jury"
 ---
 
 # 1. Vue d'ensemble
@@ -37,19 +37,19 @@ Les mêmes textes figurent dans les notes du fichier PowerPoint (mode présentat
 
 | N° | Message à faire passer | Phrase d'accroche |
 |---:|---|---|
-| 1 | Sujet, rôle, plan | « Je vais vous présenter la migration et la sécurisation du système d'information de KHS Bank, réalisées pour MOM-TECH. » |
+| 1 | Sujet, rôle, plan | « Je vais vous présenter l'évolution et la sécurisation du système d'information de Solaris, réalisées pour MOM-TECH. » |
 | 2 | Annoncer le plan | « Quatre temps, puis deux démonstrations. » |
 | 3 | Intercalaire : Partie 1, les acteurs | « Commençons par les acteurs du projet. » |
-| 4 | KHS Bank : banque réglementée, SI vieillissant | « Un établissement agréé ACPR, 920 collaborateurs, deux sites, et un SI hérité de choix non harmonisés. » |
+| 4 | Solaris : écologie industrielle, données très sensibles, SI vieillissant | « Quatre plateformes, dont les résidus radioactifs ; 980 utilisateurs sur deux sites ; des lenteurs qui poussent certains vers la 4G et le FTP. » |
 | 5 | MOM-TECH : trois pôles, équipe de 4 ingénieurs | « Notre conviction : la sécurité se pense dès la conception. » |
 | 6 | L'équipe : 4 ingénieurs et leurs rôles ; Julien Joël présente le Lot F et la maquette réseau | « J'ai réalisé la GED sécurisée et la maquette Packet Tracer ; je vous les présente. » |
 | 7 | Intercalaire : Partie 2, le cahier des charges | « Voyons ce que demandait le cahier des charges. » |
-| 8 | Cinq objectifs, contraintes fortes, 26 semaines | « Le point dur : aucune interruption des services bancaires. » |
+| 8 | Cinq objectifs, contraintes fortes, 26 semaines | « Le point dur : une gêne temporaire est admise, jamais l'arrêt total d'un service. » |
 | 9 | Intercalaire : Partie 3, les actions réalisées | « Passons aux actions réalisées. » |
 | 10 | Pilotage : PBS, WBS, OBS, RACI, risques, Gantt, ITIL v4 | « Six phases, du 5 janvier au 26 juin 2026. » |
-| 11 | Audit : 17 constats critiques (sur 23) en 3 axes | « Redondance, détection et continuité, protection des données sensibles. » |
+| 11 | Audit : 21 constats critiques (sur 29) en 3 axes | « Redondance, détection et continuité, protection des données sensibles. » |
 | 12 | Trois piliers pour limiter la fragmentation des éditeurs | « Moins d'éditeurs, moins de failles d'intégration. » |
-| 13 | Architecture cible et migration en 7 étapes | « Coexistence progressive : zéro interruption. » |
+| 13 | Architecture cible et migration en 7 étapes | « Coexistence progressive : aucun arrêt total. Et en cas de crise, un site temporaire ouvert en moins d'une heure. » |
 | 14 | Maquette Packet Tracer : deux sites, HSRP, VLAN, ASA, GRE | « Pour ne pas rester sur le papier, j'ai construit l'architecture réseau dans Packet Tracer, avec le même plan d'adressage que le dossier. » |
 | 15 | La recette réalisée : 13/13 conformes, bascule en 6 s, 11 anomalies corrigées | « Je coupe le cœur actif pendant un ping continu : six secondes de coupure, puis le second cœur reprend seul. C'est la fin du point de défaillance unique R1. Et la recette a trouvé onze anomalies, toutes corrigées. » |
 | 16 | Intercalaire : Partie 4, la GED sécurisée | « J'en viens au cœur de mon travail : la GED sécurisée. » |
@@ -57,18 +57,18 @@ Les mêmes textes figurent dans les notes du fichier PowerPoint (mode présentat
 | 18 | La sécurité est dans la base, pas dans le code | « Même si l'application avait un défaut, la base refuserait l'accès. » |
 | 19 | Preuve en situation : un rédacteur refusé | « Voici le site déployé : un rédacteur force l'adresse d'administration. Refus à trois niveaux : menu, page, et surtout la base. » |
 | 20 | Annonce de la démonstration | « Cinq personnages, un document confidentiel, six étapes. » |
-| 21 | Courrier physique et multi-organisation | « Le courrier papier reste critique dans une banque. Une même plateforme sert deux organisations, cloisonnées par la base. » |
+| 21 | Courrier physique et multi-organisation | « Le courrier papier reste critique chez Solaris : autorité de sûreté nucléaire, bordereaux de déchets. Une même plateforme sert deux organisations, cloisonnées par la base. » |
 | 22 | Intercalaire : Partie 5, la synthèse | « Pour finir, la synthèse. » |
-| 23 | ≈ 4,8 M€ d'investissement, ≈ 1,5 M€/an, ≈ 11 % du budget | « Le coût récurrent laisse de la marge sur le budget de 14 M€. » |
+| 23 | ≈ 5,0 M€ d'investissement, ≈ 1,6 M€/an, ≈ 13 % du budget | « Le coût récurrent laisse de la marge sur le budget de 12 M€, et on rend environ 28 700 heures de travail par an. » |
 | 24 | Recette : tous les tests de l'extrait sont conformes | « Chaque exigence critique a un test et un résultat attendu. » |
-| 25 | Objectifs atteints, perspectives | « 17 constats critiques traités, aucune interruption. Prochaines étapes : IA anti-fraude, cloud souverain. » |
+| 25 | Objectifs atteints, perspectives | « 21 constats critiques traités, aucun arrêt de service. Prochaines étapes : l'IA pour anticiper les pics de crise, un cloud souverain. » |
 | 26 | Remerciements | « Je suis à votre disposition pour vos questions. » |
 
 # 4. Scénario de démonstration (8 à 10 minutes)
 
 ## 4.1 Personnages et comptes à préparer
 
-Tous les comptes sont créés à l'avance sur le site KHS Bank (page de connexion), puis leur rôle est attribué par l'administrateur. Chaque compte a enrôlé **Google Authenticator** (la double authentification est obligatoire).
+Tous les comptes sont créés à l'avance sur le site de démonstration Solaris (page de connexion), puis leur rôle est attribué par l'administrateur. Chaque compte a enrôlé **Google Authenticator** (la double authentification est obligatoire).
 
 | Personnage | Rôle de la plateforme | Département | Particularité |
 |---|---|---|---|
@@ -87,7 +87,7 @@ Le rôle « chef du courrier » et « agent du courrier » se désigne depuis la
 | # | Qui | Action | Ce que le jury doit voir | Durée |
 |---:|---|---|---|---:|
 | 0 | Rita | **Atelier** : créer un document depuis le modèle « Note de service » (ou un rapport), saisir quelques lignes, montrer l'export Word (.docx) et PDF | Le document est rédigé dans la GED, classé, avec sa référence ; pas de logiciel sur le poste | 1,5 min |
-| 1 | Rita | Ouvrir « Mes brouillons » et la fiche du rapport de conformité (classification **confidentiel**), cliquer « Déposer pour vérification » | Le statut passe à « En vérification » ; la référence `KHS-2026-…` est attribuée par la base | 1 min |
+| 1 | Rita | Ouvrir « Mes brouillons » et la fiche du rapport de conformité (classification **confidentiel**), cliquer « Déposer pour vérification » | Le statut passe à « En vérification » ; la référence `SOL-2026-…` est attribuée par la base (après la migration 0036) | 1 min |
 | 2 | Léo | Ouvrir la liste des documents, puis tenter d'ouvrir l'adresse de la fiche | Liste sans le document ; la fiche répond « introuvable » : la base, pas l'interface, refuse | 1 min |
 | 3 | Victor | Saisir un commentaire, « Valider », puis « Publier » | Le circuit exige le validateur du département | 1 min |
 | 4 | Marc | Page **Signatures** (spécimen déjà enregistré), puis fiche du document : saisir le code Authenticator, « Signer le document » | Le PDF signé porte un bloc de signature et un QR code ; un **nouveau** code TOTP est exigé | 2 min |
@@ -133,9 +133,9 @@ Après l'étape 5, vider les tables (`clear mac address-table dynamic` sur les t
 # 5. Check-list de la veille
 
 0. Ouvrir la maquette Packet Tracer et dérouler les cinq étapes du § 4.5 ; enregistrer le fichier `.pkt` en deux exemplaires ; relire le document de recette (glossaire compris).
-1. Ouvrir le site KHS Bank et se connecter avec chaque compte (téléphone Authenticator prêt).
+1. Ouvrir le site de démonstration Solaris et se connecter avec chaque compte (téléphone Authenticator prêt).
 2. Vérifier que les migrations **0029 à 0035** ont été exécutées sur la base Supabase partagée.
-3. Vérifier la **variable `SUPABASE_SERVICE_ROLE_KEY`** dans le projet Vercel de KHS Bank : l'analyse des erreurs d'exécution montre que la tâche de purge nocturne de la messagerie échoue avec « supabaseKey is required » depuis le 25 octobre. Sans cette clé, la purge et les alertes e-mail de la messagerie ne fonctionnent pas (le reste de l'application n'est pas touché). La clé est à copier depuis Supabase (Project Settings → API), jamais à coller dans le chat.
+3. Vérifier la **variable `SUPABASE_SERVICE_ROLE_KEY`** dans le projet Vercel de la démonstration Solaris : l'analyse des erreurs d'exécution montre que la tâche de purge nocturne de la messagerie échoue avec « supabaseKey is required » depuis le 25 octobre. Sans cette clé, la purge et les alertes e-mail de la messagerie ne fonctionnent pas (le reste de l'application n'est pas touché). La clé est à copier depuis Supabase (Project Settings → API), jamais à coller dans le chat.
 4. Déroulement complet du scénario, une fois, à blanc.
 5. Charger le diaporama sur deux supports (clé USB et nuage), exporter un PDF de secours.
 6. Imprimer les notes si l'ordinateur de présentation n'affiche pas le mode présentateur.
@@ -164,10 +164,10 @@ Le PDF porte un code unique et un QR. La page publique `/verifier` compare le co
 Minimisation (rôle `lecteur` par défaut), cloisonnement par département et par organisation, durées de conservation par nature de document, journal d'accès, aucune destruction automatique du courrier, fichiers servis par URL signées de 5 minutes. L'hébergement actuel est cloud ; le rapatriement vers une infrastructure maîtrisée est une évolution prévue.
 
 **8. Que se passe-t-il si Supabase ou Vercel est indisponible ?**
-La GED ne porte pas seule la continuité bancaire. La continuité est assurée par les Lots A et G (HA, PRA/PCA, RPO/RTO). La base PostgreSQL est exportable et réinstallable ailleurs.
+La GED ne porte pas seule la continuité de service. La continuité est assurée par les Lots A et G (HA, PRA/PCA, RPO/RTO). La base PostgreSQL est exportable et réinstallable ailleurs.
 
 **9. Comment avez-vous testé ?**
-Rejeu des 36 migrations sur base vierge ; tests SQL (169 sur le courrier de l'Agence, 15 sur celui de KHS, circuit documentaire, visibilité, signature, archivage) ; parcours automatisé dans un navigateur (42 contrôles) ; compilation de production ; audit des dépendances et mise à niveau de Next.js vers la version corrigée (16.4.5).
+Rejeu des 36 migrations sur base vierge ; tests SQL (169 sur le courrier de l'Agence, 15 sur celui de Solaris, circuit documentaire, visibilité, signature, archivage) ; parcours automatisé dans un navigateur (42 contrôles) ; compilation de production ; audit des dépendances et mise à niveau de Next.js vers la version corrigée (16.4.5).
 
 **10. Quelles vulnérabilités restent ?**
 Deux avis sur des dépendances transitives : `image-size` (via la génération PowerPoint, qui ne traite que le logo PNG/JPEG de l'organisation) et `uuid` (via la bibliothèque Excel, cas non utilisé). Non exploitables dans cet usage ; à surveiller.
@@ -189,3 +189,18 @@ Le plan VLAN et VLSM est identique, les constats R1 (cœur unique), R3 (VPN) et 
 
 **16. Quelles anomalies la recette a-t-elle trouvées ?**
 Onze, en trois familles : des écarts entre le câblage réel et la configuration (dont un portable invité placé dans le VLAN des employés), des oublis de routage et de filtrage (routes de retour, règle d'entrée inter-site, VLAN de transit absent du lien entre les cœurs) et des particularités du matériel (encapsulation des trunks des 3560, VLAN natif). Chacune a été corrigée, retestée et reportée dans les configurations.
+
+**17. Pourquoi Solaris ?**
+C'est le sujet officiel fourni par l'école, traité tel quel : le cahier des charges intégral figure en annexe A, et chaque lot A à J, chaque lot complémentaire et les chapitres 5 à 7 (cybersécurité, framework, SOC) y répondent.
+
+**18. Mettez-vous des données nucléaires dans le cloud ?**
+Non. Les sauvegardes envoyées dans le cloud sont chiffrées avec des clés détenues par Solaris, dans une région située en France ; les données de la plateforme radioactive restent sur les sites, avec une copie immuable sur un dépôt Linux durci à Lyon (Lot 1). Les postes de cette plateforme sont en VDI : aucune donnée sur le poste.
+
+**19. Comment chiffrez-vous le gain de performance demandé au §3.1 ?**
+Environ 8 minutes gagnées par utilisateur et par jour à l'ouverture de session (liens à 1 Gbit/s, VPN doublé, image standard), soit 8 × 980 × 220 jours ≈ 28 700 heures par an, environ 18 équivalents temps plein. Les sondes PRTG mesurent la situation avant et après pour le prouver. S'y ajoutent des dysfonctionnements supprimés (fichiers perdus, applications bloquées) et ≈ 150 k€/an de maintenance économisés.
+
+**20. Que faites-vous des anciens serveurs de Lyon que personne n'ose débrancher ?**
+Inventaire GLPI et capture de trafic pendant deux semaines pour savoir ce qu'ils font et qui les utilise ; reprise des données (dont le partage « sauvage ») et des rôles utiles sur le cluster ; puis isolement réseau réversible de deux semaines avant le retrait définitif (Lot I).
+
+**21. Comment éviter de refaire l'échec de 2018 ?**
+Par des anneaux de déploiement : équipe informatique, puis un pilote de 30 utilisateurs (dont ceux de 2018), puis la généralisation par vagues ; chaque application métier et chaque modèle Excel est testé avant de passer à l'anneau suivant (Lots B et J).
