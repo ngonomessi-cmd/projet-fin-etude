@@ -29,7 +29,7 @@ def page_de_garde(d):
         P("", avant=2400, filet=f.OR),
         P("DOSSIER DE PRATIQUE EN ENTREPRISE", 12.5, True, f.OR, espace=30, avant=240),
         P("Architecte cloud chez ARCHIA365", 27, True, f.MARINE, avant=200),
-        P("Microsoft 365, Purview, Azure et plateforme d'entraînement aux certifications", 13, couleur=f.GRIS, avant=200, apres=240, filet=f.OR),
+        P("Microsoft 365, SharePoint, Purview et Azure — protection des informations sensibles", 13, couleur=f.GRIS, avant=200, apres=240, filet=f.OR),
         P("Entreprise", 10, True, f.GRIS, avant=1300, espace=20),
         P("ARCHIA365 — formation aux certifications Microsoft, prestations cloud et IA, Paris", 12, couleur=f.MARINE, apres=200),
         P("Période", 10, True, f.GRIS, espace=20),

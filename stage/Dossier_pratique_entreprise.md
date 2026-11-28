@@ -21,11 +21,13 @@ qu'**architecte cloud**, sous la responsabilité de M. Yengo Rodrigue, CEO de l'
 forme aux certifications Microsoft et accompagne ses clients sur le cloud et l'intelligence artificielle :
 ce stage m'a placé au croisement de ces trois sujets.
 
-Ce dossier présente l'entreprise, puis mon rôle et mes missions. Il détaille ensuite la solution
-technique que j'ai conçue et déployée pour répondre à une problématique concrète de la société :
-la modernisation de sa **plateforme d'entraînement aux certifications**, développée en PHP, sur une
-architecture moderne et sécurisée (Next.js, Supabase, GitHub, Vercel). Il se termine par le bilan des
-compétences acquises au regard du titre d'Ingénieur Systèmes, Réseaux et Cybersécurité.
+Ce dossier présente l'entreprise, puis mon rôle et mes missions : administration d'un tenant
+Microsoft 365, SharePoint, Azure, et participation au développement et aux tests de la plateforme
+d'entraînement aux certifications de l'entreprise. Il détaille ensuite la solution technique que j'ai
+mise en place pour répondre à une problématique de la société : la **protection des informations
+sensibles avec Microsoft Purview**, par des étiquettes de sensibilité et leurs politiques. Il présente
+enfin les projets que ce stage m'a permis de lancer au sein de **RECERT**, l'entreprise que j'ai
+cofondée, et le bilan des compétences acquises.
 
 # Présentation de la société ARCHIA365
 
@@ -46,7 +48,7 @@ compétences acquises au regard du titre d'Ingénieur Systèmes, Réseaux et Cyb
 reconversion aux examens de certification Microsoft : fondamentaux du cloud Azure, sécurité, conformité
 et identité, Microsoft 365, ainsi que les nouvelles certifications liées à l'intelligence artificielle
 (Copilot et agents). Les formations alternent apports théoriques, travaux pratiques et entraînement aux
-questions d'examen.
+questions d'examen, sur une plateforme web développée par l'entreprise.
 
 **Prestations cloud.** L'entreprise accompagne ses clients dans l'adoption d'Azure et de Microsoft 365 :
 conception d'architectures, mise en place et paramétrage de tenants, gouvernance et sécurité des données.
@@ -59,10 +61,12 @@ informations sensibles.
 
 Le marché de la formation au cloud et à la cybersécurité est porté par une forte demande de profils
 certifiés : les certifications Microsoft servent de référence aux recruteurs comme aux clients. Pour une
-structure d'une dizaine de collaborateurs, la qualité de l'outillage pédagogique est un levier direct de
-différenciation : un apprenant qui s'entraîne régulièrement entre les sessions réussit mieux ses
-examens. C'est dans ce contexte que s'inscrit la modernisation de la plateforme d'entraînement présentée plus
-loin.
+structure d'une dizaine de collaborateurs, deux enjeux ressortent :
+
+- **la qualité de l'outillage pédagogique**, en particulier la plateforme d'entraînement, qui permet aux
+  apprenants de s'exercer entre les sessions ;
+- **l'exemplarité sur la sécurité des données** : un organisme qui forme à la conformité et accompagne
+  ses clients sur Copilot doit lui-même protéger ses documents et les données de ses apprenants.
 
 L'entreprise utilise elle-même les technologies qu'elle enseigne : son environnement de travail repose
 sur Microsoft 365 et Azure, ce qui permet aux stagiaires de pratiquer sur des cas réels.
@@ -77,7 +81,7 @@ sur Microsoft 365 et Azure, ce qui permet aux stagiaires de pratiquer sur des ca
 | Intitulé du poste | Architecte cloud |
 | Période | Du 1^er^ avril au 31 juillet 2026 (4 mois) |
 | Tuteur | M. Yengo Rodrigue, CEO |
-| Environnement | Microsoft 365, Microsoft Purview, SharePoint, Azure ; Next.js, React, Supabase, GitHub, Vercel |
+| Environnement | Microsoft 365, SharePoint, Microsoft Purview, Azure ; plateforme d'entraînement de l'entreprise (PHP) |
 
 ## Certifications obtenues
 
@@ -96,170 +100,161 @@ Ces trois certifications couvrent le socle de mon poste : le cloud Azure, la sé
 |---|---|---|
 | Administration d'un tenant Microsoft 365 | Gestion des utilisateurs, des groupes et des licences ; paramétrage des services du tenant | Gestion des identités et des accès |
 | SharePoint | Formation suivie, puis organisation de sites et de bibliothèques documentaires avec leurs droits d'accès | Partage et structuration de l'information |
-| Microsoft Purview | Création d'étiquettes de sensibilité et de politiques associées, pour classer les documents et en encadrer l'usage | Protection des données, conformité RGPD |
-| Cloud Azure | Montée en compétence sur les services, la gouvernance et la sécurité d'Azure, en lien avec la préparation de l'AZ-900 et du SC-900 | Architecture cloud |
-| Plateforme d'entraînement | Participation à la mise en place de la plateforme de l'entreprise (PHP), puis conception et déploiement d'une nouvelle plateforme en Next.js / React, avec Supabase, GitHub et Vercel (voir « Solution technique ») | Conception, développement, déploiement sécurisé |
+| Microsoft Purview | Création d'étiquettes de sensibilité et de leurs politiques de publication (voir « Solution technique ») | Protection des données, conformité RGPD |
+| Cloud Azure | Montée en compétence sur les services, la gouvernance et la sécurité d'Azure, en lien avec l'AZ-900 et le SC-900 | Architecture cloud |
+| Plateforme d'entraînement de l'entreprise | Participation au développement de la plateforme web (PHP) ; campagnes de tests, remontée des retours utilisateurs et propositions d'amélioration | Développement, recette, démarche qualité |
 
-**Focus Purview.** Les étiquettes de sensibilité permettent de classer chaque document ou message
-(par exemple : public, interne, confidentiel) et d'y attacher des protections : marquage visuel,
-chiffrement, restriction du partage. Les politiques déterminent à qui ces étiquettes sont proposées et
-comment elles s'appliquent. Ce travail m'a permis de relier les notions de conformité vues pour le
-SC-900 à une mise en œuvre concrète sur un tenant.
+**Ma contribution à la plateforme d'entraînement.** La plateforme d'ARCHIA365 est une application web
+développée en PHP, sans application mobile. J'ai participé à son développement et surtout à sa
+**recette** : tests des parcours d'entraînement, vérification des questions et des corrections, recueil
+des retours des apprenants et formalisation de suggestions d'amélioration à destination de l'équipe.
+Ce travail m'a montré l'importance de tester avec de vrais utilisateurs et a nourri mes propres projets
+(voir « Projets menés en parallèle »).
 
-## Activités menées en parallèle du stage
-
-Le stage a nourri un projet entrepreneurial. Je suis **cofondateur de RECERT**, SARL créée au Cameroun,
-qui intervient dans le recrutement, les certifications et formations, le développement d'applications et
-de plateformes, et l'audit de sécurité et des systèmes. J'y ai réutilisé l'architecture conçue pendant le
-stage pour développer la plateforme de l'entreprise et une **application mobile RECERT**, actuellement en
-test fermé sur Google Play.
-
-Avec mon associée, je prépare également la mise en place d'un **portail numérique pour la Cour suprême
-du Cameroun** : une mission de diagnostic a été validée et doit se tenir en fin d'année.
-
-# Solution technique : la plateforme d'entraînement aux certifications
+# Solution technique : protéger les informations sensibles avec Microsoft Purview
 
 ## Contexte
 
-Entre deux sessions de formation, les apprenants d'ARCHIA365 doivent s'entraîner sur des questions
-proches de celles de l'examen. L'entreprise disposait pour cela d'une plateforme développée en PHP.
-Avec l'augmentation du nombre de certifications préparées, notamment les nouvelles certifications liées à
-l'IA, il fallait pouvoir faire évoluer l'outil rapidement, l'ouvrir au mobile et renforcer la protection
-des comptes et des résultats des apprenants.
+ARCHIA365 manipule au quotidien des informations de sensibilité très différente : supports de
+formation, propositions commerciales et documents de clients, données personnelles des apprenants
+(identité, coordonnées, résultats). Ces documents circulent dans Microsoft 365 : messagerie, Teams,
+SharePoint et OneDrive. Sans classification, chaque collaborateur décide seul de ce qu'il peut partager,
+et rien ne distingue un support de cours public d'un dossier contenant des données personnelles.
+
+Le sujet est d'autant plus important que l'entreprise accompagne ses clients sur **Copilot** :
+l'assistant s'appuie sur les droits d'accès et peut tenir compte des étiquettes de sensibilité. Classer
+les données est donc un prérequis à un usage maîtrisé de l'IA.
 
 ## Expression du besoin
 
 | Type | Besoin |
 |---|---|
-| Fonctionnel | Banque de questions classée par certification et par domaine ; examens blancs chronométrés ; correction expliquée ; suivi de la progression de chaque apprenant ; gestion des contenus par les formateurs |
-| Accès | Utilisation sur ordinateur et sur téléphone |
-| Sécurité | Comptes protégés, double authentification pour les formateurs et administrateurs ; un apprenant ne voit que ses propres résultats |
-| Conformité | Données personnelles limitées au nécessaire et hébergées dans l'Union européenne (RGPD) |
-| Exploitation | Mises en production fréquentes sans interruption ; retour arrière simple ; coûts maîtrisés pour une petite structure |
+| Classification | Un nombre réduit de niveaux, compréhensibles par tous les collaborateurs |
+| Protection | Pour les niveaux élevés : marquage visible, restriction du partage, chiffrement si nécessaire |
+| Conformité | Identifier et protéger les données personnelles des apprenants (RGPD) |
+| Usage | Application simple depuis Word, Excel, PowerPoint et Outlook, sans perturber le travail quotidien |
+| Pilotage | Pouvoir mesurer l'usage des étiquettes et ajuster les règles |
 
-## Audit de l'existant
+## État des lieux
 
-L'audit a porté sur l'application PHP, son hébergement et son mode de mise à jour, en suivant quatre
-questions : comment est-elle déployée ? Comment sont protégés les comptes et les données ? Comment
-évolue-t-elle ? Que coûte son exploitation ?
+L'état des lieux a porté sur le tenant Microsoft 365 : licences disponibles, emplacement des documents,
+partages existants et règles de protection en place.
 
-| Critère | Constat sur la plateforme PHP | Conséquence |
+| Point examiné | Constat | Conséquence |
 |---|---|---|
-| Déploiement | Mises à jour manuelles sur le serveur, sans environnement de test séparé | Risque de régression à chaque modification |
-| Sécurité | Contrôles d'accès écrits dans le code de chaque page, sans double authentification | Un oubli dans une page suffit à exposer des données |
-| Évolutivité | Interface pensée pour l'ordinateur, peu adaptée au téléphone | Usage mobile difficile pour les apprenants |
-| Exploitation | Serveur, correctifs et certificats à entretenir | Charge récurrente pour une petite équipe |
+| Classification | Aucune étiquette de sensibilité définie | Aucun moyen de distinguer un document sensible |
+| Partage | Décidé document par document par chaque utilisateur | Risque de partage externe involontaire |
+| Données personnelles | Réparties entre messagerie, OneDrive et sites SharePoint | Difficile de savoir où elles se trouvent |
+| Licences | Fonctions d'étiquetage manuel disponibles ; l'étiquetage automatique demande des licences de niveau E5 ou un module de conformité | L'étiquetage manuel est retenu pour démarrer |
 
-## Choix de la solution
+## Solution retenue : le plan de classification
 
-Trois options ont été comparées :
+Quatre étiquettes, de la moins à la plus sensible :
 
-| Critère | Moderniser l'application PHP | Azure App Service + Azure SQL | Next.js + Supabase + Vercel |
-|---|---|---|---|
-| Délai de mise en œuvre | Moyen | Long (tout à construire : authentification, API) | **Court** : authentification et base fournies |
-| Sécurité des données | Dans le code | Dans le code ou la base | **Dans la base (RLS)** et double authentification intégrée |
-| Expérience mobile | À reprendre | À construire | **Native** (React, interface adaptative) |
-| Déploiement continu | À outiller | Possible, à configurer | **Intégré** : préversion par branche |
-| Coût de démarrage | Serveur existant | Abonnement Azure | **Offres gratuites** pour démarrer, puis paiement à l'usage |
+| Étiquette | Exemples de documents | Protection appliquée |
+|---|---|---|
+| **Public** | Plaquettes, programmes de formation publiés | Aucune |
+| **Interne** | Supports de cours, procédures, notes internes | Pied de page « Interne » ; étiquette par défaut |
+| **Confidentiel** | Propositions commerciales, documents clients | Marquage « Confidentiel » ; partage limité aux personnes de l'organisation et aux destinataires autorisés |
+| **Confidentiel – Données personnelles** | Dossiers d'apprenants, résultats, pièces administratives | Chiffrement : accès réservé aux personnes habilitées ; marquage visible |
 
-**Solution retenue : Next.js et React pour l'application, Supabase pour l'authentification, la base
-PostgreSQL et le stockage, GitHub pour le code source et Vercel pour l'hébergement.** Azure reste la
-référence pour les projets clients d'ARCHIA365 ; pour un outil interne qui devait évoluer vite, cette
-pile offrait le meilleur rapport entre sécurité, délai et coût.
-
-## Architecture de la nouvelle solution
-
-![Architecture de la plateforme d'entraînement](docs/figures/stage-architecture.png)
-
-L'application Next.js sert les pages et exécute les opérations sensibles côté serveur. Supabase fournit
-l'authentification, la base PostgreSQL et le stockage des fichiers. La règle clé : **la base de données
-vérifie elle-même les droits d'accès** (RLS, *Row Level Security*). Même en cas d'erreur dans
-l'interface, un apprenant ne peut pas lire les résultats d'un autre.
+Ce découpage reste volontairement court : au-delà de quatre ou cinq niveaux, les utilisateurs hésitent
+et finissent par mal classer.
 
 ## Procédure de mise en place
 
 **Prérequis.**
 
-| Élément | Version / choix |
+| Élément | Exigence |
 |---|---|
-| Environnement de développement | Node.js (version LTS), npm, Git, Visual Studio Code |
-| Code source | Dépôt GitHub privé, branche `main` protégée |
-| Base de données | Projet Supabase hébergé dans une région de l'Union européenne |
-| Hébergement | Projet Vercel relié au dépôt GitHub, domaine personnalisé |
+| Licences | Microsoft 365 avec étiquettes de sensibilité (Business Premium, E3 ou E5) |
+| Rôle d'administration | Administrateur de conformité ou administrateur de la protection des informations |
+| Portail | Microsoft Purview (purview.microsoft.com) |
+| Applications | Applications Microsoft 365 à jour (étiquetage intégré à Word, Excel, PowerPoint et Outlook) |
 
-**Étape 1 — Initialiser le projet.** Création de l'application avec `npx create-next-app@latest`
-(TypeScript, App Router), dépôt sur GitHub, protection de la branche `main` : toute modification passe
-par une *pull request*.
+**Étape 1 — Valider le plan de classification** avec la direction : niveaux, exemples, protections et
+personnes habilitées pour chaque niveau.
 
-**Étape 2 — Créer le projet Supabase.** Choix de la région européenne, récupération de l'adresse du
-projet et des clés. Les clés sont placées dans des variables d'environnement, jamais dans le code :
+**Étape 2 — Créer les étiquettes.** Dans Purview, *Information Protection*, puis *Étiquettes de
+sensibilité* : création de chaque étiquette avec son nom, une info-bulle qui explique quand l'utiliser,
+et sa portée (fichiers et e-mails ; groupes et sites pour la protection des conteneurs).
 
-```
-NEXT_PUBLIC_SUPABASE_URL=https://<projet>.supabase.co
-NEXT_PUBLIC_SUPABASE_ANON_KEY=<clé publique>
-SUPABASE_SERVICE_ROLE_KEY=<clé de service, côté serveur uniquement>
-```
+**Étape 3 — Paramétrer les protections.** Marquage de contenu (en-tête, pied de page ou filigrane)
+pour Interne et Confidentiel ; chiffrement avec attribution des droits aux seules personnes habilitées
+pour « Confidentiel – Données personnelles ».
 
-**Étape 3 — Modéliser les données par migrations SQL.** Tables des certifications, des questions et de
-leurs réponses, des sessions d'examen et des résultats, et des profils (apprenant, formateur,
-administrateur). Chaque évolution du schéma est un fichier de migration versionné dans GitHub.
+**Étape 4 — Publier les étiquettes par une politique.** Une politique de publication rend les étiquettes
+visibles dans les applications. Paramètres retenus :
 
-**Étape 4 — Sécuriser la base.** La RLS est activée sur chaque table, puis des politiques précisent qui
-peut lire ou écrire quoi. Exemple pour les résultats :
+- **Interne** comme étiquette par défaut des documents et des e-mails ;
+- justification obligatoire pour abaisser le niveau d'une étiquette ;
+- lien vers une page d'aide expliquant le plan de classification.
 
-```
-alter table resultats enable row level security;
-create policy "chacun lit ses resultats" on resultats
-  for select using (auth.uid() = utilisateur_id);
-```
+**Étape 5 — Tester sur un groupe pilote.** Publication d'abord à un petit groupe, puis vérification sur
+des cas réels : apparition des étiquettes dans Word et Outlook, marquages, ouverture d'un document
+chiffré par une personne habilitée et refus pour une personne non habilitée. Les étiquettes peuvent
+mettre jusqu'à 24 heures à apparaître dans les applications après publication.
 
-**Étape 5 — Authentification.** Comptes par e-mail avec confirmation, double authentification (code
-TOTP) obligatoire pour les formateurs et administrateurs.
+**Étape 6 — Généraliser et accompagner.** Extension de la politique à tous les collaborateurs, courte
+séance de présentation et page d'aide avec des exemples par type de document.
 
-**Étape 6 — Déployer sur Vercel.** Import du dépôt GitHub, saisie des variables d'environnement pour la
-production et les préversions, ajout du domaine : le certificat HTTPS est fourni et renouvelé
-automatiquement. Des en-têtes de sécurité (HSTS, protection contre l'intégration dans un cadre tiers)
-sont déclarés dans la configuration de Next.js.
-
-**Étape 7 — Mettre en place la chaîne de déploiement.**
-
-![Chaîne de déploiement continu](docs/figures/stage-deploiement.png)
-
-**Étape 8 — Migration proposée.** Pour remplacer l'application PHP : export des questions existantes et
-import dans la nouvelle base ; tests complets sur une préversion avec un groupe d'apprenants ; bascule
-du domaine. L'ancienne plateforme reste consultable pendant la transition, puis elle est arrêtée.
-
-## Exploitation et éléments à surveiller
+## Suivi et éléments à surveiller
 
 | Élément | Outil | Action |
 |---|---|---|
-| Erreurs de l'application | Journaux Vercel | Analyse après chaque mise en production |
-| Sécurité de la base | Conseiller de sécurité de Supabase | Correction de toute table sans RLS |
-| Sauvegarde | Sauvegardes Supabase et export régulier | Test de restauration périodique |
-| Dépendances | Alertes de sécurité GitHub (Dependabot) | Mise à jour des bibliothèques vulnérables |
-| Données personnelles | Revue périodique | Suppression des comptes inactifs, données minimales |
+| Usage des étiquettes | Explorateur d'activités et tableaux de bord Purview | Repérer les documents non étiquetés ou les baisses de niveau fréquentes |
+| Documents chiffrés | Retours des utilisateurs | Ajuster les droits si des personnes habilitées sont bloquées |
+| Évolution du plan | Revue trimestrielle | Ajouter un niveau ou une règle seulement si un besoin réel apparaît |
 
-## Résultats
+## Résultats et prolongements
 
-La nouvelle plateforme est déployée et fonctionne en production : chaque modification passe par une
-relecture, une préversion de test et un déploiement automatique, avec retour arrière immédiat en cas de
-problème. La sécurité ne dépend plus de chaque page mais de la base de données. Elle constitue la cible
-proposée pour remplacer l'application PHP, et son architecture s'est révélée assez solide pour être
-réutilisée dans les projets de RECERT : la plateforme de l'entreprise et l'application mobile en test
-fermé.
+Les collaborateurs disposent d'un plan de classification simple, appliqué directement dans les outils
+qu'ils utilisent, et les données personnelles des apprenants bénéficient d'une protection renforcée.
+L'étape suivante est l'**étiquetage automatique** et des **politiques de prévention des pertes de
+données (DLP)**, qui détectent par exemple l'envoi d'informations personnelles hors de l'organisation.
+Elles demandent un niveau de licence supérieur et seront à évaluer selon le volume de données traitées.
+
+# Projets menés en parallèle : RECERT
+
+Le stage a nourri un projet entrepreneurial. Je suis **cofondateur de RECERT**, SARL créée au Cameroun,
+qui intervient dans le recrutement, les certifications et formations, le développement d'applications et
+de plateformes, et l'audit de sécurité et des systèmes.
+
+Fort de l'expérience acquise sur la plateforme d'ARCHIA365, j'ai développé pour RECERT **ma propre
+plateforme d'entraînement aux certifications**, un **site web** et une **application mobile** couplée à
+la plateforme, actuellement en test fermé sur Google Play. J'ai fait le choix d'une architecture moderne,
+pensée dès le départ pour le web et le mobile :
+
+![Architecture de la plateforme RECERT](docs/figures/stage-architecture.png)
+
+| Composant | Rôle |
+|---|---|
+| Next.js et React | Application web et interface utilisateur, adaptées à l'ordinateur et au téléphone |
+| Supabase | Authentification, base PostgreSQL avec sécurité au niveau des lignes (RLS), stockage des fichiers |
+| GitHub | Code source, relecture des modifications, historique des versions |
+| Vercel | Hébergement, certificat HTTPS automatique, préversion de test pour chaque modification |
+
+La règle de sécurité centrale est appliquée par la base de données : chaque requête est filtrée selon
+l'identité de l'utilisateur, si bien qu'un apprenant ne peut jamais lire les résultats d'un autre, même
+en cas d'erreur dans l'interface. Chaque modification suit une chaîne de déploiement contrôlée :
+
+![Chaîne de déploiement continu](docs/figures/stage-deploiement.png)
+
+Avec mon associée, je prépare également la mise en place d'un **portail numérique pour la Cour suprême
+du Cameroun** : une mission de diagnostic a été validée et doit se tenir en fin d'année.
 
 # Bilan
 
 | Bloc du titre ISRC | Ce que le stage m'a apporté |
 |---|---|
-| Concevoir une infrastructure sécurisée | Comparaison argumentée de trois architectures ; choix d'une solution adaptée à une petite structure |
-| Déployer l'infrastructure | Déploiement continu avec GitHub et Vercel ; administration d'un tenant Microsoft 365 et de SharePoint |
-| Sécuriser | Étiquettes de sensibilité et politiques Purview ; sécurité au niveau de la base (RLS) ; double authentification ; SC-900 |
-| Manager la performance | Supervision des journaux, des sauvegardes et des dépendances |
+| Concevoir une infrastructure sécurisée | Plan de classification adapté à une petite structure ; architecture web et mobile pour RECERT |
+| Déployer l'infrastructure | Administration d'un tenant Microsoft 365 et de SharePoint ; déploiement continu avec GitHub et Vercel |
+| Sécuriser | Étiquettes de sensibilité et politiques Purview ; sécurité au niveau de la base (RLS) ; SC-900 |
+| Manager la performance | Recette de la plateforme d'ARCHIA365 et retours utilisateurs ; suivi de l'usage des étiquettes |
 | Gérer les nouveaux projets | Création de RECERT, application mobile, préparation du diagnostic pour la Cour suprême du Cameroun |
 
 Ce stage m'a permis de passer de la théorie des certifications à la pratique : administrer un
-environnement Microsoft 365 réel, protéger des données avec Purview, et concevoir puis exploiter une
-plateforme complète en production. Il a aussi confirmé mon orientation : concilier architecture cloud,
-sécurité des données et entrepreneuriat. Je remercie M. Yengo Rodrigue et l'équipe d'ARCHIA365 pour
-leur confiance et leur accompagnement.
+environnement Microsoft 365 réel, protéger des données avec Purview et contribuer à la qualité d'une
+plateforme utilisée par des apprenants. Il a aussi confirmé mon orientation : concilier architecture
+cloud, sécurité des données et entrepreneuriat. Je remercie M. Yengo Rodrigue et l'équipe d'ARCHIA365
+pour leur confiance et leur accompagnement.
