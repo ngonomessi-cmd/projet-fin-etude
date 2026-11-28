@@ -223,8 +223,19 @@ de plateformes, et l'audit de sécurité et des systèmes.
 
 Fort de l'expérience acquise sur la plateforme d'ARCHIA365, j'ai développé pour RECERT **ma propre
 plateforme d'entraînement aux certifications**, un **site web** et une **application mobile** couplée à
-la plateforme, actuellement en test fermé sur Google Play. J'ai fait le choix d'une architecture moderne,
-pensée dès le départ pour le web et le mobile :
+la plateforme, actuellement en test fermé sur Google Play.
+
+Contrairement à un outil centré sur un seul éditeur, la plateforme RECERT couvre les quatre grands
+écosystèmes du cloud et des logiciels d'entreprise :
+
+| Indicateur | Valeur actuelle |
+|---|---|
+| Éditeurs couverts | Microsoft, Google Cloud (GCP), Amazon Web Services (AWS), Salesforce |
+| Certifications proposées | 26 |
+| Questions d'entraînement | Plus de 4 100 |
+
+Pour servir ce catalogue sur ordinateur comme sur téléphone, j'ai fait le choix d'une architecture
+moderne, pensée dès le départ pour le web et le mobile :
 
 ![Architecture de la plateforme RECERT](docs/figures/stage-architecture.png)
 
@@ -248,7 +259,7 @@ du Cameroun** : une mission de diagnostic a été validée et doit se tenir en f
 
 | Bloc du titre ISRC | Ce que le stage m'a apporté |
 |---|---|
-| Concevoir une infrastructure sécurisée | Plan de classification adapté à une petite structure ; architecture web et mobile pour RECERT |
+| Concevoir une infrastructure sécurisée | Plan de classification adapté à une petite structure ; architecture web et mobile pour RECERT (26 certifications, plus de 4 100 questions) |
 | Déployer l'infrastructure | Administration d'un tenant Microsoft 365 et de SharePoint ; déploiement continu avec GitHub et Vercel |
 | Sécuriser | Étiquettes de sensibilité et politiques Purview ; sécurité au niveau de la base (RLS) ; SC-900 |
 | Manager la performance | Recette de la plateforme d'ARCHIA365 et retours utilisateurs ; suivi de l'usage des étiquettes |
