@@ -48,7 +48,7 @@ cofondée, et le bilan des compétences acquises.
 reconversion aux examens de certification Microsoft : fondamentaux du cloud Azure, sécurité, conformité
 et identité, Microsoft 365, ainsi que les nouvelles certifications liées à l'intelligence artificielle
 (Copilot et agents). Les formations alternent apports théoriques, travaux pratiques et entraînement aux
-questions d'examen, sur une plateforme web développée par l'entreprise.
+questions d'examen, sur une plateforme développée par l'entreprise et accessible depuis un navigateur.
 
 **Prestations cloud.** L'entreprise accompagne ses clients dans l'adoption d'Azure et de Microsoft 365 :
 conception d'architectures, mise en place et paramétrage de tenants, gouvernance et sécurité des données.
@@ -102,10 +102,11 @@ Ces trois certifications couvrent le socle de mon poste : le cloud Azure, la sé
 | SharePoint | Formation suivie, puis organisation de sites et de bibliothèques documentaires avec leurs droits d'accès | Partage et structuration de l'information |
 | Microsoft Purview | Création d'étiquettes de sensibilité et de leurs politiques de publication (voir « Solution technique ») | Protection des données, conformité RGPD |
 | Cloud Azure | Montée en compétence sur les services, la gouvernance et la sécurité d'Azure, en lien avec l'AZ-900 et le SC-900 | Architecture cloud |
-| Plateforme d'entraînement de l'entreprise | Participation au développement de la plateforme web (PHP) ; campagnes de tests, remontée des retours utilisateurs et propositions d'amélioration | Développement, recette, démarche qualité |
+| Plateforme d'entraînement de l'entreprise | Participation au développement de la plateforme (PHP, accessible depuis un navigateur) ; campagnes de tests, remontée des retours utilisateurs et propositions d'amélioration | Développement, recette, démarche qualité |
 
-**Ma contribution à la plateforme d'entraînement.** La plateforme d'ARCHIA365 est une application web
-développée en PHP, sans application mobile. J'ai participé à son développement et surtout à sa
+**Ma contribution à la plateforme d'entraînement.** La plateforme d'ARCHIA365 est développée en PHP et
+s'utilise directement dans un navigateur ; il n'existe pas d'application à installer, ni sur ordinateur
+ni sur téléphone. J'ai participé à son développement et surtout à sa
 **recette** : tests des parcours d'entraînement, vérification des questions et des corrections, recueil
 des retours des apprenants et formalisation de suggestions d'amélioration à destination de l'équipe.
 Ce travail m'a montré l'importance de tester avec de vrais utilisateurs et a nourri mes propres projets
