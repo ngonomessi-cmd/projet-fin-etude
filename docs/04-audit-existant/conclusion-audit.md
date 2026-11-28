@@ -11,7 +11,7 @@
 | R5 | Réseau | Absence de segmentation/DMZ | Élevée | Lot A |
 | S1 | Systèmes | Baie de stockage unique | Élevée | Lot 1 |
 | S2 | Systèmes | Sauvegardes sans copie externalisée | Élevée | Lot 1, Lot G |
-| S3 | Systèmes | SQL Server 2012 en fin de support (KHS-Core) | Élevée | Lot 5 |
+| S3 | Systèmes | SQL Server 2012 en fin de support (SolarisAid) | Élevée | Lot 5 |
 | S4 | Systèmes | Exchange 2013 obsolète | Élevée | Lot 4 |
 | S5 | Systèmes | Windows 8 / IE7-9 sur les postes | Élevée | Lot B, Lot J |
 | S8 | Systèmes | Aucun RPO/RTO formalisé | Élevée | Lot G |

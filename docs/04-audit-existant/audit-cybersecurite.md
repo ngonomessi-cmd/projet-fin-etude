@@ -4,7 +4,7 @@
 
 Le secteur bancaire figure parmi les cibles privilégiées des cyberattaques (fraude aux moyens de
 paiement, hameçonnage ciblé — *spear phishing*, rançongiciel). L'audit cybersécurité vise à évaluer le
-niveau de maturité de KHS Bank au regard de ces menaces et des exigences réglementaires (ACPR,
+niveau de maturité de Solaris au regard de ces menaces et des exigences réglementaires (ACPR,
 RGPD, DSP2, PCI-DSS), en s'appuyant sur les recommandations de l'**ANSSI**.
 
 ## 2. Audit organisationnel et physique
@@ -43,10 +43,10 @@ largement sur des habitudes non documentées.
 
 ## 4. Analyse de l'audit — niveau de maturité
 
-Le niveau de maturité cybersécurité de KHS Bank est jugé **insuffisant** au regard des exigences propres
+Le niveau de maturité cybersécurité de Solaris est jugé **insuffisant** au regard des exigences propres
 au secteur bancaire : absence de détection (pas de SOC/SIEM), absence de plan de continuité formalisé,
 authentification faible (pas de MFA malgré l'exigence DSP2), absence de gestion sécurisée des documents
-sensibles. Ces écarts exposent KHS Bank à un risque de sanction réglementaire (ACPR, CNIL) et à un
+sensibles. Ces écarts exposent Solaris à un risque de sanction réglementaire (ACPR, CNIL) et à un
 risque opérationnel et réputationnel en cas d'incident.
 
 ## 5. Constats de l'audit cybersécurité

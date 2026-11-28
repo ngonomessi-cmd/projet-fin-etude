@@ -1,6 +1,6 @@
 # Abstract
 
-KHS Bank is a mid-size French bank with a head office in Paris and a secondary site in Lyon. Its
+Solaris is a mid-size French bank with a head office in Paris and a secondary site in Lyon. Its
 information system has grown through successive, uncoordinated choices: Windows 8 workstations, an
 unsupported Exchange 2013 mail server, a single core switch and a single VPN link between the two sites.
 This leaves the bank exposed to service outages and to the compliance risks that weigh on the financial

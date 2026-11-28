@@ -2,7 +2,7 @@
 
 ## 1. Architecture réseau actuelle
 
-L'infrastructure réseau de KHS Bank repose sur une architecture à trois niveaux (cœur, distribution,
+L'infrastructure réseau de Solaris repose sur une architecture à trois niveaux (cœur, distribution,
 accès), présente uniquement au siège de Paris ; le site de Lyon ne dispose que d'un niveau d'accès
 raccordé au siège par un lien VPN unique.
 
@@ -13,7 +13,7 @@ raccordé au siège par un lien VPN unique.
 La segmentation est quasi inexistante : quelques VLAN ont été créés au fil du temps (postes utilisateurs,
 serveurs, invités) sans plan d'adressage documenté ni cohérence entre les deux sites. Aucune DMZ
 formalisée n'isole les services exposés (portail intranet/extranet) du réseau interne. Les flux liés à
-l'application bancaire **KHS-Core** transitent sur le même réseau que la bureautique, sans cloisonnement
+l'application bancaire **SolarisAid** transitent sur le même réseau que la bureautique, sans cloisonnement
 dédié — un écart majeur au regard des exigences de sécurité bancaire.
 
 ## 3. Inventaire des équipements réseau
@@ -37,7 +37,7 @@ dédié — un écart majeur au regard des exigences de sécurité bancaire.
 ## 4. Les liens VPN
 
 Le lien VPN IPsec entre le siège et Lyon est l'unique voie d'accès du site secondaire à l'annuaire Active
-Directory, à la messagerie, au serveur de fichiers et à l'application **KHS-Core**. Aucune redondance
+Directory, à la messagerie, au serveur de fichiers et à l'application **SolarisAid**. Aucune redondance
 n'est en place (pas de second tunnel, pas de FAI de secours) : une rupture de ce lien isole intégralement
 le site de Lyon, y compris pour la consultation des comptes et le traitement des opérations bancaires —
 un risque majeur au regard des exigences de continuité de service du régulateur.

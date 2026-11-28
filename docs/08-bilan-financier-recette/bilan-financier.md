@@ -32,12 +32,12 @@
 ## 3. Analyse au regard du budget contractuel
 
 Le cahier des charges fixe un **budget annuel de 14 000 000 €** pour l'ensemble de la maintenance et de
-l'évolution du SI de KHS Bank (tous projets confondus, hors périmètre du présent projet).
+l'évolution du SI de Solaris (tous projets confondus, hors périmètre du présent projet).
 
 - L'investissement initial (CAPEX, ≈ 4,8 M€) est un coût **ponctuel**, amorti sur la durée du projet
   (6 mois) et financé sur l'exercice budgétaire en cours.
 - Le coût de fonctionnement récurrent (OPEX, ≈ 1,5 M€/an) représente environ **11 %** du budget annuel
-  disponible, laissant une marge significative pour les autres postes de dépenses IT de KHS Bank
+  disponible, laissant une marge significative pour les autres postes de dépenses IT de Solaris
   (applicatifs métiers, autres projets, personnel interne).
 
 Ce dimensionnement respecte l'exigence du cahier des charges de « diminution des coûts de

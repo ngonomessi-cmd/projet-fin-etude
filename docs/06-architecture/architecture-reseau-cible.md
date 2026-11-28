@@ -13,7 +13,7 @@ site de Lyon envers le siège constatée lors de l'audit (constats R2, R3, R4).
 | VLAN | Usage | Isolation appliquée |
 |---|---|---|
 | 10 | Postes bureautique | ACL inter-VLAN, accès Internet filtré (proxy Fortinet) |
-| 20 | Application bancaire KHS-Core | Isolé, accès filtré par règles pare-feu applicatives strictes |
+| 20 | Application bancaire SolarisAid | Isolé, accès filtré par règles pare-feu applicatives strictes |
 | 30 | Serveurs / cluster de virtualisation | Accès restreint aux seuls flux applicatifs et à l'administration |
 | 40 | Wi-Fi invités | Accès Internet uniquement, aucune route vers le LAN interne |
 | 50 | Téléphonie (VOIP / Teams Phone) | QoS dédiée, VLAN voix séparé du VLAN données |
@@ -21,7 +21,7 @@ site de Lyon envers le siège constatée lors de l'audit (constats R2, R3, R4).
 
 ## 3. Plan d'adressage (VLSM)
 
-KHS Bank dispose d'un plan d'adressage privé en **10.0.0.0/8**, décliné par site puis par VLAN selon la
+Solaris dispose d'un plan d'adressage privé en **10.0.0.0/8**, décliné par site puis par VLAN selon la
 méthode VLSM (*Variable Length Subnet Masking*), afin d'allouer à chaque segment une taille de
 sous-réseau adaptée à son nombre réel d'hôtes, sans gaspillage d'adresses.
 
@@ -30,7 +30,7 @@ sous-réseau adaptée à son nombre réel d'hôtes, sans gaspillage d'adresses.
 | VLAN | Besoin (hôtes) | Sous-réseau alloué | Masque | Hôtes utilisables | Plage utile |
 |---|---:|---|---|---:|---|
 | 10 — Bureautique | 780 (+ marge) | 10.10.0.0/22 | 255.255.252.0 | 1022 | 10.10.0.1 – 10.10.3.254 |
-| 20 — Bancaire (KHS-Core) | ≤ 50 | 10.10.4.0/26 | 255.255.255.192 | 62 | 10.10.4.1 – 10.10.4.62 |
+| 20 — Bancaire (SolarisAid) | ≤ 50 | 10.10.4.0/26 | 255.255.255.192 | 62 | 10.10.4.1 – 10.10.4.62 |
 | 30 — Serveurs | ≤ 30 | 10.10.4.64/27 | 255.255.255.224 | 30 | 10.10.4.65 – 10.10.4.94 |
 | 40 — Wi-Fi invités | ≤ 200 | 10.10.8.0/24 | 255.255.255.0 | 254 | 10.10.8.1 – 10.10.8.254 |
 | 50 — VOIP | ≤ 300 | 10.10.10.0/23 | 255.255.254.0 | 510 | 10.10.10.1 – 10.10.11.254 |
@@ -41,7 +41,7 @@ sous-réseau adaptée à son nombre réel d'hôtes, sans gaspillage d'adresses.
 | VLAN | Besoin (hôtes) | Sous-réseau alloué | Masque | Hôtes utilisables | Plage utile |
 |---|---:|---|---|---:|---|
 | 10 — Bureautique | 140 (+ marge) | 10.20.0.0/24 | 255.255.255.0 | 254 | 10.20.0.1 – 10.20.0.254 |
-| 20 — Bancaire (KHS-Core) | ≤ 30 | 10.20.1.0/27 | 255.255.255.224 | 30 | 10.20.1.1 – 10.20.1.30 |
+| 20 — Bancaire (SolarisAid) | ≤ 30 | 10.20.1.0/27 | 255.255.255.224 | 30 | 10.20.1.1 – 10.20.1.30 |
 | 30 — Serveurs (DC secours) | ≤ 15 | 10.20.1.32/28 | 255.255.255.240 | 14 | 10.20.1.33 – 10.20.1.46 |
 | 40 — Wi-Fi invités | ≤ 100 | 10.20.2.0/25 | 255.255.255.128 | 126 | 10.20.2.1 – 10.20.2.126 |
 | 50 — VOIP | ≤ 100 | 10.20.2.128/25 | 255.255.255.128 | 126 | 10.20.2.129 – 10.20.2.254 |

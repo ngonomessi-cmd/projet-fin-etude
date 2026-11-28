@@ -45,7 +45,7 @@ l'ensemble des exigences réglementaires (RGPD, ACPR, DSP2, PCI-DSS) identifiée
 | [2](lots-complementaires.md) | Annuaire LDAP | Active Directory modernisé + Entra ID Connect | Synthétique |
 | [3](lots-complementaires.md) | Virtualisation | Cluster VMware vSphere HA/DRS | Synthétique |
 | [4](lots-complementaires.md) | Messagerie | Exchange Online + Defender for Office 365 | Synthétique |
-| [5](lots-complementaires.md) | Bases de données | SQL Server 2022 Always On (KHS-Core), Oracle 19c | Synthétique |
+| [5](lots-complementaires.md) | Bases de données | SQL Server 2022 Always On (SolarisAid), Oracle 19c | Synthétique |
 | [6](lots-complementaires.md) | VOIP | Microsoft Teams Phone + SBC | Synthétique |
 
 > Conformément au cahier des charges (§4.4), **le lot 1 (Stockage et sauvegarde)** est le lot

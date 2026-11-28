@@ -22,7 +22,7 @@ configurent principalement via leur **onglet graphique** (Desktop / Config / Ser
 |---|---|
 | khscore.khsbank.internal | 10.10.4.10 |
 
-**Onglet Services → HTTP** : activé (page d'accueil éditable, ex. « Portail intranet KHS Bank »).
+**Onglet Services → HTTP** : activé (page d'accueil éditable, ex. « Portail intranet Solaris »).
 **Onglet Services → FTP** : activé, créer un utilisateur (ex. `momtech` / `Cisco123!`) avec droits
 lecture/écriture, pour démontrer un partage de fichiers accessible depuis les postes.
 

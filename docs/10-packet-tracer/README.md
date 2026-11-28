@@ -1,4 +1,4 @@
-# Maquette Cisco Packet Tracer — KHS Bank / MOM-TECH
+# Maquette Cisco Packet Tracer — Solaris / MOM-TECH
 
 Cette section adapte l'[architecture cible](../06-architecture/) du dossier en une maquette
 **construite et testable dans Cisco Packet Tracer (PT)**, logiciel de simulation réseau Cisco. Elle

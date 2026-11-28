@@ -1,12 +1,12 @@
 # Préparation de la cybersecurity framework et mise en place du SOC
 
-*Répond aux sections 5, 6 et 7 du [cahier des charges KHS Bank](../02-cahier-des-charges/cahier-des-charges-solaris.md).*
+*Répond aux sections 5, 6 et 7 du [cahier des charges Solaris](../02-cahier-des-charges/cahier-des-charges-solaris.md).*
 
 ## 1. Cybersecurity framework
 
 ### Politique et procédures de cybersécurité
 
-MOM-TECH élabore, en collaboration avec le RSSI de KHS Bank, l'ensemble des documents de gouvernance
+MOM-TECH élabore, en collaboration avec le RSSI de Solaris, l'ensemble des documents de gouvernance
 attendus :
 
 - **Politique de Sécurité du Système d'Information (PSSI)**, structurée selon les grands domaines de la
@@ -41,7 +41,7 @@ journalisation mises en place dans les lots précédents :
 
 L'exploitation de l'**intelligence artificielle** (analyse comportementale — UEBA) permet de détecter des
 scénarios spécifiques au secteur bancaire : connexions atypiques à des heures inhabituelles,
-enchaînement de transactions suspectes dans KHS-Core, exfiltration massive de documents depuis la GED
+enchaînement de transactions suspectes dans SolarisAid, exfiltration massive de documents depuis la GED
 — un axe différenciant porté par le pôle IA & Data de MOM-TECH.
 
 Sentinel est enrichi par des flux de **renseignement sur les menaces** (*threat intelligence*) : les
@@ -65,7 +65,7 @@ playbooks de réponse automatisée.
 
 ### Plan de formation et contrat de support
 
-- Formation des équipes internes KHS Bank à la lecture des tableaux de bord SOC et à la procédure
+- Formation des équipes internes Solaris à la lecture des tableaux de bord SOC et à la procédure
   d'escalade (cf. [formation utilisateurs](../03-gestion-de-projet/gantt.md)) ;
 - Contrat de support MOM-TECH incluant l'astreinte SOC, détaillé dans le
   [bilan financier](../08-bilan-financier-recette/).

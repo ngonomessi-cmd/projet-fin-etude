@@ -2,7 +2,7 @@
 
 Au-delà de la période d'hypercare, les indicateurs suivants sont intégrés à la supervision continue
 (PRTG, GLPI, Microsoft Sentinel — cf. [Lot H](../05-solutions/lot-h-monitoring-ticketing.md)) et font
-l'objet d'un reporting régulier à la DSI de KHS Bank dans le cadre du
+l'objet d'un reporting régulier à la DSI de Solaris dans le cadre du
 [contrat de maintenance](../05-solutions/lot-i-gestion-parc-maintenance.md).
 
 | Élément surveillé | Outil | Seuil d'alerte indicatif |
@@ -12,7 +12,7 @@ l'objet d'un reporting régulier à la DSI de KHS Bank dans le cadre du
 | Latence de réplication du stockage (écart au RPO cible) | Veeam | > 15 min (VM critiques) |
 | Taux d'échec d'authentification MFA | Microsoft Entra ID / Sentinel | Pic anormal (indicateur de tentative d'intrusion) |
 | Volume et pertinence des alertes SOC | Microsoft Sentinel | Taux de faux positifs > 20 % |
-| Temps de réponse de l'application KHS-Core | Supervision applicative | Dégradation > 20 % par rapport à la ligne de base |
+| Temps de réponse de l'application SolarisAid | Supervision applicative | Dégradation > 20 % par rapport à la ligne de base |
 | Volume et nature des tickets GLPI | GLPI | Pic de tickets liés à un même composant (signal de dérive) |
 | Espace disponible sur les baies de stockage | PRTG / Veeam | < 20 % d'espace libre |
 | Conformité des postes (chiffrement, MFA, correctifs à jour) | Microsoft Intune | Tout poste non conforme |

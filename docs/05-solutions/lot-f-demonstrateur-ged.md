@@ -3,7 +3,7 @@
 ## 1. Du Lot F à la réalisation
 
 Le Lot F retient une **GED sécurisée dédiée**, réalisée par MOM-TECH avec des outils libres, qui permet de
-**créer, valider, signer et archiver** les documents de KHS Bank dans un même outil. Ce chapitre présente
+**créer, valider, signer et archiver** les documents de Solaris dans un même outil. Ce chapitre présente
 cette réalisation : elle est déployée et utilisable, et les règles de sécurité y sont réellement appliquées
 et testées, et non simplement décrites. Le socle Microsoft 365 E5 du [Lot C](lot-c-office365-entra-id.md)
 reste en place pour les postes, la messagerie et l'identité, et apporte les compléments du Lot F (Purview
@@ -40,7 +40,7 @@ Les agents **créent leurs documents directement dans la plateforme**, sans logi
 - **Export** au **format natif** (.docx, .xlsx, .pptx), pour un échange avec l'extérieur, et en **PDF**,
   avec l'en-tête de l'organisation.
 - **Chaque document naît classé et tracé** : classification, nature (qui fixe la durée de conservation),
-  département, référence unique attribuée par la base (`KHS-2026-000123`), historique dans le journal d'audit.
+  département, référence unique attribuée par la base (`SOL-2026-000123`), historique dans le journal d'audit.
 - **Brouillon privé** : seuls l'auteur et les personnes avec qui il est partagé le voient jusqu'au dépôt.
 - **Versions** : une correction d'un document publié ou archivé crée une nouvelle version (v2, v3…).
 - **Recherche plein texte** (titre, référence, description, contenu), limitée à ce que l'agent a le droit de
@@ -58,7 +58,7 @@ par messagerie pour le faire relire.
 |---|---|---|
 | Application | **Next.js 16** (React 19, TypeScript) | Framework répandu, rendu côté serveur, un seul code pour l'interface et les actions serveur |
 | Données, authentification, fichiers | **Supabase** : PostgreSQL, Supabase Auth, Supabase Storage | Base relationnelle robuste, sécurité au niveau ligne native, authentification multi-facteurs intégrée |
-| Hébergement | **Vercel** (version déployée) | Déploiement continu depuis GitHub, HTTPS automatique ; hébergement sur l'infrastructure de KHS Bank possible |
+| Hébergement | **Vercel** (version déployée) | Déploiement continu depuis GitHub, HTTPS automatique ; hébergement sur l'infrastructure de Solaris possible |
 | Mise en forme | Tailwind CSS | Interface cohérente et bilingue (français / anglais) |
 
 Le choix d'outils libres et standards limite le verrouillage fournisseur : la base est une base
@@ -115,7 +115,7 @@ Autres dispositions qui renforcent le modèle :
 - **Transitions contrôlées** : le changement de statut passe par une fonction `SECURITY DEFINER` qui
   vérifie le rôle, le département et la cohérence du circuit, puis écrit le journal dans la même
   transaction. Impossible de modifier un statut par une requête directe.
-- **Références non falsifiables** : la référence d'un document (`KHS-2026-000123`) est attribuée par la
+- **Références non falsifiables** : la référence d'un document (`SOL-2026-000123`) est attribuée par la
   base. Une tentative de la fixer ou de la modifier est ignorée.
 
 **Preuve en situation.** La capture ci-dessous a été réalisée sur le site déployé. Un agent connecté avec
@@ -187,7 +187,7 @@ Le service du courrier étend la GED au courrier papier, très présent dans un 
 
 ## 9. Une plateforme, plusieurs organisations
 
-Le même code et la même base servent plusieurs organisations (KHS Bank pour la soutenance, l'Agence de
+Le même code et la même base servent plusieurs organisations (Solaris pour la soutenance, l'Agence de
 Promotion des Investissements du Cameroun pour un second cas d'usage réel). Le cloisonnement est
 **garanti par la base** : chaque ligne porte une colonne `organisation`, posée par un déclencheur à
 partir du profil de l'appelant et jamais par le navigateur ; les règles RLS comparent systématiquement
@@ -201,7 +201,7 @@ Les catégories de conservation du courrier sont paramétrées par organisation.
 
 **Vérifications réalisées :**
 - rejeu intégral des 33 migrations sur une base vierge, sans erreur ;
-- tests SQL de la sécurité : 169 tests sur le courrier de l'Agence et 15 sur celui de KHS Bank, auxquels
+- tests SQL de la sécurité : 169 tests sur le courrier de l'Agence et 15 sur celui de Solaris, auxquels
   s'ajoutent les tests du circuit documentaire, de la visibilité, de la signature et de l'archivage ;
 - 20 tests du rôle superviseur : droits sur les contenus de tous les départements, refus de chaque
   réglage, et non-régression des autres rôles ;

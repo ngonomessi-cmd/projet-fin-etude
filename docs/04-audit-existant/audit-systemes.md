@@ -9,7 +9,7 @@
 | Applications de gestion administrative/financière, paye | Linux (bases Oracle) | 2 serveurs | Fonctionnels mais non documentés, montée de version Oracle non planifiée |
 | Serveur de fichiers | Windows Server 2016 | 1 serveur | Point de défaillance unique, pas de cluster |
 | Messagerie, applications web, base métier | Windows Server (rack) | ≈ 10 serveurs | Mutualisation excessive de rôles sur des serveurs physiques vieillissants |
-| Base applicative **KHS-Core** | SQL Server 2012 | 1 instance | Version en fin de support étendu, faille de sécurité potentielle |
+| Base applicative **SolarisAid** | SQL Server 2012 | 1 instance | Version en fin de support étendu, faille de sécurité potentielle |
 | Contrôleur de domaine (AD) | Windows Server 2016 | 1 (siège), 1 (Lyon) | Réplication AD fonctionnelle mais aucun test de bascule documenté |
 | Messagerie | Exchange 2013 | 1 serveur | Version obsolète, fin de support Microsoft dépassée |
 
@@ -56,7 +56,7 @@
 |---|---|---|---|
 | S1 | Baie de stockage unique, sans réplication | Perte de données en cas de sinistre matériel | Élevée |
 | S2 | Sauvegardes sur bandes conservées sur site, sans copie externalisée | Perte de données en cas de sinistre du siège (incendie, dégât des eaux) | Élevée |
-| S3 | SQL Server 2012 (hébergeant KHS-Core) en fin de support | Vulnérabilités non corrigées sur un système critique | Élevée |
+| S3 | SQL Server 2012 (hébergeant SolarisAid) en fin de support | Vulnérabilités non corrigées sur un système critique | Élevée |
 | S4 | Exchange 2013 obsolète | Exposition accrue au phishing et compromission de comptes | Élevée |
 | S5 | Windows 8 et IE7/IE9 sur les postes clients | Absence de correctifs de sécurité récents | Élevée |
 | S6 | Absence d'outil centralisé de gestion des correctifs | Délai de correction des vulnérabilités non maîtrisé | Moyenne |

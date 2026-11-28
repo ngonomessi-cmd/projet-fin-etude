@@ -22,7 +22,7 @@ cycle d'audit récurrent, conforme à la démarche d'amélioration continue ITIL
 
 ### Contexte
 
-L'audit a révélé que les documents internes sensibles de KHS Bank (dossiers de crédit, pièces KYC,
+L'audit a révélé que les documents internes sensibles de Solaris (dossiers de crédit, pièces KYC,
 rapports de conformité) sont stockés sur un serveur de fichiers classique, sans classification ni
 traçabilité des accès (constat **C5**). Cette lacune expose l'établissement à un risque de fuite de
 données et à une non-conformité RGPD/secret bancaire.
@@ -86,7 +86,7 @@ Pourquoi une GED dédiée plutôt qu'un espace SharePoint :
 Contrepartie assumée : MOM-TECH assure l'exploitation et les évolutions de cette plateforme dans le cadre du
 [contrat de maintenance](../08-bilan-financier-recette/contrat-maintenance.md). Son hébergement (cluster de
 virtualisation du [Lot G](lot-g-pra-pca.md) ou cloud) est une décision de la Direction Conformité &
-Sécurité de KHS Bank.
+Sécurité de Solaris.
 
 ## Bénéfices attendus
 

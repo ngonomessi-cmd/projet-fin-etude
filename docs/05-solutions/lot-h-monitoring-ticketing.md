@@ -10,7 +10,7 @@ S6 (absence d'outil centralisé de gestion des correctifs et de supervision) —
 - **Supervision infrastructure** : **PRTG Network Monitor**, supervision des équipements réseau
   (cf. [Lot A](lot-a-architecture-reseau.md)), des serveurs et du cluster de virtualisation
   (cf. [Lot 3](lots-complementaires.md#lot-3--virtualisation)), avec seuils d'alerte et tableaux de bord
-  partagés avec la DSI de KHS Bank.
+  partagés avec la DSI de Solaris.
 - **Ticketing / gestion des incidents** : **GLPI**, aligné sur les pratiques ITIL v4 *Incident Management*
   et *Problem Management* : catégorisation des tickets par lot, SLA par criticité, base de connaissance
   partagée avec le [Lot I](lot-i-gestion-parc-maintenance.md).
@@ -22,7 +22,7 @@ S6 (absence d'outil centralisé de gestion des correctifs et de supervision) —
 
 GLPI, déjà retenu pour l'inventaire du parc au [Lot I](lot-i-gestion-parc-maintenance.md), sert
 également de plateforme de ticketing : un seul outil pour la gestion du parc et des incidents simplifie
-l'exploitation par l'équipe interne de KHS Bank après transfert de compétences (cf. risque **P12**).
+l'exploitation par l'équipe interne de Solaris après transfert de compétences (cf. risque **P12**).
 
 ## Bénéfices attendus
 

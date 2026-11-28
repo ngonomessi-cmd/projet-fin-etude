@@ -18,7 +18,7 @@
 | AP-PARIS | AccessPoint-PT | Borne Wi-Fi (VLAN invités) |
 | SRV-PARIS | Server-PT | DHCP + DNS + fichiers (HTTP/FTP), un seul serveur |
 | PC-BUR-PARIS-1 | PC-PT | Poste bureautique (VLAN 10) |
-| PC-BANCAIRE-PARIS-1 | PC-PT | Poste application KHS-Core (VLAN 20) |
+| PC-BANCAIRE-PARIS-1 | PC-PT | Poste application SolarisAid (VLAN 20) |
 | LAPTOP-WIFI-PARIS-1 | Laptop-PT | Poste invité (VLAN 40) — **branché en filaire**, cf. note ci-dessous |
 | IPPHONE-PARIS-1 | IP Phone-PT | Téléphonie (VLAN 50, voix) |
 
@@ -32,7 +32,7 @@
 | ACC-LYON-SW | Switch 2960-24TT | Accès |
 | SRV-LYON | Server-PT | DHCP + DNS |
 | PC-BUR-LYON-1 | PC-PT | Poste bureautique |
-| PC-BANCAIRE-LYON-1 | PC-PT | Poste KHS-Core |
+| PC-BANCAIRE-LYON-1 | PC-PT | Poste SolarisAid |
 
 ### Internet simulé
 

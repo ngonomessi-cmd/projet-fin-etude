@@ -1,4 +1,4 @@
-# Gestion de projet — Migration et sécurisation du SI de KHS Bank
+# Gestion de projet — Migration et sécurisation du SI de Solaris
 
 Cette section formalise la gestion de projet exigée par le [cahier des charges](../02-cahier-des-charges/cahier-des-charges-solaris.md) :
 structuration en deux sous-équipes, instance de pilotage, gestion des risques, indicateurs de suivi,
@@ -16,7 +16,7 @@ démarche ITIL v4.
 
 Un **Comité de Pilotage (COPIL)** est institué, réunissant mensuellement :
 
-- côté KHS Bank : le Directeur des Systèmes d'Information (sponsor), le RSSI, un représentant de la
+- côté Solaris : le Directeur des Systèmes d'Information (sponsor), le RSSI, un représentant de la
   Direction Conformité & Sécurité ;
 - côté MOM-TECH : le Chef de projet et les deux responsables de sous-équipe (Architecture Système /
   Réseau & Sécurité).
@@ -29,7 +29,7 @@ phase suivante (jalons de type *Go/No-Go*).
 Le projet suit un découpage en six phases validées en COPIL, imposé par la démarche ITIL v4 et par les
 jalons contractuels. À l'intérieur des phases de déploiement, le travail est organisé de façon agile :
 chaque sous-équipe avance par itérations de deux semaines, avec une réunion quotidienne courte, un
-tableau des tâches partagé et une revue en fin d'itération avec les référents de KHS Bank. Les priorités
+tableau des tâches partagé et une revue en fin d'itération avec les référents de Solaris. Les priorités
 sont ajustées à chaque revue selon les risques remontés (registre des risques) et les retours des
 utilisateurs pilotes.
 

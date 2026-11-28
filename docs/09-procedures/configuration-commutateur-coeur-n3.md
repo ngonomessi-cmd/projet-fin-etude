@@ -205,10 +205,10 @@ CORE-PARIS(config-if)# exit
 ```
 
 *Explication :* cette ACL interdit tout trafic du VLAN invités vers l'ensemble des VLAN internes de
-KHS Bank (10.10.0.0/20), tout en autorisant la sortie vers Internet — conforme au constat d'audit R5 et à
+Solaris (10.10.0.0/20), tout en autorisant la sortie vers Internet — conforme au constat d'audit R5 et à
 la segmentation définie dans l'[architecture réseau cible](../06-architecture/architecture-reseau-cible.md).
 Une ACL similaire, plus stricte, isole le VLAN 20 (bancaire) de manière à n'autoriser que les flux
-applicatifs strictement nécessaires entre les postes conseillers et les serveurs KHS-Core.
+applicatifs strictement nécessaires entre les postes conseillers et les serveurs SolarisAid.
 
 ## 10. Étape 8 — Supervision
 

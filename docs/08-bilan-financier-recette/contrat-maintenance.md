@@ -8,14 +8,14 @@ Ci-après dénommée « le Prestataire », d'une part,
 
 **Et :**
 
-La société **KHS Bank**, représentée par sa Directrice/son Directeur des Systèmes d'Information en sa
+La société **Solaris**, représentée par sa Directrice/son Directeur des Systèmes d'Information en sa
 qualité d'intervenant,
 
 Ci-après dénommée « le Client », d'autre part,
 
 Dénommées conjointement « Les parties », il a été préalablement exposé ce qui suit : le présent contrat
 est un contrat de maintenance et de support informatique faisant suite au projet de migration et de
-sécurisation du système d'information de KHS Bank.
+sécurisation du système d'information de Solaris.
 
 ## Article 1 — Objet
 
@@ -38,7 +38,7 @@ Le Prestataire s'engage à :
 - assurer la **maintenance corrective** sur incident, selon les niveaux de service définis à l'Article 4 ;
 - maintenir une **astreinte SOC 24/7** pour les incidents de sécurité critiques ;
 - fournir un **reporting mensuel** des indicateurs de service (disponibilité, incidents, tickets traités) à
-  la DSI de KHS Bank ;
+  la DSI de Solaris ;
 - réaliser une **revue de sécurité trimestrielle** et un **test d'intrusion annuel**
   (cf. [Lot F](../05-solutions/lot-f-audit-securite-ged.md)) ;
 - assurer une **veille technologique** en matière d'infrastructure, d'intelligence artificielle et de
@@ -48,7 +48,7 @@ Le Prestataire s'engage à :
 
 | Criticité | Exemple | Délai de prise en charge | Délai de résolution cible |
 |---|---|---|---|
-| Critique | Panne du cœur de réseau, indisponibilité KHS-Core, incident de sécurité majeur | 15 minutes | 1 heure (RTO KHS-Core) |
+| Critique | Panne du cœur de réseau, indisponibilité SolarisAid, incident de sécurité majeur | 15 minutes | 1 heure (RTO SolarisAid) |
 | Majeure | Panne d'un équipement redondé, dégradation de service | 1 heure | 4 heures |
 | Mineure | Incident sans impact utilisateur direct | 4 heures | 2 jours ouvrés |
 | Demande standard | Demande d'évolution mineure, question d'exploitation | 1 jour ouvré | Selon planification |
@@ -73,7 +73,7 @@ sauvegarde/réplication), payable mensuellement à terme échu.
 Le Prestataire s'engage à respecter la confidentialité des données bancaires et personnelles auxquelles
 il pourrait avoir accès dans le cadre de ses interventions, conformément au RGPD et au secret bancaire,
 et à faire signer une clause de confidentialité à l'ensemble de ses collaborateurs intervenant sur le
-périmètre KHS Bank.
+périmètre Solaris.
 
 ## Article 8 — Résiliation
 

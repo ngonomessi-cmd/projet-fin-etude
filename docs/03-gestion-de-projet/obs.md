@@ -1,13 +1,13 @@
 # OBS — Organizational Breakdown Structure
 
-L'OBS identifie qui, côté KHS Bank et côté MOM-TECH, porte la responsabilité de chaque grande famille
+L'OBS identifie qui, côté Solaris et côté MOM-TECH, porte la responsabilité de chaque grande famille
 de tâches du WBS.
 
 ![OBS : organisation des responsabilités du projet](../figures/obs.png)
 
 ## Répartition des responsabilités par domaine
 
-| Domaine | Porteur principal (KHS Bank) | Porteur principal (MOM-TECH) |
+| Domaine | Porteur principal (Solaris) | Porteur principal (MOM-TECH) |
 |---|---|---|
 | Pilotage global / COPIL | DSI (sponsor) | Chef de projet |
 | Conformité réglementaire (RGPD, ACPR, DSP2) | Direction Conformité & Sécurité / RSSI | Ingénieur Cybersécurité |

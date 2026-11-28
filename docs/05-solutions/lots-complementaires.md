@@ -35,7 +35,7 @@ S1 (baie de stockage unique), S2 (sauvegardes sans copie externalisée) — cf.
 
 | Type de donnée | Fréquence de sauvegarde | Rétention |
 |---|---|---|
-| VM critiques (KHS-Core, AD, GED) | Réplication continue (15 min) + snapshot quotidien | 30 jours (quotidien), 12 mois (mensuel) |
+| VM critiques (SolarisAid, AD, GED) | Réplication continue (15 min) + snapshot quotidien | 30 jours (quotidien), 12 mois (mensuel) |
 | Serveur de fichiers / autres VM | Sauvegarde quotidienne incrémentale | 90 jours |
 | Archives réglementaires (relevés, contrats) | Sauvegarde hebdomadaire | Conforme aux durées légales de conservation bancaire |
 
@@ -64,7 +64,7 @@ durées de conservation réglementaires (ACPR).
 
 ## Lot 5 - Bases de données
 
-- Migration de **SQL Server 2012** (base de l'application métier KHS-Core) vers **SQL Server 2022** en
+- Migration de **SQL Server 2012** (base de l'application métier SolarisAid) vers **SQL Server 2022** en
   configuration **Always On Availability Group** entre le siège et Lyon, pour la haute disponibilité de
   l'application bancaire.
 - Montée de version des bases **Oracle** hébergées sur les deux serveurs Linux (gestion administrative,

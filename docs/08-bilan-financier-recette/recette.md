@@ -8,7 +8,7 @@
 | T02 | A | Bascule du lien VPN principal vers le lien de secours | Reprise < 30 s, aucune perte de session applicative | Conforme |
 | T03 | G | Bascule du cluster VMware (arrêt d'un hôte) | RTO ≤ 30 min, VM critiques redémarrées automatiquement | Conforme |
 | T04 | 1 | Restauration d'une sauvegarde Veeam (VM de test) | Restauration complète en moins de 2 heures | Conforme |
-| T05 | 5 | Bascule Always On de la base KHS-Core | RTO ≤ 1 heure, RPO ≤ 15 min, aucune perte de transaction validée | Conforme |
+| T05 | 5 | Bascule Always On de la base SolarisAid | RTO ≤ 1 heure, RPO ≤ 15 min, aucune perte de transaction validée | Conforme |
 | T06 | C | Connexion utilisateur sans second facteur | Accès refusé (MFA obligatoire) | Conforme |
 | T07 | D | Simulation d'exécution de fichier malveillant sur un poste test | Détection et isolation automatique par Defender for Endpoint | Conforme |
 | T08 | SOC | Injection d'un événement d'authentification suspecte | Alerte générée dans Sentinel en moins de 5 minutes | Conforme |
@@ -25,7 +25,7 @@ du dossier complet.
 +------------------------------------------------------------------------------------------------------+
 | **PROCÈS-VERBAL DE RECETTE**                                                                         |
 |                                                                                                      |
-| **Projet :** migration et sécurisation du système d'information de KHS Bank                          |
+| **Projet :** migration et sécurisation du système d'information de Solaris                          |
 | **Prestataire :** MOM-TECH                                                                           |
 |                                                                                                      |
 | Entre les soussignés, il est convenu ce qui suit.                                                    |
@@ -40,12 +40,12 @@ du dossier complet.
 |                                                                                                      |
 | Fait à Paris, le ........, en deux exemplaires.                                                      |
 |                                                                                                      |
-| **Pour KHS Bank** : nom, fonction, signature                                                         |
+| **Pour Solaris** : nom, fonction, signature                                                         |
 |                                                                                                      |
 | **Pour MOM-TECH** : nom, fonction, signature                                                         |
 +------------------------------------------------------------------------------------------------------+
 
-La validation du procès-verbal de recette, signé conjointement par la DSI de KHS Bank et le Chef de
+La validation du procès-verbal de recette, signé conjointement par la DSI de Solaris et le Chef de
 projet MOM-TECH, marque le passage du projet en phase de fonctionnement normal (*Run*), couverte par
 le [contrat de maintenance](contrat-maintenance.md).
 

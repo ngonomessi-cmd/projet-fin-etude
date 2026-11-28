@@ -1,7 +1,7 @@
 # Exigences transverses : RSE, accessibilité et travail à distance
 
 Ces trois exigences ne relèvent d'aucun lot en particulier : elles s'appliquent à l'ensemble des
-solutions retenues. Elles répondent aux obligations de KHS Bank en matière de responsabilité sociétale
+solutions retenues. Elles répondent aux obligations de Solaris en matière de responsabilité sociétale
 (RSE), d'inclusion des collaborateurs en situation de handicap et de continuité du travail hors des locaux.
 
 ## 1. Responsabilité sociétale et numérique responsable (Green IT)
@@ -27,12 +27,12 @@ ces outils sont activés dans l'image système du Lot B et présentés pendant l
 adaptés existants (grands écrans, claviers spécifiques, plages braille) sont recensés pendant
 l'inventaire, conservés et testés avant la migration de leur utilisateur.
 
-**Pour les applications.** Les interfaces web publiées par KHS Bank, dont la GED, sont vérifiées
+**Pour les applications.** Les interfaces web publiées par Solaris, dont la GED, sont vérifiées
 au regard du référentiel général d'amélioration de l'accessibilité (RGAA) : navigation au clavier,
 contrastes, textes alternatifs. Les écarts relevés sont inscrits au plan d'amélioration continue.
 
 **Pour les formations.** Les sessions se tiennent en petits groupes, avec supports accessibles et
-possibilité de formation individuelle. Le référent handicap de KHS Bank est associé à la planification.
+possibilité de formation individuelle. Le référent handicap de Solaris est associé à la planification.
 
 **Pour l'équipe projet.** Les plannings et les feuilles de route tiennent compte des aménagements de
 poste et d'horaires dont un membre de l'équipe aurait besoin.
@@ -42,11 +42,11 @@ poste et d'horaires dont un membre de l'équipe aurait besoin.
 | Population | Besoin | Accès retenu | Sécurité |
 |---|---|---|---|
 | Collaborateurs en télétravail | Messagerie, Teams, documents, applications web internes | Microsoft 365 en direct ; applications internes publiées par Entra ID Application Proxy, sans VPN | MFA et accès conditionnel : poste géré par Intune et conforme exigé |
-| Métiers sensibles en télétravail | Accès à KHS-Core | Bureau virtuel VMware Horizon, via la passerelle Horizon en DMZ | MFA ; aucune donnée bancaire stockée sur le poste |
+| Métiers sensibles en télétravail | Accès à SolarisAid | Bureau virtuel VMware Horizon, via la passerelle Horizon en DMZ | MFA ; aucune donnée bancaire stockée sur le poste |
 | Nomades (commerciaux, direction) | Accès complet au réseau interne | VPN IPsec FortiClient vers les FortiGate | Certificat machine et MFA ; contrôle de conformité du poste |
 | Administrateurs | Administration des équipements | Bastion PAM uniquement, via le VPN | Entra PIM : droits accordés à la demande et limités dans le temps |
 
 Le dimensionnement des liens Internet tient compte de ce trafic : un lien principal et un lien de secours
 de deux opérateurs différents par site. Pour la suite, la fonction **SD-WAN** des FortiGate, déjà
 présente dans l'équipement, permettra de répartir le trafic entre les deux liens selon sa criticité
-(KHS-Core et la voix en priorité), sans recourir à un réseau MPLS opérateur plus coûteux.
+(SolarisAid et la voix en priorité), sans recourir à un réseau MPLS opérateur plus coûteux.

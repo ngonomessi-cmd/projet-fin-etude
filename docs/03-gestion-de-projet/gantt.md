@@ -41,7 +41,7 @@ Le diagramme de Gantt ci-dessous détaille les 25 tâches du projet, leurs dépe
 | Déploiement | Systèmes (virtualisation, stockage, AD, messagerie, postes) | 20 j | 30/03/2026 | 24/04/2026 | Ing. Systèmes & Virtualisation |
 | Déploiement | Réalisation de la GED sécurisée (Lot F) | 30 j | 30/03/2026 | 08/05/2026 | Chef de projet |
 | Déploiement | Cybersécurité (SOC/SIEM, EDR, IAM/MFA, PRA/PCA) | 20 j | 20/04/2026 | 15/05/2026 | Ing. Cybersécurité / SOC |
-| Déploiement | Migration de KHS-Core | 10 j | 18/05/2026 | 29/05/2026 | Ing. Systèmes, Chef de projet |
+| Déploiement | Migration de SolarisAid | 10 j | 18/05/2026 | 29/05/2026 | Ing. Systèmes, Chef de projet |
 | Tests/Recette | Tests de déploiement par lot | 8 j | 01/06/2026 | 10/06/2026 | Équipe complète |
 | Tests/Recette | Cahier de tests et recette | 4 j | 11/06/2026 | 16/06/2026 | Chef de projet |
 | Tests/Recette | Validation client (PV de recette) | 2 j | 17/06/2026 | 18/06/2026 | Chef de projet, DSI, RSSI |

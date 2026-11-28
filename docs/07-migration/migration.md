@@ -39,9 +39,9 @@ Purview DLP sur la messagerie, Teams et OneDrive ; ouverture de la GED sécuris�
 (import des documents classés, enrôlement de la double authentification). Déploiement du bastion PAM (Entra PIM) pour les comptes à
 privilèges.
 
-## Étape 6 — Application métier KHS-Core
+## Étape 6 — Application métier SolarisAid
 
-Bascule finale de la base **KHS-Core** vers le cluster SQL Server 2022 Always On, en présence de
+Bascule finale de la base **SolarisAid** vers le cluster SQL Server 2022 Always On, en présence de
 l'éditeur du progiciel. Exécution du jeu de tests de non-régression métier avant ouverture aux
 utilisateurs. Cette étape, la plus sensible du projet (risque **P5**), est réalisée en fenêtre de
 maintenance nocturne avec plan de retour arrière activable en moins d'une heure.

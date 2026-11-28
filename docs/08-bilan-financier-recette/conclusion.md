@@ -2,7 +2,7 @@
 
 ## Synthèse du projet
 
-Le [cahier des charges](../02-cahier-des-charges/cahier-des-charges-solaris.md) de KHS Bank exprimait
+Le [cahier des charges](../02-cahier-des-charges/cahier-des-charges-solaris.md) de Solaris exprimait
 un besoin double : moderniser un système d'information vieillissant et hétérogène, et le mettre en
 conformité avec les exigences strictes du secteur bancaire (ACPR, DSP2, PCI-DSS, RGPD). L'
 [audit de l'existant](../04-audit-existant/) a mis en évidence dix-sept constats de criticité élevée (sur 23 relevés),
@@ -40,7 +40,7 @@ d'infrastructure, d'intelligence artificielle et de cybersécurité, avec deux a
 pour les prochaines évolutions :
 
 - l'extension des capacités de détection par IA du SOC à la **lutte anti-fraude** sur les transactions
-  KHS-Core (au-delà du seul périmètre de sécurité SI), en s'appuyant sur les données déjà collectées
+  SolarisAid (au-delà du seul périmètre de sécurité SI), en s'appuyant sur les données déjà collectées
   par Sentinel ;
 - l'évaluation d'une architecture **cloud souverain** pour les données les plus sensibles, à mesure que
   l'offre française/européenne se consolide, en cohérence avec les exigences de souveraineté
@@ -49,4 +49,4 @@ pour les prochaines évolutions :
 Cette démarche d'amélioration continue s'inscrit directement dans le principe directeur ITIL v4 retenu
 dès le lancement du projet (cf. [démarche ITIL](../03-gestion-de-projet/demarche-itil.md)) : le projet ne
 se referme pas sur la recette, mais ouvre un cycle de maintien en conditions opérationnelles et
-d'évolution continue du système d'information de KHS Bank.
+d'évolution continue du système d'information de Solaris.

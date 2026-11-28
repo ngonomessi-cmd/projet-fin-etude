@@ -18,7 +18,7 @@ du cahier des charges :
 1. **Aucun point de défaillance unique** sur les composants critiques (réseau, accès Internet, pare-feu,
    virtualisation, stockage) — traite l'ensemble des constats R1 à R5 et S1.
 2. **Isolation stricte des flux bancaires** par segmentation VLAN et filtrage applicatif, du poste client
-   jusqu'à la base de données KHS-Core.
+   jusqu'à la base de données SolarisAid.
 3. **Sécurité intégrée dès la conception** (*security by design*) : identité, chiffrement, journalisation et
    détection sont pensés comme un ensemble cohérent (socle Microsoft 365 E5/Entra ID + Sentinel), non
    comme des briques ajoutées après coup.

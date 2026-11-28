@@ -30,7 +30,7 @@ Plan d'adressage VLAN unifié entre les deux sites :
 | VLAN | Usage | Isolation |
 |---|---|---|
 | VLAN 10 | Postes bureautique | ACL inter-VLAN restrictives |
-| VLAN 20 | Application bancaire KHS-Core | Isolé, accès filtré par pare-feu applicatif |
+| VLAN 20 | Application bancaire SolarisAid | Isolé, accès filtré par pare-feu applicatif |
 | VLAN 30 | Serveurs | Isolé, accès administrateurs uniquement |
 | VLAN 40 | Wi-Fi invités | Accès Internet uniquement, aucun accès au LAN interne |
 | VLAN 50 | Téléphonie (VOIP) | QoS dédiée |
@@ -47,7 +47,7 @@ Plan d'adressage VLAN unifié entre les deux sites :
 
 ## Justification du choix
 
-Le maintien de la marque **Cisco** pour le réseau capitalise sur les compétences déjà en place chez KHS
+Le maintien de la marque **Cisco** pour le réseau capitalise sur les compétences déjà en place chez
 Bank et limite la courbe d'apprentissage pour l'équipe interne qui reprendra l'exploitation en fin de
 projet (cf. risque **P12**). Le choix **Fortinet** pour la sécurité périmétrique s'appuie sur sa forte
 intégration avec Fortinet FortiAnalyzer, dont les journaux alimenteront directement le SIEM
