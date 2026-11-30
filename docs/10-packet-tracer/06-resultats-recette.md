@@ -1,6 +1,6 @@
 # Résultats de la recette de la maquette
 
-La recette de la maquette a été menée le 15 novembre 2026 en suivant le [plan de test](05-plan-de-test.md).
+La recette de la maquette a été menée le 15 novembre 2026 en suivant le [plan de test](05-plan-de-test.md) (topologie, plan d'adressage et plan de test détaillés en annexe B).
 Chaque test a été exécuté sur la maquette réelle ; les résultats ci-dessous sont ceux relevés à l'écran (le
 relevé chronologique complet figure dans le [journal de recette](07-journal-de-recette.md)).
 
@@ -10,7 +10,7 @@ relevé chronologique complet figure dans le [journal de recette](07-journal-de-
 |---|---|---|---|
 | PT01 | Connectivité locale | La passerelle du VLAN 10 répond (`10.10.0.2`, premier saut du traceroute) | Conforme |
 | PT02 | Attribution DHCP | Paris : `10.10.0.11/22`, passerelle `10.10.0.1`, DNS `10.10.4.70` ; Lyon : `10.20.0.10/24`, passerelle `10.20.0.1`, DNS `10.20.1.40` | Conforme |
-| PT03 | Routage inter-VLAN (bancaire → serveurs) | Réponses de `10.10.4.70`, TTL=127 (un seul routage, par le cœur) | Conforme après correction (A11) |
+| PT03 | Routage inter-VLAN (métier → serveurs) | Réponses de `10.10.4.70`, TTL=127 (un seul routage, par le cœur) | Conforme après correction (A11) |
 | PT04 | Isolement du VLAN invités | 0/4, « Destination host unreachable » renvoyé par le cœur : l'ACL des invités rejette le paquet | Conforme après correction (A3) |
 | PT05 | Accès Internet des invités | 3/4, TTL=124 | Conforme |
 | PT06 | Sortie Internet et NAT | 3/4, TTL=124 ; traductions `10.10.4.10 → 203.0.113.2` (PAT) sur RTR-PARIS | Conforme après correction (A6) |

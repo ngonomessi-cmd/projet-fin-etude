@@ -36,7 +36,7 @@ export function CreerCanalDepartement() {
         name="departement"
         value={departement}
         onChange={(e) => setDepartement(e.target.value)}
-        placeholder={t("ex. Direction, Conformité, Crédit…", "e.g. Management, Compliance, Credit…")}
+        placeholder={t("ex. Direction, Finance, Qualité…", "e.g. Management, Finance, Quality…")}
         disabled={enCours}
         className="rounded-md border border-paper-200 bg-white px-2 py-1 text-sm"
       />

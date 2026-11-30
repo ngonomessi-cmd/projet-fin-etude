@@ -11,15 +11,15 @@ TMP=$(mktemp -d)
 # 2. Dossier complet
 python3 tools/assemblage/build.py
 pandoc tools/assemblage/dossier.md -o "$TMP/dossier.docx" --reference-doc=tools/assemblage/khs-template.docx --toc-depth=3
-python3 tools/assemblage/finition.py "$TMP/dossier.docx" export/Dossier_de_mise_en_situation_KHS_Bank_MOM-TECH.docx
+python3 tools/assemblage/finition.py "$TMP/dossier.docx" export/Dossier_de_mise_en_situation_Solaris_MOM-TECH.docx
 
 # 3. Documents séparés
 python3 tools/assemblage/build_subdocs.py
-pandoc tools/assemblage/Presentation_des_societes_KHS_Bank_MOM-TECH.md -o "$TMP/pres.docx" --reference-doc=tools/assemblage/khs-template.docx --toc-depth=3
-python3 tools/assemblage/finition.py "$TMP/pres.docx" export/Presentation_des_societes_KHS_Bank_MOM-TECH.docx \
-  "Présentation des sociétés" "Client : KHS Bank — Prestataire : MOM-TECH"
+pandoc tools/assemblage/Presentation_des_societes_Solaris_MOM-TECH.md -o "$TMP/pres.docx" --reference-doc=tools/assemblage/khs-template.docx --toc-depth=3
+python3 tools/assemblage/finition.py "$TMP/pres.docx" export/Presentation_des_societes_Solaris_MOM-TECH.docx \
+  "Présentation des sociétés" "Client : Solaris — Prestataire : MOM-TECH"
 pandoc tools/assemblage/Etude_cahier_des_charges_et_evaluation_du_besoin.md -o "$TMP/etude.docx" --reference-doc=tools/assemblage/khs-template.docx --toc-depth=3
 python3 tools/assemblage/finition.py "$TMP/etude.docx" export/Etude_cahier_des_charges_et_evaluation_du_besoin.docx \
-  "Étude du cahier des charges|et évaluation du besoin" "Migration et sécurisation du système d'information de KHS Bank"
+  "Étude du cahier des charges|et évaluation du besoin" "Évolution et sécurisation du système d'information de Solaris"
 rm -rf "$TMP"
 echo "Documents régénérés dans export/ (ouvrir dans Word et accepter la mise à jour des champs)."

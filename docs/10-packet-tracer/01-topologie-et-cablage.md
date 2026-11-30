@@ -14,11 +14,11 @@
 | FW-PARIS | ASA 5505 | Pare-feu périmétrique (NAT, ACL) |
 | CORE-PARIS-SW1 | Multilayer Switch 3560-24PS | Cœur N3, HSRP actif |
 | CORE-PARIS-SW2 | Multilayer Switch 3560-24PS | Cœur N3, HSRP secours |
-| ACC-PARIS-SW | Switch 2960-24TT | Accès unique (postes, bancaire, Wi-Fi, VOIP) |
+| ACC-PARIS-SW | Switch 2960-24TT | Accès unique (postes, métier, Wi-Fi, VOIP) |
 | AP-PARIS | AccessPoint-PT | Borne Wi-Fi (VLAN invités) |
 | SRV-PARIS | Server-PT | DHCP + DNS + fichiers (HTTP/FTP), un seul serveur |
 | PC-BUR-PARIS-1 | PC-PT | Poste bureautique (VLAN 10) |
-| PC-BANCAIRE-PARIS-1 | PC-PT | Poste application KHS-Core (VLAN 20) |
+| PC-METIER-PARIS-1 | PC-PT | Poste application SolarisAid (VLAN 20) |
 | LAPTOP-WIFI-PARIS-1 | Laptop-PT | Poste invité (VLAN 40) — **branché en filaire**, cf. note ci-dessous |
 | IPPHONE-PARIS-1 | IP Phone-PT | Téléphonie (VLAN 50, voix) |
 
@@ -32,7 +32,7 @@
 | ACC-LYON-SW | Switch 2960-24TT | Accès |
 | SRV-LYON | Server-PT | DHCP + DNS |
 | PC-BUR-LYON-1 | PC-PT | Poste bureautique |
-| PC-BANCAIRE-LYON-1 | PC-PT | Poste KHS-Core |
+| PC-METIER-LYON-1 | PC-PT | Poste SolarisAid |
 
 ### Internet simulé
 
@@ -77,14 +77,14 @@ qu'à Paris, un site suffit à prouver la compétence ; un seul serveur et un se
 | CORE-PARIS-SW1 | FastEthernet0/4 | Automatique | ACC-PARIS-SW | FastEthernet0/1 |
 | CORE-PARIS-SW2 | FastEthernet0/3 | Automatique | ACC-PARIS-SW | FastEthernet0/2 |
 | ACC-PARIS-SW | FastEthernet0/3 | Automatique | PC-BUR-PARIS-1 | FastEthernet0 |
-| ACC-PARIS-SW | FastEthernet0/4 | Automatique | PC-BANCAIRE-PARIS-1 | FastEthernet0 |
+| ACC-PARIS-SW | FastEthernet0/4 | Automatique | PC-METIER-PARIS-1 | FastEthernet0 |
 | ACC-PARIS-SW | FastEthernet0/5 | Automatique | AP-PARIS | Port0 |
 | ACC-PARIS-SW | FastEthernet0/6 | Automatique | LAPTOP-WIFI-PARIS-1 | FastEthernet0 |
 | ACC-PARIS-SW | FastEthernet0/7 | Automatique | IPPHONE-PARIS-1 | Port Switch |
 | CORE-LYON-SW | FastEthernet0/2 | Automatique | SRV-LYON | FastEthernet0 |
 | CORE-LYON-SW | FastEthernet0/3 | Automatique | ACC-LYON-SW | FastEthernet0/1 |
 | ACC-LYON-SW | FastEthernet0/2 | Automatique | PC-BUR-LYON-1 | FastEthernet0 |
-| ACC-LYON-SW | FastEthernet0/3 | Automatique | PC-BANCAIRE-LYON-1 | FastEthernet0 |
+| ACC-LYON-SW | FastEthernet0/3 | Automatique | PC-METIER-LYON-1 | FastEthernet0 |
 
 ## 4. Schéma logique
 

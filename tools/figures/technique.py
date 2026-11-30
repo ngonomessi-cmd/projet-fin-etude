@@ -128,7 +128,7 @@ def trait(couleur, style=""):
 # ---------------------------------------------------------------- réseau existant (audit)
 def reseau_existant():
     d = Dessin(1100, 650)
-    d.zone(20, 20, 740, 610, "Siège — Paris La Défense")
+    d.zone(20, 20, 740, 610, "Siège — Paris")
     d.zone(800, 340, 280, 290, "Site de Lyon", couleur=C["gris"], fond=C["gris_pale"])
     d.icone("nuage", 390, 80, "", taille=0.75)
     d.texte(390, 85, "Internet", 14.5, gras=True)
@@ -144,14 +144,16 @@ def reseau_existant():
         d.lien([(x, 495), (x + 55, 495), (x + 55, 510)])
         d.icone("switch", x - 55, 522, "", taille=0.75)
         d.icone("switch", x + 55, 522, "", taille=0.75)
-        d.texte(x, 562, "Accès : postes, Wi-Fi", 12, C["gris"])
-    d.icone("switch", 940, 470, "Commutateur d'accès", "postes du back-office")
+        d.texte(x, 562, "Accès 100BaseTX : postes, Wi-Fi", 12, C["gris"])
+    d.icone("switch", 940, 470, "Commutateur d'accès", "postes et anciens serveurs\nlocaux (partage « sauvage »)")
     d.lien([(417, 305), (940, 305), (940, 452)], "vpn", "VPN IPsec unique, non redondant", 600, 296, C["rouge"])
     d.pastille(335, 192, "R2")
     d.pastille(445, 275, "R1")
     d.pastille(330, 80, "R4")
     d.pastille(770, 296, "R3")
     d.pastille(390, 600, "R5 : aucune segmentation (pas de DMZ, VLAN non documentés)")
+    d.pastille(140, 590, "R8")
+    d.pastille(1010, 470, "S9")
     leg = legende([(trait(C["gris"]), "Liaison"), (trait(C["rouge"], 'stroke-dasharray="8 5"'), "VPN inter-sites"),
                    ('<span style="background:#C00000;color:#fff;border-radius:9px;padding:0 7px;font-weight:700;font-size:12px">R1</span>', "Constat d'audit")])
     page("reseau-existant", d.svg() + leg, CSS)
@@ -160,7 +162,7 @@ def reseau_existant():
 # ---------------------------------------------------------------- réseau cible
 def reseau_cible():
     d = Dessin(1260, 790)
-    sites = ((20, "Siège — Paris La Défense", False), (660, "Site de Lyon", True))
+    sites = ((20, "Siège — Paris", False), (660, "Site de Lyon", True))
     for (x0, site, lyon) in sites:
         d.zone(x0, 160, 580, 610, site)
         cx = x0 + 290
@@ -230,7 +232,7 @@ def systemes_cible():
     d.lien([(846, 320), (1040, 320)], "repl", couleur=C["gris"])
     d.lien([(160, 210), (160, 290)])
     d.lien([(820, 210), (820, 290)])
-    d.icone("serveur", 160, 470, "SQL Server 2022", "Always On — nœud Paris\nbase KHS-Core")
+    d.icone("serveur", 160, 470, "SQL Server 2022", "Always On — nœud Paris\nbase SolarisAid")
     d.icone("serveur", 820, 470, "SQL Server 2022", "Always On — nœud Lyon\n(secours)")
     d.lien([(182, 470), (798, 470)], "repl", "groupe de disponibilité Always On", 470, 460, C["bleu"])
     d.icone("serveur", 160, 600, "Oracle 19c", "Oracle Linux 8 — gestion\nadministrative et paye", taille=0.85, cote="droite")
@@ -269,7 +271,7 @@ def maquette_logique():
     d.icone("switch", 360, 615, "ACC-PARIS-SW", cote="droite")
     d.icone("serveur", 80, 480, "SRV-PARIS", "DHCP, DNS, fichiers", taille=0.85)
     d.lien([(98, 480), (187, 480)])
-    eq = [("pc", "Bureautique", "VLAN 10"), ("pc", "Bancaire", "VLAN 20"), ("ap", "Wi-Fi invités", "VLAN 40"), ("telephone", "Téléphone IP", "VLAN 50")]
+    eq = [("pc", "Bureautique", "VLAN 10"), ("pc", "Métier", "VLAN 20"), ("ap", "Wi-Fi invités", "VLAN 40"), ("telephone", "Téléphone IP", "VLAN 50")]
     for k, (ic, nom, vl) in enumerate(eq):
         x = 140 + k * 147
         d.lien([(360, 631), (360, 655), (x, 655), (x, 680)])
@@ -281,7 +283,7 @@ def maquette_logique():
     d.lien([(1008, 480), (1112, 480)])
     d.lien([(980, 506), (980, 600)], "trunk")
     d.icone("switch", 980, 615, "ACC-LYON-SW", cote="droite")
-    for k, (nom, vl) in enumerate([("Bureautique", "VLAN 10"), ("Bancaire", "VLAN 20")]):
+    for k, (nom, vl) in enumerate([("Bureautique", "VLAN 10"), ("Métier", "VLAN 20")]):
         x = 900 + k * 160
         d.lien([(980, 631), (980, 655), (x, 655), (x, 680)])
         d.icone("pc", x, 700, nom, vl, taille=0.85)

@@ -6,13 +6,13 @@ Relevé chronologique des résultats observés dans Packet Tracer, dans l'ordre 
 |---|---|---|---|
 | PT02 | Attribution DHCP (PC-BUR-PARIS-1) | `10.10.0.11/22`, passerelle `10.10.0.1`, DNS `10.10.4.70` (relais `ip helper-address`) | Conforme |
 | PT02 (Lyon) | Attribution DHCP (PC-BUR-LYON-1, `ipconfig /renew`) | `10.20.0.10/24`, passerelle `10.20.0.1`, DNS `10.20.1.40` (SRV-LYON) | Conforme |
-| PT03 | Inter-VLAN : PC-BANCAIRE-PARIS-1 (VLAN 20) → SRV-PARIS `10.10.4.70` (VLAN 30) | Réponses `TTL=127` (un seul routage, par SW1). Échecs intermittents juste après la panne simulée de SW1, résolus par la remise en paire HSRP du VLAN 100 et le vidage des tables MAC/ARP | Conforme |
+| PT03 | Inter-VLAN : PC-METIER-PARIS-1 (VLAN 20) → SRV-PARIS `10.10.4.70` (VLAN 30) | Réponses `TTL=127` (un seul routage, par SW1). Échecs intermittents juste après la panne simulée de SW1, résolus par la remise en paire HSRP du VLAN 100 et le vidage des tables MAC/ARP | Conforme |
 | — | HSRP des VLAN utilisateurs | SW1 Active (priorité 110), SW2 Standby (priorité 90) sur Vl10/20/30/40/50/99 | Conforme |
 | — | Transit cœur ↔ pare-feu (VLAN 100) | SW1 → `10.10.254.9` : 4/5 ; SW2 → `10.10.254.9` : 4/5 ; HSRP Vl100 SW1 Active / SW2 Standby, VIP `10.10.254.12` | Conforme |
 | — | Table de routage FW-PARIS | `S* 0.0.0.0/0 via 10.10.254.1` (outside) ; `S 10.10.0.0/16 via 10.10.254.12` (inside) | Conforme |
 | — | FW-PARIS → VIP HSRP `10.10.254.12` | 4/5 (1er paquet perdu = résolution ARP) | Conforme |
 | — | FW-PARIS → RTR-PARIS `10.10.254.1` (outside) | 4/5 | Conforme |
-| PT06 | Sortie Internet (PC-BANCAIRE-PARIS-1 → `203.0.113.10`) | 3/4 réponses, TTL=124 (4 sauts routés : cœur, ASA, RTR-PARIS, ISP), après ajout de la route de retour | Conforme |
+| PT06 | Sortie Internet (PC-METIER-PARIS-1 → `203.0.113.10`) | 3/4 réponses, TTL=124 (4 sauts routés : cœur, ASA, RTR-PARIS, ISP), après ajout de la route de retour | Conforme |
 | PT06 (NAT) | `show ip nat translations` sur RTR-PARIS | 4 entrées `icmp 203.0.113.2:9-12 ↔ 10.10.4.10:9-12` vers `203.0.113.10` (PAT sur l'adresse publique de Gi0/0) | Conforme |
 | PT07 | Inter-site PC-BUR-PARIS-1 (`10.10.0.11`) → PC-BUR-LYON-1 (`10.20.0.10`) | `ping -n 10` : 10/10, 0 % de perte, TTL=122 (6 sauts routés) | Conforme |
 | PT07 (chemin) | `tracert 10.20.0.10` | 1 `10.10.0.2` (SW1) · 2 `10.10.254.9` (FW-PARIS) · 3-4 `*` (RTR-PARIS et extrémité GRE de RTR-LYON : leurs messages ICMP « TTL expiré » sont filtrés par l'ACL `OUTSIDE-IN` de FW-PARIS, qui n'admet que les sources `10.20.0.0/16`) · 5 `10.20.254.2` (FW-LYON) · 6 `10.20.254.6` (CORE-LYON-SW) · 7 `10.20.0.10` | Conforme |

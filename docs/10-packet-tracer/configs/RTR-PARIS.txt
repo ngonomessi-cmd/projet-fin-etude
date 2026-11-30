@@ -4,7 +4,7 @@ configure terminal
 hostname RTR-PARIS
 enable secret Cisco123!
 no ip domain-lookup
-banner motd #KHS Bank - Routeur de bordure PARIS - Acces reserve MOM-TECH#
+banner motd #Solaris - Routeur de bordure PARIS - Acces reserve MOM-TECH#
 
 ! --- Interfaces ---
 interface GigabitEthernet0/0
@@ -55,7 +55,7 @@ line vty 0 4
  transport input ssh
 exit
 username admmomtech privilege 15 secret Cisco123!
-ip domain-name khsbank.internal
+ip domain-name solaris.internal
 crypto key generate rsa modulus 2048
 
 end

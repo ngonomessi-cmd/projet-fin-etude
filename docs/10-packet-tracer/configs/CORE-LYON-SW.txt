@@ -5,12 +5,12 @@ hostname CORE-LYON-SW
 enable secret Cisco123!
 ip routing
 no ip domain-lookup
-banner motd #KHS Bank - Coeur reseau LYON - Acces reserve MOM-TECH#
+banner motd #Solaris - Coeur reseau LYON - Acces reserve MOM-TECH#
 
 vlan 10
  name BUREAUTIQUE
 vlan 20
- name BANCAIRE-KHSCORE
+ name METIER-SOLARISAID
 vlan 30
  name SERVEURS
 vlan 99
@@ -82,7 +82,7 @@ ip dhcp snooping vlan 10
 
 ! --- Gestion ---
 username admmomtech privilege 15 secret Cisco123!
-ip domain-name khsbank.internal
+ip domain-name solaris.internal
 crypto key generate rsa modulus 2048
 line vty 0 15
  login local

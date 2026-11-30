@@ -51,7 +51,7 @@ rançongiciels qui ciblent en priorité les sauvegardes.
 ```
 Home → Replication Job → Virtual Machine
   → Nom : "REPL-VM-CRITIQUES-PARIS-LYON"
-  → Sélectionner les VM critiques : AD, KHS-Core (nœud secondaire), GED/Fichiers
+  → Sélectionner les VM critiques : AD, SolarisAid (nœud secondaire), GED/Fichiers
   → Destination : cluster VMware Lyon, datastore de réplication
   → Planification : réplication continue, intervalle 15 minutes
   → Réseau de réplication : dédié (VLAN 30, flux chiffré)
@@ -112,7 +112,7 @@ sauvegarde non testée n'est pas une sauvegarde »).
 1. Sélectionner un point de restauration récent dans la console Veeam (**Home → Restore → Entire VM**).
 2. Restaurer vers un environnement de test isolé (réseau sans accès à la production).
 3. Démarrer la VM restaurée et vérifier l'intégrité des données (contrôle applicatif, contrôle de
-   cohérence de la base pour KHS-Core).
+   cohérence de la base pour SolarisAid).
 4. Consigner le résultat dans un **procès-verbal de test de restauration** (date, VM testée, durée de
    restauration constatée, conformité au RTO cible, anomalies éventuelles).
 5. Archiver le procès-verbal dans GLPI (documentation technique, cf.
@@ -126,7 +126,7 @@ une alerte en cas d'échec ou de dépassement de la fenêtre de sauvegarde, conf
 
 ## 10. Résultat attendu
 
-À l'issue de cette procédure, KHS Bank dispose d'un dispositif de sauvegarde conforme à la règle
+À l'issue de cette procédure, Solaris dispose d'un dispositif de sauvegarde conforme à la règle
 3-2-1-1, testé automatiquement chaque semaine (SureBackup) et manuellement chaque trimestre, avec une
 protection anti-rançongiciel effective (copie immuable) — élément validé lors de la recette (test **T04**,
 cf. [Recette](../08-bilan-financier-recette/recette.md)).

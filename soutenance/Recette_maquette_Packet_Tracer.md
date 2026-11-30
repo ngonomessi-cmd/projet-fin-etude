@@ -21,7 +21,7 @@ Tests, résultats commentés et glossaire
 # À quoi sert ce document
 
 La maquette Packet Tracer reproduit, à échelle réduite, l'architecture réseau cible proposée par MOM-TECH à
-KHS Bank : deux sites (Paris et Lyon), une passerelle redondante à Paris, des pare-feu, un tunnel entre les
+Solaris : deux sites (Paris et Lyon), une passerelle redondante à Paris, des pare-feu, un tunnel entre les
 sites, la séparation des flux par VLAN et l'isolement du Wi-Fi invités.
 
 La **recette** est l'étape où l'on vérifie, test par test, que ce qui a été construit fait bien ce qui était
@@ -60,7 +60,7 @@ promis. Elle a été menée le 15 novembre 2026 sur la maquette réelle. Ce docu
 | Réseau | VLAN | Adresses | Passerelle |
 |---|---|---|---|
 | Bureautique Paris | 10 | `10.10.0.0/22` | `10.10.0.1` (adresse virtuelle HSRP) |
-| Bancaire Paris | 20 | `10.10.4.0/26` | `10.10.4.1` |
+| Métier Paris | 20 | `10.10.4.0/26` | `10.10.4.1` |
 | Serveurs Paris | 30 | `10.10.4.64/27` (SRV-PARIS = `10.10.4.70`) | `10.10.4.65` |
 | Wi-Fi invités Paris | 40 | `10.10.8.0/24` | `10.10.8.1` |
 | Voix (téléphones IP) Paris | 50 | `10.10.10.0/23` | `10.10.10.1` |
@@ -72,7 +72,7 @@ promis. Elle a été menée le 15 novembre 2026 sur la maquette réelle. Ce docu
 | Liens « Internet » | — | Paris `203.0.113.0/30`, Lyon `203.0.113.4/30`, serveur de test `203.0.113.10` | — |
 | Tunnel GRE | — | `172.16.0.0/30` : Paris `.1`, Lyon `.2` | — |
 
-Tout ce qui commence par `10.` est une **adresse privée** : elle n'existe qu'à l'intérieur de KHS Bank et ne
+Tout ce qui commence par `10.` est une **adresse privée** : elle n'existe qu'à l'intérieur de Solaris et ne
 circule jamais telle quelle sur Internet. Les adresses `203.0.113.x` jouent le rôle d'adresses publiques.
 
 # Comment lire un résultat
@@ -173,12 +173,12 @@ grâce au relais DHCP des cœurs de réseau. »
 - `S 10.10.0.0 255.255.0.0 via 10.10.254.12, inside` : le retour vers le réseau interne passe par l'adresse
   virtuelle HSRP des deux cœurs. C'est ce qui permet au pare-feu de continuer à joindre le LAN si SW1 tombe.
 
-## PT03 — Un poste bancaire joint le serveur (routage entre VLAN)
+## PT03 — Un poste métier joint le serveur (routage entre VLAN)
 
-**Objectif.** Les VLAN séparent les flux, mais certains échanges doivent rester possibles : un poste bancaire
+**Objectif.** Les VLAN séparent les flux, mais certains échanges doivent rester possibles : un poste métier
 (VLAN 20) doit joindre le serveur (VLAN 30). C'est le cœur de réseau qui route entre les deux.
 
-**Commande.** Sur PC-BANCAIRE-PARIS-1 : `ping -n 10 10.10.4.70`.
+**Commande.** Sur PC-METIER-PARIS-1 : `ping -n 10 10.10.4.70`.
 
 **Résultat obtenu.** `Reply from 10.10.4.70 … TTL=127`.
 
@@ -198,9 +198,9 @@ contrôle qui nous a fait découvrir que le VLAN de transit manquait sur le lien
 ## PT06 — Sortie vers Internet et traduction d'adresse (NAT)
 
 **Objectif.** Un poste interne doit pouvoir joindre Internet, et son adresse privée doit être remplacée par
-l'adresse publique de la banque au passage du routeur.
+l'adresse publique de Solaris au passage du routeur.
 
-**Commandes.** Sur PC-BANCAIRE-PARIS-1 : `ping 203.0.113.10`. Puis sur RTR-PARIS :
+**Commandes.** Sur PC-METIER-PARIS-1 : `ping 203.0.113.10`. Puis sur RTR-PARIS :
 `show ip nat translations`.
 
 **Résultat obtenu.** `Reply from 203.0.113.10 … TTL=124` (3 réponses sur 4), et sur le routeur :
@@ -270,7 +270,7 @@ NAT. Par contraste, PT06 (vers Internet) avait bien créé des lignes.
 ## PT04 — Les invités du Wi-Fi n'accèdent pas au réseau interne
 
 **Objectif.** Un visiteur connecté au Wi-Fi invités ne doit jamais pouvoir joindre les postes ou les serveurs
-de la banque (constat d'audit R5).
+de Solaris (constat d'audit R5).
 
 **Commandes.** Sur LAPTOP-WIFI-PARIS-1 : `ipconfig /renew`, puis `ping 10.10.0.11` (un PC interne).
 
@@ -312,7 +312,7 @@ téléphone (par CDP), qui s'y place seul et obtient une adresse du réseau voix
 
 ## PT10 — Le pare-feu bloque ce qui vient de l'extérieur
 
-**Objectif.** Rien ne doit pouvoir entrer dans le réseau de la banque depuis Internet, sauf ce qui est
+**Objectif.** Rien ne doit pouvoir entrer dans le réseau de Solaris depuis Internet, sauf ce qui est
 explicitement autorisé (ici : le réseau de Lyon).
 
 **Commandes.** Sur RTR-PARIS, qui est **du côté extérieur** du pare-feu : `ping 10.10.254.2` (interface
@@ -329,7 +329,7 @@ extérieure du pare-feu) puis `ping 10.10.0.11` (un PC interne).
   balaie les adresses ne le voit pas.
 
 **Pourquoi le test a été déplacé.** Le plan initial proposait un ping depuis ISP-RTR. Il aurait échoué pour
-une mauvaise raison : le routeur du fournisseur ne connaît pas les adresses privées de la banque (le routage
+une mauvaise raison : le routeur du fournisseur ne connaît pas les adresses privées de Solaris (le routage
 bloquait avant le pare-feu). Le test depuis RTR-PARIS isole vraiment le rôle du pare-feu.
 
 ## PT11 — Bascule de la passerelle (HSRP) : le test phare
@@ -443,7 +443,7 @@ qui fonctionne réellement.
 |---|---|---|---|
 | PT01 | Connectivité locale (passerelle) | `10.10.0.2` répond (1er saut du tracert) | Conforme |
 | PT02 | Attribution DHCP Paris et Lyon | `10.10.0.11/22` et `10.20.0.10/24`, passerelles et DNS corrects | Conforme |
-| PT03 | Inter-VLAN autorisé (bancaire → serveur) | Réponses, TTL=127 | Conforme après correction (A11) |
+| PT03 | Inter-VLAN autorisé (métier → serveur) | Réponses, TTL=127 | Conforme après correction (A11) |
 | PT04 | Isolation des invités | 0/4, « Destination host unreachable » par l'ACL | Conforme après correction (A3) |
 | PT05 | Internet pour les invités | 3/4, TTL=124 | Conforme |
 | PT06 | Sortie Internet et NAT | 3/4 ; traductions `10.10.4.10 → 203.0.113.2` | Conforme après correction (A6) |
@@ -514,7 +514,7 @@ et la configuration.
 | **Commutateur de niveau 3** | Layer 3 switch | Commutateur capable aussi de router entre VLAN (ici les 3560) |
 | **DHCP** | Dynamic Host Configuration Protocol | Service qui attribue automatiquement une adresse IP, un masque, une passerelle et un DNS aux postes |
 | **DHCP snooping** | — | Protection du commutateur qui n'accepte les réponses DHCP que sur les ports de confiance (celui du vrai serveur), contre les faux serveurs DHCP |
-| **DNS** | Domain Name System | Annuaire qui traduit un nom (`khsbank.internal`) en adresse IP |
+| **DNS** | Domain Name System | Annuaire qui traduit un nom (`solaris.internal`) en adresse IP |
 | **dot1q / 802.1Q** | Norme IEEE 802.1Q | Méthode qui ajoute une étiquette de VLAN aux trames sur un trunk |
 | **FAI / ISP** | Fournisseur d'accès à Internet / Internet Service Provider | Opérateur qui raccorde le site à Internet (simulé par ISP-RTR) |
 | **Failover** | Bascule | Fonctionnement en paire actif/secours d'équipements (pare-feu, routeurs) |
@@ -554,7 +554,7 @@ et la configuration.
 | **Tracert / traceroute** | — | Commande qui liste les équipements traversés jusqu'à une destination |
 | **Trunk** | — | Lien entre commutateurs qui transporte plusieurs VLAN, chacun repéré par son étiquette 802.1Q |
 | **TTL** | Time To Live — durée de vie | Compteur d'un paquet, décrémenté de 1 par chaque routeur ; sert à compter les sauts |
-| **VLAN** | Virtual LAN — réseau local virtuel | Découpage logique d'un réseau physique en réseaux séparés (bureautique, bancaire, invités, voix…) |
+| **VLAN** | Virtual LAN — réseau local virtuel | Découpage logique d'un réseau physique en réseaux séparés (bureautique, métier, invités, voix…) |
 | **VLAN natif** | Native VLAN | VLAN qui circule sans étiquette sur un trunk ; placé ici sur le VLAN 999, inutilisé, par sécurité |
 | **VLAN voix** | Voice VLAN | VLAN réservé aux téléphones IP, annoncé par le commutateur |
 | **VoIP** | Voice over IP | Téléphonie qui passe par le réseau informatique |

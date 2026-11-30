@@ -10,7 +10,7 @@
 |---|---|---|
 | Contrôleur de domaine (AD/DNS/DHCP) | 1 par site | Réplication multi-maître AD native |
 | Cluster de virtualisation (VMware vSphere HA/DRS) | Paris + Lyon | Bascule automatique inter-hôtes, réplication inter-sites via Veeam |
-| Base applicative KHS-Core (SQL Server 2022) | Paris (primaire) + Lyon (secondaire) | Always On Availability Group, bascule automatique |
+| Base applicative SolarisAid (SQL Server 2022) | Paris (primaire) + Lyon (secondaire) | Always On Availability Group, bascule automatique |
 | Bases Oracle (gestion administrative/paye) | Paris | Sauvegarde + réplication vers Lyon (cf. [Lot 1](../05-solutions/lots-complementaires.md)) |
 | Serveur de fichiers / GED | Paris (primaire) | Réplication asynchrone vers Lyon |
 | Messagerie | Cloud (Exchange Online) | SLA Microsoft 99,9 % |
@@ -29,4 +29,4 @@
 La réplication du cluster de virtualisation et du stockage entre Paris et Lyon transforme le site
 secondaire en véritable **site de secours actif**, condition nécessaire pour respecter les RPO/RTO définis
 au [Lot G — PRA/PCA](../05-solutions/lot-g-pra-pca.md) et l'exigence de continuité de service du
-régulateur bancaire sur l'application KHS-Core.
+cahier des charges sur l'application SolarisAid.

@@ -9,10 +9,10 @@ est concrètement observable dans la maquette Packet Tracer.
 |---|---|---|---|
 | PT01 | Connectivité locale | `ping 10.10.0.1` depuis PC-BUR-PARIS-1 | Réponse OK (passerelle HSRP) |
 | PT02 | Attribution DHCP | `ipconfig` sur PC-BUR-PARIS-1 | IP dans `10.10.0.0/22`, passerelle `10.10.0.1` |
-| PT03 | Inter-VLAN autorisé | `ping` de PC-BANCAIRE-PARIS-1 vers SRV-PARIS (10.10.4.70) | Réponse OK |
+| PT03 | Inter-VLAN autorisé | `ping` de PC-METIER-PARIS-1 vers SRV-PARIS (10.10.4.70) | Réponse OK |
 | PT04 | Isolation VLAN invités | `ping 10.10.0.10` depuis LAPTOP-WIFI-PARIS-1 | **Échoue** (bloqué par `ACL-INVITES`) |
 | PT05 | Accès Internet des invités | `ping 203.0.113.10` (SRV-INTERNET-TEST) depuis LAPTOP-WIFI-PARIS-1 | Réponse OK (l'ACL bloque le LAN interne, pas Internet) |
-| PT06 | NAT sortant | `ping 203.0.113.10` depuis PC-BANCAIRE-PARIS-1, puis `show ip nat translations` sur RTR-PARIS | Une entrée de traduction apparaît |
+| PT06 | NAT sortant | `ping 203.0.113.10` depuis PC-METIER-PARIS-1, puis `show ip nat translations` sur RTR-PARIS | Une entrée de traduction apparaît |
 | PT07 | Connectivité inter-site | `ping` de PC-BUR-PARIS-1 vers PC-BUR-LYON-1 | Réponse OK, via le tunnel GRE |
 | PT08 | Exemption de NAT inter-site | `show ip nat translations` sur RTR-PARIS après PT07 | **Aucune** entrée pour la destination 10.20.x.x |
 | PT09 | Téléphonie | Sur IPPHONE-PARIS-1, vérifier l'obtention d'une IP dans `10.10.10.0/23` | Voice VLAN fonctionnel |
@@ -36,7 +36,7 @@ nécessaire — démontre la suppression du point de défaillance unique identif
 ### PT12 — Redondance de l'uplink cœur → pare-feu
 
 1. Avec CORE-PARIS-SW1 toujours éteint (suite du test précédent), tenter `ping 203.0.113.10` depuis
-   PC-BANCAIRE-PARIS-1.
+   PC-METIER-PARIS-1.
 2. **Résultat attendu :** la réponse fonctionne toujours — le trafic emprunte désormais CORE-PARIS-SW2,
    raccordé indépendamment au pare-feu via le VLAN de transit 100 (cf. [README](README.md#simplifications-assumées-à-annoncer-en-soutenance)).
 3. Rallumer CORE-PARIS-SW1 et vérifier, avec `show standby brief`, qu'il reprend le rôle actif après

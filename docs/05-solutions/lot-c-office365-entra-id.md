@@ -2,7 +2,8 @@
 
 ## Constats traités
 
-S5 (suites bureautiques hétérogènes et obsolètes), C2 (absence de MFA, non-conformité DSP2) — cf.
+S5 (suites bureautiques hétérogènes et obsolètes), C2 (absence de MFA), C9 (partages FTP et fichiers
+conservés localement) — cf.
 [audit systèmes](../04-audit-existant/audit-systemes.md) et [audit cybersécurité](../04-audit-existant/audit-cybersecurite.md).
 
 ## Solution proposée
@@ -26,23 +27,30 @@ Mise en place d'une **identité hybride** :
 - synchronisation vers **Microsoft Entra ID** (ex-Azure AD) via Entra Connect ;
 - **Conditional Access** imposant une **authentification multifacteur (MFA)** pour tous les accès aux
   ressources Microsoft 365 et, via Entra ID Application Proxy, pour les accès distants aux applications
-  internes — corrige directement le constat **C2** (non-conformité DSP2 sur l'authentification forte).
+  internes — corrige directement le constat **C2** (absence d'authentification forte).
 
 ### Migration
 
 - Déploiement pilote sur un service représentatif (20 utilisateurs), puis généralisation par vagues de
   150 utilisateurs afin de limiter l'impact sur l'activité (cf. [plan de migration](../07-migration/)).
 - Conversion des documents Excel hérités (modèles de simulation financière en échec, cf. cahier des
-  charges §2.3) via un contrôle de compatibilité avant bascule.
+  charges §2.3) : inventaire avec l'outil de compatibilité d'Office, réécriture des macros incompatibles
+  avec la direction financière, puis validation de chaque modèle avant la bascule. Les documents
+  OpenOffice 3 et Office 2007 sont convertis aux formats Office actuels.
+- **Fin du partage par FTP** (constat C9) : OneDrive pour les fichiers personnels et SharePoint pour les
+  espaces d'équipe, avec versionnement, corbeille et partage externe contrôlé. Les fichiers stockés
+  localement redeviennent sauvegardés, et les doublons renommés disparaissent grâce à l'historique des
+  versions.
 
 ## Justification
 
 Une plateforme unique pour la bureautique **et** l'identité réduit le nombre d'annuaires et de points
-d'authentification à sécuriser, simplifie l'audit des accès (exigence ACPR) et permet un déploiement du
+d'authentification à sécuriser, simplifie l'audit des accès (exigence de NIS2 et de la CNIL) et permet un déploiement du
 MFA sans solution tierce supplémentaire.
 
 ## Bénéfices attendus
 
 - Fin des incompatibilités entre versions de suites bureautiques.
-- Mise en conformité DSP2 (authentification forte) dès ce lot.
+- Authentification forte pour tous dès ce lot.
+- Fin des pertes de fichiers liées aux copies locales et aux partages FTP.
 - Base d'identité unifiée pour l'ensemble des lots de sécurité qui suivent.

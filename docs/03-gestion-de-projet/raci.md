@@ -3,7 +3,7 @@
 **R** = Réalisateur · **A** = Approbateur, seul responsable de la validation (un seul par tâche) · **C** = Consulté ·
 **I** = Informé.
 
-La DSI et le RSSI représentent KHS Bank ; le chef de projet et les ingénieurs représentent MOM-TECH.
+La DSI et le RSSI représentent Solaris ; le chef de projet et les ingénieurs représentent MOM-TECH.
 
 | Livrable / Tâche | DSI | RSSI | Chef de projet | Ing. Réseaux & Sécurité | Ing. Systèmes & Virtualisation | Ing. Cybersécurité / SOC | Fournisseurs |
 |---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
@@ -34,7 +34,7 @@ La DSI et le RSSI représentent KHS Bank ; le chef de projet et les ingénieurs 
 | Déploiement systèmes (virtualisation, stockage, AD, messagerie, postes) | I | I | A | I | R | I | |
 | Réalisation de la GED sécurisée (Lot F) | A | C | R | I | C | C | |
 | Déploiement cybersécurité (SOC/SIEM, EDR, IAM/MFA, PRA/PCA) | I | C | A | I | I | R | |
-| Migration de l'application métier KHS-Core | C | I | A | I | R | C | |
+| Migration de l'application métier SolarisAid | C | I | A | I | R | C | |
 | **Tests, Recette et Finalisation** | | | | | | | |
 | Tests de déploiement par lot | I | I | A | R | R | R | |
 | Cahier de tests et recette | A | C | R | C | C | C | |

@@ -308,7 +308,7 @@ def page_de_garde(d, titre_lignes, sous_titre):
     ] + [para(l, 27, True, MARINE, avant=200 if k == 0 else 0) for k, l in enumerate(titre_lignes)] + [
         para(sous_titre, 13, couleur=GRIS, avant=200, apres=240, filet=OR),
         para("Client", 10, True, GRIS, avant=1500, espace=20),
-        para("KHS Bank — établissement de crédit, Paris La Défense et Lyon", 12, couleur=MARINE, apres=200),
+        para("Solaris — écologie industrielle, siège à Paris et site secondaire à Lyon", 12, couleur=MARINE, apres=200),
         para("Prestataire", 10, True, GRIS, espace=20),
         para("MOM-TECH — ingénierie systèmes, réseaux et cybersécurité", 12, couleur=MARINE, apres=200),
         para("Candidats", 10, True, GRIS, espace=20),
@@ -353,14 +353,14 @@ def en_tete(d):
     h.is_linked_to_previous = False
     p = h.paragraphs[0]
     p.alignment = WD_ALIGN_PARAGRAPH.RIGHT
-    r = p.add_run("Dossier de mise en situation professionnelle — KHS Bank / MOM-TECH")
+    r = p.add_run("Dossier de mise en situation professionnelle — Solaris / MOM-TECH")
     r.font.size = Pt(8.5)
     r.font.color.rgb = RGBColor.from_string(GRIS)
     pPr = p._p.get_or_add_pPr()
     b = el("w:pBdr"); b.append(el("w:bottom", **{"w:val": "single", "w:sz": "4", "w:space": "4", "w:color": "BFBFBF"})); pPr.append(b)
 
 
-TITRE = ["Migration et sécurisation du système", "d'information de KHS Bank"]
+TITRE = ["Évolution et sécurisation du système", "d'information de Solaris"]
 SOUS_TITRE = "Audit, architecture cible, plan de migration et GED sécurisée"
 
 

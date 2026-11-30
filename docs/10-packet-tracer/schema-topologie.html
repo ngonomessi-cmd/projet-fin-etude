@@ -1,4 +1,4 @@
-<title>Topologie Packet Tracer KHS Bank</title>
+<title>Topologie Packet Tracer Solaris</title>
 <style>
   :root{
     --bg:#f5f6f8; --panel:#ffffff; --ink:#1b2330; --muted:#5c6672; --line-soft:#d8dee5;
@@ -119,7 +119,7 @@
   a{ color:var(--paris); }
 </style>
 
-<h1>Maquette Packet Tracer — KHS Bank / MOM-TECH</h1>
+<h1>Maquette Packet Tracer — Solaris / MOM-TECH</h1>
 <p class="subtitle">
   Schéma à reproduire dans Cisco Packet Tracer : deux sites (Paris, Lyon) reliés par un tunnel VPN
   au-dessus d'un routeur simulant Internet. Détail complet du câblage et des adresses dans
@@ -129,7 +129,7 @@
 <div class="card">
   <figure style="margin:0">
     <div class="diagram-scroll">
-<svg viewBox="0 0 1440 780" role="img" aria-label="Topologie Packet Tracer KHS Bank / MOM-TECH (version allegee, 20 equipements) : deux sites Paris et Lyon relies par un tunnel GRE via un routeur Internet simule, avec coeur redondant HSRP a Paris." xmlns="http://www.w3.org/2000/svg">
+<svg viewBox="0 0 1440 780" role="img" aria-label="Topologie Packet Tracer Solaris / MOM-TECH (version allegee, 20 equipements) : deux sites Paris et Lyon relies par un tunnel GRE via un routeur Internet simule, avec coeur redondant HSRP a Paris." xmlns="http://www.w3.org/2000/svg">
 <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
 <rect x="20" y="120" width="606" height="640" rx="14" class="zone zone-paris"/>
 <text x="44" y="146" class="zlabel">PARIS — siège</text>
@@ -216,7 +216,7 @@
 <text x="1310" y="421" class="nlabel" text-anchor="middle">DHCP/DNS</text>
 <rect x="250" y="500" width="130" height="48" rx="7" class="node node-acc"/>
 <text x="315" y="521" class="nlabel" text-anchor="middle">ACC-PARIS-SW</text>
-<text x="315" y="535" class="nlabel" text-anchor="middle">postes/bancaire/Wi-Fi/VOIP</text>
+<text x="315" y="535" class="nlabel" text-anchor="middle">postes/métier/Wi-Fi/VOIP</text>
 <rect x="1080" y="500" width="130" height="48" rx="7" class="node node-acc"/>
 <text x="1145" y="521" class="nlabel" text-anchor="middle">ACC-LYON-SW</text>
 <text x="1145" y="535" class="nlabel" text-anchor="middle">2960</text>
@@ -224,7 +224,7 @@
 <text x="180" y="627" class="nlabel" text-anchor="middle">PC-BUR</text>
 <text x="180" y="641" class="nlabel" text-anchor="middle">-PARIS-1</text>
 <rect x="240" y="610" width="100" height="40" rx="7" class="node node-end"/>
-<text x="290" y="627" class="nlabel" text-anchor="middle">PC-BANCAIRE</text>
+<text x="290" y="627" class="nlabel" text-anchor="middle">PC-METIER</text>
 <text x="290" y="641" class="nlabel" text-anchor="middle">-PARIS-1</text>
 <rect x="350" y="610" width="100" height="40" rx="7" class="node node-end"/>
 <text x="400" y="634" class="nlabel" text-anchor="middle">AP-PARIS</text>
@@ -238,7 +238,7 @@
 <text x="1060" y="627" class="nlabel" text-anchor="middle">PC-BUR</text>
 <text x="1060" y="641" class="nlabel" text-anchor="middle">-LYON-1</text>
 <rect x="1120" y="610" width="100" height="40" rx="7" class="node node-end"/>
-<text x="1170" y="627" class="nlabel" text-anchor="middle">PC-BANCAIRE</text>
+<text x="1170" y="627" class="nlabel" text-anchor="middle">PC-METIER</text>
 <text x="1170" y="641" class="nlabel" text-anchor="middle">-LYON-1</text>
 </svg>
 </div>
@@ -266,7 +266,7 @@
       <thead><tr><th>VLAN</th><th>Usage</th><th>Réseau</th><th>Passerelle (HSRP)</th></tr></thead>
       <tbody>
         <tr><td>10</td><td>Bureautique</td><td class="mono">10.10.0.0/22</td><td class="mono">10.10.0.1</td></tr>
-        <tr><td>20</td><td>Bancaire (KHS-Core)</td><td class="mono">10.10.4.0/26</td><td class="mono">10.10.4.1</td></tr>
+        <tr><td>20</td><td>Métier (SolarisAid)</td><td class="mono">10.10.4.0/26</td><td class="mono">10.10.4.1</td></tr>
         <tr><td>30</td><td>Serveurs</td><td class="mono">10.10.4.64/27</td><td class="mono">10.10.4.65</td></tr>
         <tr><td>40</td><td>Wi-Fi invités</td><td class="mono">10.10.8.0/24</td><td class="mono">10.10.8.1</td></tr>
         <tr><td>50</td><td>VOIP</td><td class="mono">10.10.10.0/23</td><td class="mono">10.10.10.1</td></tr>
@@ -280,7 +280,7 @@
       <thead><tr><th>VLAN</th><th>Usage</th><th>Réseau</th><th>Passerelle</th></tr></thead>
       <tbody>
         <tr><td>10</td><td>Bureautique</td><td class="mono">10.20.0.0/24</td><td class="mono">10.20.0.1</td></tr>
-        <tr><td>20</td><td>Bancaire (KHS-Core)</td><td class="mono">10.20.1.0/27</td><td class="mono">10.20.1.1</td></tr>
+        <tr><td>20</td><td>Métier (SolarisAid)</td><td class="mono">10.20.1.0/27</td><td class="mono">10.20.1.1</td></tr>
         <tr><td>30</td><td>Serveurs</td><td class="mono">10.20.1.32/28</td><td class="mono">10.20.1.33</td></tr>
         <tr><td>40</td><td>Wi-Fi invités</td><td class="mono">10.20.2.0/25</td><td class="mono">10.20.2.1</td></tr>
         <tr><td>50</td><td>VOIP</td><td class="mono">10.20.2.128/25</td><td class="mono">10.20.2.129</td></tr>

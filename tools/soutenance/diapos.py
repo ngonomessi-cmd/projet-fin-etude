@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Génère le diaporama de soutenance KHS Bank / MOM-TECH (python-pptx).
+"""Génère le diaporama de soutenance Solaris / MOM-TECH (python-pptx).
 
-Usage : python3 tools/soutenance/diapos.py soutenance/Soutenance_KHS_Bank_MOM-TECH.pptx
+Usage : python3 tools/soutenance/diapos.py soutenance/Soutenance_Solaris_MOM-TECH.pptx
 
 - Les notes orales sont dans tools/soutenance/notes.json (une entrée par diapositive).
 - Les icônes (Lucide, licence ISC) sont des PNG mis en cache dans tools/soutenance/icones/.
@@ -209,7 +209,7 @@ def slide(titre, section, cle, presente=False):
         text(s, 7.8, 0.28, 5.0, 0.3, PRESENTE, size=11, bold=True, color=GREY, align=PP_ALIGN.RIGHT)
     text(s, 0.6, 0.55, 12.2, 0.75, titre, size=30, bold=True, color=NAVY, anchor=MSO_ANCHOR.MIDDLE)
     rect(s, 0.65, 1.3, 1.1, 0.06, fill=GOLD)
-    text(s, 0.6, 7.08, 8, 0.3, "KHS Bank — Migration et sécurisation du SI · MOM-TECH", size=10, color=GREY)
+    text(s, 0.6, 7.08, 8, 0.3, "Solaris — Évolution et sécurisation du SI · MOM-TECH", size=10, color=GREY)
     text(s, 12.0, 7.08, 0.8, 0.3, str(N["n"]), size=10, color=GREY, align=PP_ALIGN.RIGHT)
     s.notes_slide.notes_text_frame.text = NOTES.get(cle, "")
     transition(s)
@@ -326,7 +326,7 @@ s = prs.slides.add_slide(BLANK); N["n"] += 1
 rect(s, 0, 0, 13.333, 7.5, fill=NAVY)
 icone(s, "shield-check", NAVY3, 8.4, 0.9, 5.2)
 text(s, 0.8, 1.3, 11.5, 0.4, "SOUTENANCE · TITRE ISRC — INGÉNIEUR SYSTÈMES, RÉSEAUX ET CYBERSÉCURITÉ", size=14, bold=True, color=GOLD)
-text(s, 0.8, 1.85, 11.0, 1.7, ["Migration et sécurisation", "du système d'information de KHS Bank"], size=42, bold=True, color=WHITE)
+text(s, 0.8, 1.85, 11.0, 1.7, ["Évolution et sécurisation", "du système d'information de Solaris"], size=42, bold=True, color=WHITE)
 rect(s, 0.85, 3.65, 1.6, 0.07, fill=GOLD)
 text(s, 0.8, 3.9, 10, 0.6, "Projet mené par MOM-TECH — de l'audit à la GED sécurisée", size=22, color=GOLDL)
 g = groupe(s)
@@ -342,7 +342,7 @@ anime(s, [g], debut=0.4)
 
 # ================================================================ 2. Plan
 s = slide("Plan de la présentation", 0, "plan")
-items = [("network", "Les acteurs", "KHS Bank, client\nMOM-TECH, prestataire"),
+items = [("network", "Les acteurs", "Solaris, client\nMOM-TECH, prestataire"),
          ("target", "Le cahier des charges", "objectifs, contraintes,\nrésultats attendus, délais"),
          ("rocket", "Les actions réalisées", "projet, audit, solutions,\nmaquette, migration"),
          ("file-lock", "Focus : la GED sécurisée", "ateliers, sécurité,\ndémonstration"),
@@ -361,29 +361,29 @@ for i, (ic, t1, t2) in enumerate(items):
 anime(s, blocs)
 
 # ================================================================ Partie 1
-intercalaire(1, "Les acteurs", "Une banque réglementée au SI vieillissant,\nun cabinet d'ingénierie de quatre ingénieurs.", "users", "div1")
+intercalaire(1, "Les acteurs", "Une entreprise aux données très sensibles et au SI vieillissant,\nun cabinet d'ingénierie de quatre ingénieurs.", "users", "div1")
 
-# ---------------------------------------------------------------- 3. KHS Bank
-s = slide("Le client : KHS Bank", 1, "khs")
-k = [chiffre(s, 0.6, 1.65, 2.9, "users", "≈ 920", "collaborateurs\n780 Paris · 140 Lyon"),
-     chiffre(s, 3.7, 1.65, 2.9, "landmark", "2004", "création, établissement\nagréé ACPR"),
-     chiffre(s, 6.8, 1.65, 2.9, "coins", "14 M€", "budget annuel\ndu SI"),
-     chiffre(s, 9.9, 1.65, 2.9, "building-2", "2 sites", "Paris La Défense\net Lyon")]
+# ---------------------------------------------------------------- 3. Solaris
+s = slide("Le client : Solaris", 1, "client")
+k = [chiffre(s, 0.6, 1.65, 2.9, "users", "≈ 980", "utilisateurs\n850 Paris · 130 Lyon"),
+     chiffre(s, 3.7, 1.65, 2.9, "refresh-cw", "4", "plateformes : radioactif,\nchimique, médical, tri"),
+     chiffre(s, 6.8, 1.65, 2.9, "coins", "12 M€", "budget annuel\nde maintenance du SI"),
+     chiffre(s, 9.9, 1.65, 2.9, "building-2", "2 sites", "siège à Paris,\nsite secondaire à Lyon")]
 g1 = groupe(s)
 rect(g1, 0.6, 3.4, 5.95, 3.45, fill=REDL, shape=MSO_SHAPE.ROUNDED_RECTANGLE, rayon=0.05)
-text(g1, 0.9, 3.55, 5.5, 0.45, "Un SI vieillissant et hétérogène", size=19, bold=True, color=RED)
-liste(g1, 0.9, 4.15, 5.5, ["Postes sous Windows 8", "Messagerie Exchange 2013", "SQL Server 2012 (application KHS-Core)", "Liaison VPN unique entre les sites", "Ni SOC, ni PRA/PCA formalisé"], "triangle-alert", RED, size=17, pas=0.52)
+text(g1, 0.9, 3.55, 5.5, 0.45, "Un SI vieillissant, des usages qui dérivent", size=19, bold=True, color=RED)
+liste(g1, 0.9, 4.15, 5.5, ["Windows 8, Exchange 2013, SQL Server 2012", "Lenteurs, fichiers perdus ou verrouillés", "Serveurs de Lyon au rôle inconnu", "Contournements : 4G, FTP, partage « sauvage »", "Ni SOC, ni PRA/PCA formalisé"], "triangle-alert", RED, size=17, pas=0.52)
 g2 = groupe(s)
 rect(g2, 6.85, 3.4, 5.95, 3.45, fill=GOLDL, shape=MSO_SHAPE.ROUNDED_RECTANGLE, rayon=0.05)
-text(g2, 7.15, 3.55, 5.5, 0.45, "Sous forte pression réglementaire", size=19, bold=True, color=NAVY)
-liste(g2, 7.15, 4.15, 5.5, ["ACPR · DSP2 · PCI-DSS · RGPD", "Secret bancaire", "Aucune interruption tolérée sur les paiements", "Pilotage : DSI + Conformité & Sécurité"], "scale", GOLD, size=17, pas=0.52)
+text(g2, 7.15, 3.55, 5.5, 0.45, "Des données d'une confidentialité extrême", size=19, bold=True, color=NAVY)
+liste(g2, 7.15, 4.15, 5.5, ["RGPD et CNIL · NIS2", "Sûreté nucléaire, déchets dangereux", "Jamais d'arrêt total d'un service", "Pilotage : DSI + direction QSE"], "scale", GOLD, size=17, pas=0.52)
 anime(s, k + [g1, g2])
 
 # ---------------------------------------------------------------- 4. MOM-TECH
 s = slide("Le prestataire : MOM-TECH", 1, "momtech")
 t = [tuile(s, 0.6, 1.65, 3.95, 2.6, "shield-check", "Cybersécurité", "Audit, SOC/SIEM, PRA/PCA, identités et accès, conformité, GED sécurisée", size=16),
      tuile(s, 4.72, 1.65, 3.95, 2.6, "cloud", "Cloud & infrastructure", "Architecture réseau, virtualisation, haute disponibilité, cloud hybride ou souverain", size=16),
-     tuile(s, 8.84, 1.65, 3.95, 2.6, "brain-circuit", "IA & données", "Détection d'anomalies et de fraude, analyse comportementale couplée au SOC", size=16)]
+     tuile(s, 8.84, 1.65, 3.95, 2.6, "brain-circuit", "IA & données", "Détection d'anomalies, analyse comportementale couplée au SOC", size=16)]
 g = groupe(s)
 for i, (ic, v, l) in enumerate([("users", "4", "ingénieurs dédiés"), ("split", "2", "sous-équipes : Architecture Système · Réseau & Sécurité"), ("refresh-cw", "ITIL v4", "démarche de gestion des services")]):
     x = 0.6 + i * 4.12
@@ -416,14 +416,14 @@ text(s, 0.6, 6.6, 12.2, 0.4, "2 sous-équipes : Architecture Système · Réseau
 anime(s, blocs)
 
 # ================================================================ Partie 2
-intercalaire(2, "Le cahier des charges", "Cinq objectifs, des contraintes fortes,\net une exigence : aucune interruption de service.", "target", "div2")
+intercalaire(2, "Le cahier des charges", "Cinq objectifs, des contraintes fortes,\net une exigence : jamais d'arrêt total d'un service.", "target", "div2")
 
 # ---------------------------------------------------------------- 6. Cahier des charges
 s = slide("Le cahier des charges : cinq objectifs", 2, "cdc")
 objectifs = [("activity", "Fiabiliser", "Redondance, PRA/PCA, haute disponibilité"),
-             ("shield", "Sécuriser", "RGPD, ACPR, DSP2, PCI-DSS, SOC, IAM, GED"),
-             ("sparkles", "Moderniser", "Microsoft 365, parc harmonisé, sites unifiés"),
-             ("trending-down", "Maîtriser les coûts", "Parc et licences rationalisés"),
+             ("shield", "Sécuriser", "Données sensibles, RGPD, SOC, IAM, GED"),
+             ("sparkles", "Performance", "Fin des lenteurs, mobilité, sites de crise"),
+             ("trending-down", "Réduire les coûts", "Parc, serveurs et licences rationalisés"),
              ("graduation-cap", "Accompagner", "Formation, communication, risques humains")]
 blocs = []
 for i, (ic, t1, t2) in enumerate(objectifs):
@@ -436,8 +436,8 @@ for i, (ic, t1, t2) in enumerate(objectifs):
     blocs.append(g)
 g = groupe(s)
 text(g, 0.6, 4.75, 4, 0.4, "Contraintes", size=18, bold=True, color=NAVY)
-for i, (ic, t1, t2) in enumerate([("scale", "Réglementaire", "RGPD, ACPR, DSP2"), ("refresh-cw", "Continuité", "aucune interruption"),
-                                  ("building-2", "Organisation", "2 sites, 920 postes"), ("workflow", "Méthode", "ITIL v4"), ("coins", "Budget", "14 M€ / an")]):
+for i, (ic, t1, t2) in enumerate([("scale", "Réglementaire", "RGPD, NIS2, nucléaire"), ("refresh-cw", "Continuité", "pas d'arrêt total"),
+                                  ("building-2", "Organisation", "2 sites, 980 utilisateurs"), ("workflow", "Méthode", "ITIL v4"), ("coins", "Budget", "12 M€ / an")]):
     x = 0.6 + i * 2.47
     rect(g, x, 5.2, 2.3, 0.85, fill=GOLDL, shape=MSO_SHAPE.ROUNDED_RECTANGLE, rayon=0.15)
     icone(g, ic, GOLD, x + 0.15, 5.4, 0.45)
@@ -463,19 +463,19 @@ for (y, l) in [(2.6, "PBS · WBS · OBS · RACI · Gantt"), (4.07, "Registre év
 anime(s, [f, pic] + t)
 
 # ---------------------------------------------------------------- 8. Audit
-s = slide("L'audit de l'existant : 17 constats critiques", 3, "audit")
-t = [tuile(s, 0.6, 1.55, 3.95, 3.2, "network", "Réseau · 5", "R1 Switch cœur unique\nR2 Pare-feu unique, absent à Lyon\nR3 VPN inter-sites unique\nR4 FAI unique par site\nR5 Aucune segmentation / DMZ", accent=RED, size=14),
-     tuile(s, 4.72, 1.55, 3.95, 3.2, "server-crash", "Systèmes · 6", "S1 Baie de stockage unique\nS2 Sauvegardes sans copie externe\nS3 SQL Server 2012 en fin de support\nS4 Exchange 2013 obsolète\nS5 Windows 8 sur les postes\nS8 Aucun RPO/RTO formalisé", accent=RED, size=14),
-     tuile(s, 8.84, 1.55, 3.95, 3.2, "shield-alert", "Cybersécurité · 6", "C1 Pas de SOC/SIEM\nC2 Pas de MFA (DSP2)\nC3 Pas de PRA/PCA\nC4 Pas d'EDR centralisé\nC5 Documents non classifiés, sans GED\nC8 Comptes à privilèges non gérés", accent=RED, size=14)]
+s = slide("L'audit de l'existant : 21 constats critiques", 3, "audit")
+t = [tuile(s, 0.6, 1.5, 3.95, 3.4, "network", "Réseau · 6", "R1 Switch cœur unique\nR2 Pare-feu unique, absent à Lyon\nR3 VPN inter-sites unique\nR4 FAI unique par site\nR5 Aucune segmentation / DMZ\nR8 Accès 100BaseTX, VPN saturé", accent=RED, size=12.5),
+     tuile(s, 4.72, 1.5, 3.95, 3.4, "server-crash", "Systèmes · 7", "S1 Baie de stockage unique, saturée\nS2 Bandes gardées au sous-sol\nS3 SQL Server 2012 en fin de support\nS4 Exchange 2013 obsolète\nS5 Windows 8, IE 7/9 sur les postes\nS8 Aucun RPO/RTO formalisé\nS9 Serveurs de Lyon au rôle inconnu", accent=RED, size=12.5),
+     tuile(s, 8.84, 1.5, 3.95, 3.4, "shield-alert", "Cybersécurité · 8", "C1 Pas de SOC/SIEM\nC2 Pas de MFA\nC3 Pas de PRA/PCA\nC4 Pas d'EDR centralisé\nC5 Documents sensibles sans GED\nC8 Comptes à privilèges non gérés\nC9 4G, FTP, fichiers locaux\nC10 Non-conformité RGPD / CNIL", accent=RED, size=12.5)]
 g = groupe(s)
-text(g, 0.6, 4.88, 12.2, 0.35, "+ 6 constats de criticité moyenne, traités dans les mêmes lots (23 constats au total)", size=14, bold=True, color=GREY)
-moyens = [("R6", "Équipements hors garantie", "Lots A, I"), ("R7", "Câblage vieillissant", "Lot A"), ("S6", "Pas d'outil de correctifs", "Lot J"),
-          ("S7", "Pas de gestion de parc", "Lot I"), ("C6", "Pas de PSSI formalisée", "Lot F"), ("C7", "Sensibilisation insuffisante", "Formation")]
+text(g, 0.6, 4.97, 12.2, 0.35, "+ 8 constats de criticité moyenne, traités dans les mêmes lots (29 constats au total)", size=14, bold=True, color=GREY)
+moyens = [("R6", "Hors garantie", "A, I"), ("R7", "Câblage 5e", "A"), ("S6", "Pas de correctifs", "J"), ("S7", "Pas de parc", "I"),
+          ("S10", "Parc hétérogène", "B, J"), ("S11", "Impression, fax", "B, 6"), ("C6", "Pas de PSSI", "F"), ("C7", "Sensibilisation", "Form.")]
 for k, (code, lib, lot) in enumerate(moyens):
-    x = 0.6 + k * 2.05
-    rect(g, x, 5.28, 1.95, 0.78, fill=MIST, line=LINE, shape=MSO_SHAPE.ROUNDED_RECTANGLE, rayon=0.15)
-    text(g, x + 0.1, 5.3, 1.8, 0.4, [code + " · " + lot], size=11, bold=True, color=GOLD)
-    text(g, x + 0.1, 5.6, 1.8, 0.45, lib, size=12, color=INK)
+    x = 0.6 + k * 1.535
+    rect(g, x, 5.35, 1.45, 0.78, fill=MIST, line=LINE, shape=MSO_SHAPE.ROUNDED_RECTANGLE, rayon=0.15)
+    text(g, x + 0.08, 5.37, 1.35, 0.4, [code + " · " + lot], size=10.5, bold=True, color=GOLD)
+    text(g, x + 0.08, 5.67, 1.35, 0.45, lib, size=11, color=INK)
 t.append(g)
 b = bandeau(s, 6.25, "3 axes : redondance · détection et continuité · protection des données sensibles", nom_icone="target", size=18, h=0.62)
 anime(s, t + [b])
@@ -487,7 +487,7 @@ t = [tuile(s, 0.6, 1.65, 3.95, 2.75, "network", "Réseau", "Cisco Catalyst 9000\
      tuile(s, 8.84, 1.65, 3.95, 2.75, "fingerprint", "Identité & sécurité", "Microsoft 365 E5, Entra ID\nMFA, Defender, Purview\nSentinel : SIEM / SOAR", size=16)]
 g = groupe(s)
 text(g, 0.6, 4.6, 6, 0.4, "Chaque lot répond à des constats précis", size=18, bold=True, color=NAVY)
-for i, (lot, obj, cst) in enumerate([("A", "Architecture réseau", "R1 – R7"), ("C", "Microsoft 365, MFA", "S5, C2"),
+for i, (lot, obj, cst) in enumerate([("A", "Architecture réseau", "R1 – R8, C9"), ("C", "Microsoft 365, MFA", "S5, C2"),
                                      ("F", "Audit sécurité + GED", "C2, C5, C6, C8"), ("G", "PRA / PCA", "S1, S2, S8, C3")]):
     x = 0.6 + i * 3.08
     rect(g, x, 5.1, 2.9, 1.6, fill=MIST, shape=MSO_SHAPE.ROUNDED_RECTANGLE, rayon=0.08)
@@ -502,14 +502,14 @@ s = slide("Architecture cible et plan de migration", 3, "architecture")
 pic = image(s, FIG("reseau-cible"), 0.6, 1.6, 6.5)
 g = groupe(s)
 for i, (ic, t1, t2) in enumerate([("split", "Aucun point de défaillance unique", "cœurs, pare-feu, liens et stockage doublés"),
-                                  ("layers", "Isolation stricte des flux bancaires", "VLAN, DMZ, filtrage applicatif"),
+                                  ("layers", "Isolation des données sensibles", "VLAN, DMZ, filtrage applicatif"),
                                   ("shield-check", "Sécurité dès la conception", "identité, chiffrement, journalisation, détection")]):
     y = 1.65 + i * 1.3
     pastille(g, 7.45, y, 0.75, ic)
     text(g, 8.4, y - 0.05, 4.4, 0.45, t1, size=18, bold=True, color=NAVY)
     text(g, 8.4, y + 0.4, 4.4, 0.6, t2, size=14, color=GREY)
-f = fleche(s, 0.6, 6.0, 12.2, 0.8, ["1\nRéseau", "2\nSystèmes", "3\nIdentité", "4\nMessagerie", "5\nSécurité", "6\nKHS-Core", "7\nPostes"], size=13)
-r = text(s, 7.4, 5.4, 5.4, 0.5, "Coexistence progressive : 0 interruption de service", size=15, bold=True, color=GREEN)
+f = fleche(s, 0.6, 6.0, 12.2, 0.8, ["1\nRéseau", "2\nSystèmes", "3\nIdentité", "4\nMessagerie", "5\nSécurité", "6\nSolarisAid", "7\nPostes"], size=13)
+r = text(s, 7.4, 5.4, 5.4, 0.5, "Coexistence progressive : aucun arrêt total de service", size=15, bold=True, color=GREEN)
 anime(s, [pic, g, f, r])
 
 # ---------------------------------------------------------------- 11. Maquette Packet Tracer
@@ -598,39 +598,44 @@ b = bandeau(s, 6.25, "Moindre privilège : tout nouveau compte est Lecteur · se
 anime(s, [pic] + blocs + [b])
 
 # ---------------------------------------------------------------- 16. Démonstration
-s = slide("Démonstration en direct : le parcours d'un document", 4, "demo", presente=True)
+s = slide("Démonstration", 4, "demo", presente=True)
+parcours = [("Parcours 1 · un document", "Rita, rédactrice → Victor, validateur",
+             [("file-text", "Dépôt pour\nvérification"), ("circle-check", "Validation\npar le validateur"), ("history", "Trace dans\nle journal d'audit")]),
+            ("Parcours 2 · un courrier arrivé", "Camille, agent du courrier",
+             [("mail", "Enregistrement\nsans ouvrir le pli"), ("file-text", "Numéro ARR-2026-…\net récépissé PDF"), ("history", "Remise tracée\ndans le journal")])]
+blocs = []
+for r, (titre_p, qui, etapes) in enumerate(parcours):
+    y = 1.6 + r * 2.2
+    g = groupe(s)
+    rect(g, 0.6, y, 12.2, 1.95, fill=MIST, shape=MSO_SHAPE.ROUNDED_RECTANGLE, rayon=0.06)
+    rect(g, 0.6, y, 0.1, 1.95, fill=GOLD)
+    text(g, 0.95, y + 0.35, 3.4, 0.5, titre_p, size=19, bold=True, color=NAVY)
+    text(g, 0.95, y + 0.95, 3.4, 0.6, qui, size=14, color=GREY)
+    for i, (ic, l) in enumerate(etapes):
+        x = 4.75 + i * 2.85
+        pastille(g, x + 0.55, y + 0.2, 0.85, ic, fond=GOLD if i == 2 else NAVY)
+        text(g, x - 0.15, y + 1.1, 2.3, 0.8, l.split("\n"), size=13, bold=True, color=NAVY, align=PP_ALIGN.CENTER)
+        if i < 2:
+            rect(g, x + 2.17, y + 0.47, 0.45, 0.32, fill=GOLD, shape=MSO_SHAPE.RIGHT_ARROW)
+    blocs.append(g)
 g = groupe(s)
-etapes = [("file-text", "Dépôt"), ("circle-check", "Validation"), ("pen-tool", "Signature DG"), ("archive", "Archivage"), ("mail", "Courrier"), ("history", "Journal")]
-for i, (ic, l) in enumerate(etapes):
-    x = 0.75 + i * 2.05
-    pastille(g, x + 0.35, 1.65, 1.0, ic, fond=GOLD if i == 5 else NAVY)
-    text(g, x - 0.1, 2.75, 1.9, 0.4, f"{i + 1}. {l}", size=15, bold=True, color=NAVY, align=PP_ALIGN.CENTER)
-    if i < 5:
-        rect(g, x + 1.55, 2.0, 0.4, 0.3, fill=GOLD, shape=MSO_SHAPE.RIGHT_ARROW)
-t = [tuile(s, 0.6, 3.45, 3.95, 3.35, "eye-off", "Ce qu'on prouve", "Un lecteur ne voit pas un document confidentiel d'un autre département\nSans code TOTP, aucune donnée\nL'archivé n'est plus modifiable", size=15),
-     tuile(s, 4.72, 3.45, 3.95, 3.35, "qr-code", "Authenticité", "Le PDF signé porte un QR code\nPage publique /verifier : fichier reconnu ou refusé\nContenu jamais divulgué", size=15),
-     tuile(s, 8.84, 3.45, 3.95, 3.35, "history", "Traçabilité", "Courrier arrivé numéroté, scanné, remis\nDécharge de réception au départ\nJournal consultable, non modifiable", size=15)]
-anime(s, [g] + t)
-
-# ---------------------------------------------------------------- 17. Courrier et multi-organisation
-s = slide("Courrier physique et multi-organisation", 4, "courrier", presente=True)
-t = [tuile(s, 0.6, 1.65, 3.95, 4.15, "mail", "Courrier arrivée", "Enregistré sans ouvrir le pli\nNuméro ARR-2026-000123\nRécépissé PDF, numérisation, remise avec accusé\nPlis personnels jamais scannés", size=15),
-     tuile(s, 4.72, 1.65, 3.95, 4.15, "send", "Courrier départ", "Demande depuis un document validé\nNuméro DEP-…, bordereau, relances\nAccusé prouvé par une décharge\nAucune destruction automatique", size=15),
-     tuile(s, 8.84, 1.65, 3.95, 4.15, "building-2", "Multi-organisation", "Un code, deux organisations\nKHS Bank · Agence API\nCloisonnement posé par la base\nIdentité visuelle par configuration", size=15)]
-b = bandeau(s, 6.1, "Validé : 33 migrations rejouées sans erreur · 169 + 15 tests SQL · parcours automatisé de 42 contrôles", fond=GREENL, couleur=GREEN, nom_icone="circle-check", size=16, h=0.7)
-anime(s, t + [b])
+rect(g, 6.27, 3.6, 0.8, 0.36, fill=GOLD, shape=MSO_SHAPE.ROUNDED_RECTANGLE, rayon=0.5)
+text(g, 6.27, 3.6, 0.8, 0.36, "ou", size=14, bold=True, color=WHITE, align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
+blocs.insert(1, g)
+blocs.append(bandeau(s, 6.1, "En direct : connexion avec double authentification · référence et statut posés par la base · chaque action inscrite au journal", nom_icone="scan-eye", size=15, h=0.65))
+anime(s, blocs)
 
 # ================================================================ Partie 5
 intercalaire(5, "Synthèse et conclusion", "Ce que le projet coûte, ce qui a été vérifié,\net ce qu'il reste à faire.", "flag", "div5")
 
 # ---------------------------------------------------------------- 18. Bilan financier
 s = slide("Bilan financier", 5, "bilan")
-k = [chiffre(s, 0.6, 1.6, 3.95, "coins", "≈ 4,8 M€", "investissement initial (CAPEX)\nmarge de 10 % pour aléas incluse"),
-     chiffre(s, 4.72, 1.6, 3.95, "refresh-cw", "≈ 1,5 M€/an", "fonctionnement récurrent (OPEX)"),
-     chiffre(s, 8.84, 1.6, 3.95, "gauge", "≈ 11 %", "du budget annuel de 14 M€", couleur=GREEN)]
+k = [chiffre(s, 0.6, 1.6, 3.95, "coins", "≈ 5,0 M€", "investissement initial (CAPEX)\nmarge de 10 % pour aléas incluse"),
+     chiffre(s, 4.72, 1.6, 3.95, "refresh-cw", "≈ 1,6 M€/an", "fonctionnement récurrent (OPEX)"),
+     chiffre(s, 8.84, 1.6, 3.95, "gauge", "≈ 13 %", "du budget annuel de 12 M€", couleur=GREEN)]
 cd = CategoryChartData()
-cd.categories = ["Prestations MOM-TECH (4 ingénieurs × 6 mois)", "Licences Microsoft 365 E5 (1ʳᵉ année)", "Postes clients (920) et VDI", "Réseau (Catalyst, FortiGate HA, câblage)", "Virtualisation et stockage (ESXi, SAN, Veeam)"]
-cd.add_series("Coût (k€)", (480, 629.28, 650, 780, 900))
+cd.categories = ["Prestations MOM-TECH (4 ingénieurs × 6 mois)", "Licences Microsoft 365 E5 (1ʳᵉ année)", "Postes clients (980) et VDI", "Réseau (Catalyst, FortiGate HA, câblage)", "Virtualisation et stockage (ESXi, SAN, Veeam)"]
+cd.add_series("Coût (k€)", (480, 670.32, 720, 780, 900))
 gf = s.shapes.add_chart(XL_CHART_TYPE.BAR_CLUSTERED, Inches(0.6), Inches(3.25), Inches(12.2), Inches(3.3), cd)
 ch = gf.chart
 ch.has_legend = False
@@ -644,7 +649,7 @@ dl.position = XL_LABEL_POSITION.OUTSIDE_END; dl.font.size = Pt(13); dl.font.bold
 ch.value_axis.visible = False; ch.value_axis.has_major_gridlines = False
 ch.category_axis.tick_labels.font.size = Pt(13); ch.category_axis.tick_labels.font.color.rgb = INK
 ch.category_axis.format.line.fill.background()
-n = text(s, 0.6, 6.6, 12.2, 0.4, "Principaux postes d'investissement · astreinte SOC 24/7 : 420 000 € par an, premier poste récurrent après les licences", size=13, color=GREY, italic=True)
+n = text(s, 0.6, 6.6, 12.2, 0.4, "Principaux postes d'investissement · gain attendu : ≈ 28 700 heures de travail par an rendues à l'activité", size=13, color=GREY, italic=True)
 anime(s, k + [gf, n])
 
 # ---------------------------------------------------------------- 19. Recette
@@ -653,7 +658,7 @@ blocs = []
 tests = [("Bascule automatique du cœur de réseau", "Aucune coupure perceptible"),
          ("Bascule du lien VPN principal vers le secours", "Reprise < 30 s"),
          ("Arrêt d'un hôte du cluster VMware", "RTO ≤ 30 min"),
-         ("Bascule Always On de KHS-Core", "RTO ≤ 1 h · RPO ≤ 15 min"),
+         ("Bascule Always On de SolarisAid", "RTO ≤ 1 h · RPO ≤ 15 min"),
          ("Connexion sans second facteur", "Accès refusé (MFA obligatoire)"),
          ("Événement d'authentification suspecte injecté", "Alerte Sentinel en moins de 5 min"),
          ("Envoi externe d'un document confidentiel", "Blocage par la politique DLP")]
@@ -666,7 +671,7 @@ for i, (t1, t2) in enumerate(tests):
     text(g, 7.8, y, 3.6, 0.56, t2, size=15, color=GREY, anchor=MSO_ANCHOR.MIDDLE)
     text(g, 11.3, y, 1.4, 0.56, "Conforme", size=14, bold=True, color=GREEN, anchor=MSO_ANCHOR.MIDDLE)
     blocs.append(g)
-blocs.append(bandeau(s, 6.2, "Tous les tests de l'extrait conformes · procès-verbal signé · aucune interruption des services bancaires", fond=GREENL, couleur=GREEN, nom_icone="circle-check", size=16, h=0.65))
+blocs.append(bandeau(s, 6.2, "Tous les tests de l'extrait conformes · procès-verbal signé · aucun arrêt total de service", fond=GREENL, couleur=GREEN, nom_icone="circle-check", size=16, h=0.65))
 anime(s, blocs, pas=0.18)
 
 # ---------------------------------------------------------------- 20. Conclusion
@@ -674,11 +679,11 @@ s = slide("Conclusion : avant, après", 5, "conclusion")
 text(s, 2.95, 1.55, 4.6, 0.4, "AVANT", size=14, bold=True, color=RED)
 text(s, 8.15, 1.55, 4.6, 0.4, "APRÈS", size=14, bold=True, color=GREEN)
 blocs = []
-lignes = [("activity", "Fiabiliser", "Cœur, pare-feu, VPN, stockage uniques", "Plus aucun point de défaillance unique"),
-          ("shield", "Sécuriser", "Ni MFA, ni SOC, documents non classifiés", "MFA, SOC, GED sécurisée, conformité démontrée"),
+lignes = [("activity", "Fiabiliser", "Lenteurs, fichiers perdus, 4G et FTP", "Plus de point de défaillance unique, 1 Gbit/s"),
+          ("shield", "Sécuriser", "Ni MFA, ni SOC, documents non classifiés", "MFA, SOC, GED sécurisée, RGPD vérifié"),
           ("sparkles", "Moderniser", "Windows 8, Exchange 2013, SQL 2012", "Microsoft 365, Windows 11, VOIP unifié"),
-          ("trending-down", "Coûts", "Éditeurs dispersés, coûts cachés", "≈ 11 % du budget annuel"),
-          ("graduation-cap", "Accompagner", "920 utilisateurs à embarquer", "Formation exécutée, référents désignés")]
+          ("trending-down", "Coûts", "Éditeurs dispersés, coûts cachés", "≈ 13 % du budget, ≈ 28 700 h/an rendues"),
+          ("graduation-cap", "Accompagner", "980 utilisateurs à embarquer", "Formation exécutée, référents désignés")]
 for i, (ic, obj, av, ap) in enumerate(lignes):
     y = 1.95 + i * 0.72
     g = groupe(s)
@@ -692,7 +697,7 @@ for i, (ic, obj, av, ap) in enumerate(lignes):
     blocs.append(g)
 g = groupe(s)
 text(g, 0.6, 5.65, 2.5, 0.4, "Perspectives", size=16, bold=True, color=NAVY)
-for i, (ic, l) in enumerate([("brain-circuit", "IA du SOC contre la fraude"), ("cloud", "Cloud souverain"), ("key-round", "GED : authentification unique"), ("refresh-cw", "Veille et maintenance")]):
+for i, (ic, l) in enumerate([("brain-circuit", "IA : prévoir les pics de crise"), ("cloud", "Cloud souverain"), ("key-round", "GED : authentification unique"), ("refresh-cw", "Veille et maintenance")]):
     x = 0.6 + i * 3.08
     rect(g, x, 6.05, 2.9, 0.75, fill=GOLDL, shape=MSO_SHAPE.ROUNDED_RECTANGLE, rayon=0.2)
     icone(g, ic, GOLD, x + 0.15, 6.2, 0.45)
@@ -707,7 +712,7 @@ icone(s, "message-circle-question", NAVY3, 9.2, 0.5, 3.6)
 text(s, 0.8, 2.6, 11.7, 1.2, "Merci de votre attention", size=48, bold=True, color=WHITE, align=PP_ALIGN.CENTER)
 rect(s, 5.85, 3.95, 1.6, 0.07, fill=GOLD)
 text(s, 0.8, 4.25, 11.7, 0.6, "Questions du jury", size=26, color=GOLDL, align=PP_ALIGN.CENTER)
-text(s, 0.8, 6.4, 11.7, 0.5, "17 constats critiques traités · 0 interruption de service · une GED sécurisée en production", size=16, bold=True, color=GOLD, align=PP_ALIGN.CENTER)
+text(s, 0.8, 6.4, 11.7, 0.5, "21 constats critiques traités · aucun arrêt de service · une GED sécurisée en production", size=16, bold=True, color=GOLD, align=PP_ALIGN.CENTER)
 s.notes_slide.notes_text_frame.text = NOTES["merci"]
 transition(s)
 

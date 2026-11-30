@@ -1,11 +1,11 @@
 // Point unique de personnalisation de la marque affichée dans l'interface.
-// Même code, deux instances possibles (ex. KHS Bank pour la soutenance,
+// Même code, deux instances possibles (ex. Solaris pour la soutenance,
 // une autre organisation en parallèle) : seules ces variables d'environnement
 // changent d'un déploiement Vercel à l'autre — aucune valeur ci-dessous
 // n'est en dur ailleurs dans le code. Sans ces variables (déploiement
-// existant inchangé), les valeurs par défaut reproduisent exactement la
-// marque KHS Bank actuelle.
-export const NOM_ORGANISATION = process.env.NEXT_PUBLIC_ORG_NOM?.trim() || "KHS Bank";
+// existant inchangé), les valeurs par défaut affichent la marque Solaris
+// de la démonstration (sujet officiel de la soutenance).
+export const NOM_ORGANISATION = process.env.NEXT_PUBLIC_ORG_NOM?.trim() || "Solaris";
 
 // Nom affiché sur la version anglaise du site public ; à défaut, le nom
 // ci-dessus est repris tel quel.
@@ -15,11 +15,15 @@ export function nomOrganisation(locale: "fr" | "en"): string {
   return locale === "en" ? NOM_ORGANISATION_EN : NOM_ORGANISATION;
 }
 
+// Code interne de l'organisation en base (colonne « organisation ») : il reste
+// "KHS" pour la démonstration, dont les données ont été créées sous ce code ;
+// il n'est jamais affiché (les références de documents portent « SOL », cf.
+// migration 0036).
 export const SIGLE_ORGANISATION = process.env.NEXT_PUBLIC_ORG_SIGLE?.trim() || "KHS";
 
 // Lettre affichée dans le logo carré de la barre latérale / page de connexion
 // — utilisée seulement si aucune image de logo n'est fournie ci-dessous.
-export const INITIALE_LOGO = (process.env.NEXT_PUBLIC_ORG_LOGO_LETTRE?.trim() || SIGLE_ORGANISATION.charAt(0) || "K").toUpperCase();
+export const INITIALE_LOGO = (process.env.NEXT_PUBLIC_ORG_LOGO_LETTRE?.trim() || NOM_ORGANISATION.charAt(0) || "S").toUpperCase();
 
 // Chemin (sous public/) ou URL complète d'un vrai logo image, déposé dans le
 // dépôt (ex. "/logos/mon-logo.png") — prioritaire sur le badge-lettre

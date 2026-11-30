@@ -10,7 +10,7 @@ ajoutées ici.
 | VLAN | Usage | Réseau | Masque | Passerelle (HSRP, virtuelle) | CORE-PARIS-SW1 (physique) | CORE-PARIS-SW2 (physique) |
 |---|---|---|---|---|---|---|
 | 10 | Bureautique | 10.10.0.0/22 | 255.255.252.0 | 10.10.0.1 | 10.10.0.2 | 10.10.0.3 |
-| 20 | Bancaire (KHS-Core) | 10.10.4.0/26 | 255.255.255.192 | 10.10.4.1 | 10.10.4.2 | 10.10.4.3 |
+| 20 | Métier (SolarisAid) | 10.10.4.0/26 | 255.255.255.192 | 10.10.4.1 | 10.10.4.2 | 10.10.4.3 |
 | 30 | Serveurs | 10.10.4.64/27 | 255.255.255.224 | 10.10.4.65 | 10.10.4.66 | 10.10.4.67 |
 | 40 | Wi-Fi invités | 10.10.8.0/24 | 255.255.255.0 | 10.10.8.1 | 10.10.8.2 | 10.10.8.3 |
 | 50 | VOIP | 10.10.10.0/23 | 255.255.254.0 | 10.10.10.1 | 10.10.10.2 | 10.10.10.3 |
@@ -22,7 +22,7 @@ ajoutées ici.
 | Hôte | VLAN | Adresse IP | Passerelle |
 |---|---|---|---|
 | PC-BUR-PARIS-1 | 10 | DHCP (plage 10.10.0.10–200) | 10.10.0.1 |
-| PC-BANCAIRE-PARIS-1 | 20 | 10.10.4.10/26 | 10.10.4.1 |
+| PC-METIER-PARIS-1 | 20 | 10.10.4.10/26 | 10.10.4.1 |
 | SRV-PARIS (DHCP+DNS+fichiers) | 30 | 10.10.4.70/27 (statique) | 10.10.4.65 |
 | LAPTOP-WIFI-PARIS-1 | 40 | DHCP (plage 10.10.8.10–200) | 10.10.8.1 |
 | IPPHONE-PARIS-1 | 50 | DHCP (plage 10.10.10.10–200) | 10.10.10.1 |
@@ -43,7 +43,7 @@ ajoutées ici.
 | VLAN | Usage | Réseau | Masque | Passerelle (CORE-LYON-SW) |
 |---|---|---|---|---|
 | 10 | Bureautique | 10.20.0.0/24 | 255.255.255.0 | 10.20.0.1 |
-| 20 | Bancaire (KHS-Core) | 10.20.1.0/27 | 255.255.255.224 | 10.20.1.1 |
+| 20 | Métier (SolarisAid) | 10.20.1.0/27 | 255.255.255.224 | 10.20.1.1 |
 | 30 | Serveurs | 10.20.1.32/28 | 255.255.255.240 | 10.20.1.33 |
 | 40 | Wi-Fi invités | 10.20.2.0/25 | 255.255.255.128 | 10.20.2.1 |
 | 50 | VOIP | 10.20.2.128/25 | 255.255.255.128 | 10.20.2.129 |
@@ -54,7 +54,7 @@ ajoutées ici.
 | Hôte | VLAN | Adresse IP | Passerelle |
 |---|---|---|---|
 | PC-BUR-LYON-1 | 10 | DHCP (plage 10.20.0.10–200) | 10.20.0.1 |
-| PC-BANCAIRE-LYON-1 | 20 | 10.20.1.10/27 | 10.20.1.1 |
+| PC-METIER-LYON-1 | 20 | 10.20.1.10/27 | 10.20.1.1 |
 | SRV-LYON (DHCP+DNS) | 30 | 10.20.1.40/28 (statique) | 10.20.1.33 |
 
 ## Liaisons routées Lyon

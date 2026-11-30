@@ -22,7 +22,7 @@ C3 (absence de PRA/PCA) — cf. audits [systèmes](../04-audit-existant/audit-sy
 
 - **Réplication du stockage** entre la baie principale (siège) et une baie secondaire (Lyon) via **Veeam
   Backup & Replication**, en réplication asynchrone toutes les 15 minutes pour les VM critiques
-  (KHS-Core, Active Directory, messagerie).
+  (SolarisAid, applications de gestion Oracle, Active Directory).
 - **Sauvegardes** selon la règle **3-2-1-1** (cf. détail dans le
   [Lot 1 — Stockage et sauvegarde](lots-complementaires.md#lot-1--stockage-et-sauvegarde-lot-approfondi)) :
   3 copies, sur 2 supports différents, 1 copie hors site, 1 copie immuable (protection anti-rançongiciel).
@@ -31,7 +31,8 @@ C3 (absence de PRA/PCA) — cf. audits [systèmes](../04-audit-existant/audit-sy
 
 | Service | RPO | RTO |
 |---|---|---|
-| Application bancaire KHS-Core | 15 min | 1 h |
+| Application métier SolarisAid (intranet et CRM) | 15 min | 1 h |
+| Applications de gestion et paye (Oracle, Linux) | 15 min | 2 h |
 | Active Directory / DNS / DHCP | 15 min | 30 min |
 | Messagerie (Exchange Online) | Géré par Microsoft (SLA 99,9 %) | Géré par Microsoft |
 | Serveur de fichiers / GED | 1 h | 2 h |
@@ -41,10 +42,12 @@ C3 (absence de PRA/PCA) — cf. audits [systèmes](../04-audit-existant/audit-sy
 
 Le choix d'un cluster VMware réparti entre les deux sites transforme le site de Lyon, jusqu'ici simple
 site secondaire dépendant du siège, en un véritable site de secours actif — condition nécessaire pour
-répondre aux exigences de continuité formulées par l'ACPR pour un établissement bancaire.
+répondre à l'exigence du cahier des charges (aucun arrêt total d'un service) et aux obligations de
+continuité de NIS2 pour un acteur de la gestion des déchets.
 
 ## Bénéfices attendus
 
 - Continuité de service garantie sur les composants réseau et virtualisation (RTO=0).
 - Reprise d'activité rapide et maîtrisée sur les services applicatifs critiques.
-- Conformité aux exigences de résilience du secteur bancaire.
+- Prise en charge des déchets maintenue en cas de sinistre : registres de traçabilité et demandes des
+  clients toujours accessibles.
