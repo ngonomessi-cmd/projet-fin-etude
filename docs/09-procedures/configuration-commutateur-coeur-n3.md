@@ -1,11 +1,11 @@
-# Procédure de configuration du commutateur cœur N3 (Cisco Catalyst 9300 — site de Paris)
+# Procédure de configuration du commutateur cœur N3 (Cisco Catalyst 9300 : site de Paris)
 
 ## 1. Contexte et objectifs
 
-Cette procédure détaille la configuration complète du **cœur de réseau N3** du siège de Paris,
-constitué de deux commutateurs **Cisco Catalyst 9300** montés en **stack (StackWise)**, formant un
-plan de commutation et de gestion unique — condition de suppression du point de défaillance unique
-identifié lors de l'audit (constat **R1**, cf. [audit réseau](../04-audit-existant/audit-reseau.md)).
+Cette procédure détaille la configuration complète du cœur de réseau N3 du siège de Paris,
+constitué de deux commutateurs Cisco Catalyst 9300 montés en stack (StackWise), formant un
+plan de commutation et de gestion unique, condition de suppression du point de défaillance unique
+identifié lors de l'audit (constat R1, cf. [audit réseau](../04-audit-existant/audit-reseau.md)).
 
 Elle couvre : la mise en stack, la configuration de base, la création des VLAN et des interfaces
 virtuelles (SVI) selon le [plan d'adressage VLSM](../06-architecture/architecture-reseau-cible.md), le
@@ -14,13 +14,13 @@ sur le cœur de réseau du site de Lyon, avec le plan d'adressage propre à ce s
 
 ## 2. Prérequis
 
-- 2 commutateurs Cisco Catalyst 9300, firmware **IOS-XE 17.x**, licences **DNA Advantage**.
+- 2 commutateurs Cisco Catalyst 9300, firmware IOS-XE 17.x, licences DNA Advantage.
 - 1 câble de stack StackWise entre les deux commutateurs.
 - Accès console (câble console RJ45/USB) pour la configuration initiale.
 - Plan d'adressage VLSM du site de Paris (cf. [architecture réseau cible](../06-architecture/architecture-reseau-cible.md#3-plan-dadressage-vlsm)).
 - Serveurs DHCP/DNS déjà positionnés dans le VLAN 30 (cf. [prérequis d'installation](../07-migration/prerequis-installation.md)).
 
-## 3. Étape 1 — Mise en stack des deux commutateurs
+## 3. Étape 1 : Mise en stack des deux commutateurs
 
 Connexion physique des deux commutateurs via le câble StackWise, puis vérification de la formation du
 stack :
@@ -34,7 +34,7 @@ Switch#   Role     Priority   State
   2       Standby    14       Ready
 ```
 
-Le commutateur avec la priorité la plus élevée devient le membre **actif** (plan de contrôle). La
+Le commutateur avec la priorité la plus élevée devient le membre actif (plan de contrôle). La
 priorité peut être ajustée pour forcer le rôle actif sur un membre déterminé :
 
 ```
@@ -42,7 +42,7 @@ Switch(config)# switch 1 priority 15
 Switch(config)# switch 2 priority 14
 ```
 
-## 4. Étape 2 — Configuration de base
+## 4. Étape 2 : Configuration de base
 
 ```
 Switch> enable
@@ -65,11 +65,11 @@ CORE-PARIS(config)# logging host 10.10.4.70
 CORE-PARIS(config)# logging trap informational
 ```
 
-*Explication :* l'accès en gestion (Telnet) est désactivé au profit du **SSH uniquement**, avec
-authentification locale et déconnexion automatique après 5 minutes d'inactivité — conforme au constat
+*Explication :* l'accès en gestion (Telnet) est désactivé au profit du SSH uniquement, avec
+authentification locale et déconnexion automatique après 5 minutes d'inactivité, conforme au constat
 d'audit sur l'absence de durcissement des accès d'administration (VLAN 99).
 
-## 5. Étape 3 — Création des VLAN
+## 5. Étape 3 : Création des VLAN
 
 ```
 CORE-PARIS(config)# vlan 10
@@ -92,7 +92,7 @@ CORE-PARIS(config-vlan)# name MANAGEMENT
 CORE-PARIS(config-vlan)# exit
 ```
 
-## 6. Étape 4 — Configuration des interfaces
+## 6. Étape 4 : Configuration des interfaces
 
 ### Liaisons montantes vers la distribution (trunk)
 
@@ -107,10 +107,10 @@ CORE-PARIS(config-if)# description LIEN-DISTRIBUTION-LACP
 CORE-PARIS(config-if)# exit
 ```
 
-*Explication :* les deux liaisons vers la distribution sont agrégées en **LACP (Port-channel)**, apportant
+*Explication :* les deux liaisons vers la distribution sont agrégées en LACP (Port-channel), apportant
 à la fois de la bande passante supplémentaire et une tolérance de panne sur un lien physique.
 
-## 7. Étape 5 — Interfaces virtuelles (SVI) et routage inter-VLAN
+## 7. Étape 5 : Interfaces virtuelles (SVI) et routage inter-VLAN
 
 ```
 CORE-PARIS(config)# ip routing
@@ -144,7 +144,7 @@ CORE-PARIS(config-if)# exit
 [plan VLSM](../06-architecture/architecture-reseau-cible.md#3-plan-dadressage-vlsm), l'adresse `.1` de
 chaque sous-réseau étant systématiquement réservée à la passerelle.
 
-## 8. Étape 6 — Relais DHCP (IP Helper)
+## 8. Étape 6 : Relais DHCP (IP Helper)
 
 Les serveurs DHCP étant hébergés dans le VLAN 30 (10.10.4.66 et 10.10.4.67, cf.
 [prérequis d'installation](../07-migration/prerequis-installation.md)), chaque SVI cliente doit relayer les
@@ -167,7 +167,7 @@ CORE-PARIS(config-if)# exit
 relais DHCP : les hôtes qui y résident (serveurs applicatifs, équipements réseau) reçoivent une adresse
 **IP fixe**, conformément à la politique de sécurité (traçabilité renforcée sur ces segments sensibles).
 
-## 9. Étape 7 — Sécurisation
+## 9. Étape 7 : Sécurisation
 
 ### Ports d'accès (postes utilisateurs)
 
@@ -205,12 +205,12 @@ CORE-PARIS(config-if)# exit
 ```
 
 *Explication :* cette ACL interdit tout trafic du VLAN invités vers l'ensemble des VLAN internes de
-Solaris (10.10.0.0/20), tout en autorisant la sortie vers Internet — conforme au constat d'audit R5 et à
+Solaris (10.10.0.0/20), tout en autorisant la sortie vers Internet, conforme au constat d'audit R5 et à
 la segmentation définie dans l'[architecture réseau cible](../06-architecture/architecture-reseau-cible.md).
 Une ACL similaire, plus stricte, isole le VLAN 20 (métier) de manière à n'autoriser que les flux
 applicatifs strictement nécessaires entre les postes métier et les serveurs SolarisAid.
 
-## 10. Étape 8 — Supervision
+## 10. Étape 8 : Supervision
 
 ```
 CORE-PARIS(config)# snmp-server community <chaine_lecture_seule> RO
@@ -220,11 +220,11 @@ CORE-PARIS(config)# logging host 10.10.4.69
 CORE-PARIS(config)# logging trap informational
 ```
 
-*Explication :* le commutateur est déclaré comme équipement supervisé dans **PRTG** (10.10.4.68) et
-envoie ses journaux vers le collecteur **Microsoft Sentinel** (10.10.4.69), conformément au
+*Explication :* le commutateur est déclaré comme équipement supervisé dans PRTG (10.10.4.68) et
+envoie ses journaux vers le collecteur Microsoft Sentinel (10.10.4.69), conformément au
 [Lot H](../05-solutions/lot-h-monitoring-ticketing.md) et au [SOC](../05-solutions/cybersecurity-framework-soc.md).
 
-## 11. Étape 9 — Vérification
+## 11. Étape 9 : Vérification
 
 ```
 CORE-PARIS# show vlan brief

@@ -4,7 +4,7 @@
 Usage : python3 tools/assemblage/finition.py <entree.docx> <sortie.docx> ["Titre|sur deux lignes"] ["Sous-titre"]
 
 - page de garde composée ;
-- table des figures après le sommaire, mise à jour des champs à l'ouverture ;
+- table des figures après le sommaire, déjà remplie (pages relevées sur un premier rendu, variable PAGES_FIGURES) ;
 - légendes numérotées « Figure n » (champ SEQ, reconnu par Word) ;
 - tableaux mis en forme : pleine largeur, largeurs de colonnes proportionnées au contenu,
   ligne d'en-tête colorée et répétée, filets horizontaux, lignes alternées ;
@@ -12,6 +12,8 @@ Usage : python3 tools/assemblage/finition.py <entree.docx> <sortie.docx> ["Titre
 - en-tête courant, corps de texte justifié, style des blocs de commandes.
 """
 import copy
+import json
+import os
 import sys
 
 import docx
@@ -201,10 +203,12 @@ def tableaux(d):
 # ------------------------------------------------------------------ légendes et paysage
 def legendes(d):
     n = 0
+    textes = []
     for p in d.paragraphs:
         if p.style.name != "Image Caption":
             continue
         n += 1
+        textes.append(p.text.strip())
         champ = el("w:fldSimple", **{"w:instr": r" SEQ Figure \* ARABIC "})
         r = el("w:r")
         rpr = el("w:rPr"); rpr.append(el("w:b")); rpr.append(el("w:i", **{"w:val": "0"})); r.append(rpr)
@@ -217,7 +221,7 @@ def legendes(d):
         pPr.addnext(r1)
         r1.addnext(champ)
         champ.addnext(r2)
-    return n
+    return n, textes
 
 
 def sectpr_modele(d):
@@ -302,18 +306,18 @@ def page_de_garde(d, titre_lignes, sous_titre):
     saut = x
     blocs = [
         para("INSTITUT EUROPÉEN F2I", 11, True, GRIS, espace=40, avant=600),
-        para("Titre RNCP de niveau 7 — Ingénieur Systèmes, Réseaux et Cybersécurité", 10.5, couleur=GRIS, avant=60),
+        para("Titre RNCP de niveau 7 · Ingénieur Systèmes, Réseaux et Cybersécurité", 10.5, couleur=GRIS, avant=60),
         para("", avant=2600, filet=OR),
         para("DOSSIER DE MISE EN SITUATION PROFESSIONNELLE", 12.5, True, OR, espace=30, avant=240),
     ] + [para(l, 27, True, MARINE, avant=200 if k == 0 else 0) for k, l in enumerate(titre_lignes)] + [
         para(sous_titre, 13, couleur=GRIS, avant=200, apres=240, filet=OR),
         para("Client", 10, True, GRIS, avant=1500, espace=20),
-        para("Solaris — écologie industrielle, siège à Paris et site secondaire à Lyon", 12, couleur=MARINE, apres=200),
+        para("Solaris : écologie industrielle, siège à Paris et site secondaire à Lyon", 12, couleur=MARINE, apres=200),
         para("Prestataire", 10, True, GRIS, espace=20),
-        para("MOM-TECH — ingénierie systèmes, réseaux et cybersécurité", 12, couleur=MARINE, apres=200),
+        para("MOM-TECH : ingénierie systèmes, réseaux et cybersécurité", 12, couleur=MARINE, apres=200),
         para("Candidats", 10, True, GRIS, espace=20),
     ] + [para(c, 12, couleur=MARINE) for c in CANDIDATS] + [
-        para("Session 2026 — soutenance du 16 décembre 2026", 10.5, couleur=GRIS, avant=900, italique=True),
+        para("Session 2026 · soutenance du 16 décembre 2026", 10.5, couleur=GRIS, avant=900, italique=True),
     ]
     for b in blocs:
         saut.addprevious(b)
@@ -330,17 +334,48 @@ def champ_paragraphe(instr, texte_attente):
     return p
 
 
-def table_des_figures(d):
+def entree_figure(texte, page):
+    p = el("w:p"); pPr = el("w:pPr")
+    tabs = el("w:tabs"); tabs.append(el("w:tab", **{"w:val": "right", "w:leader": "dot", "w:pos": str(LARGEUR_TEXTE_TWIPS)}))
+    pPr.append(tabs); pPr.append(el("w:spacing", **{"w:before": "0", "w:after": "60"})); p.append(pPr)
+    r = el("w:r"); t = el("w:t", **{"xml:space": "preserve"}); t.text = texte; r.append(t); p.append(r)
+    if page:
+        r2 = el("w:r"); r2.append(el("w:tab")); t2 = el("w:t"); t2.text = str(page); r2.append(t2); p.append(r2)
+    return p
+
+
+def table_des_figures(d, textes, pages):
+    """Table des figures : champ Word dont le résultat affiché contient déjà les entrées et leurs pages
+    (relevées sur un premier rendu), pour qu'elle soit lisible sans mise à jour des champs."""
     sdt = d.element.body.find(qn("w:sdt"))
-    if sdt is None:
+    if sdt is None or not textes:
         return
     saut = el("w:p"); r = el("w:r"); r.append(el("w:br", **{"w:type": "page"})); saut.append(r)
     tete = el("w:p"); pPr = el("w:pPr"); pPr.append(el("w:pStyle", **{"w:val": "TOCHeading"})); tete.append(pPr)
     rr = el("w:r"); t = el("w:t"); t.text = "Table des figures"; rr.append(t); tete.append(rr)
-    champ = champ_paragraphe(r' TOC \h \z \c "Figure" ', "Mettre à jour les champs (F9) pour afficher la table des figures.")
-    sdt.addnext(saut); saut.addnext(tete); tete.addnext(champ)
+    paras = [entree_figure(f"Figure {i} : {x}", pages.get(str(i))) for i, x in enumerate(textes, 1)]
+    debut = el("w:r"); debut.append(el("w:fldChar", **{"w:fldCharType": "begin"}))
+    instr = el("w:r"); it = el("w:instrText", **{"xml:space": "preserve"}); it.text = r' TOC \h \z \c "Figure" '; instr.append(it)
+    sep = el("w:r"); sep.append(el("w:fldChar", **{"w:fldCharType": "separate"}))
+    premier = paras[0]; pr = premier.find(qn("w:pPr"))
+    pr.addnext(debut); debut.addnext(instr); instr.addnext(sep)
+    fin = el("w:r"); fin.append(el("w:fldChar", **{"w:fldCharType": "end"})); paras[-1].append(fin)
+    sdt.addnext(saut); saut.addnext(tete)
+    prec = tete
+    for p in paras:
+        prec.addnext(p); prec = p
     reglages = d.settings.element
     reglages.append(el("w:updateFields", **{"w:val": "true"}))
+
+
+def proprietes(d, titre):
+    cp = d.core_properties
+    cp.author = ", ".join(CANDIDATS)
+    cp.last_modified_by = CANDIDATS[0]
+    cp.title = titre
+    cp.subject = "Dossier de mise en situation professionnelle, titre RNCP Ingénieur Systèmes, Réseaux et Cybersécurité"
+    cp.comments = ""
+    cp.keywords = "Solaris, MOM-TECH, ISRC"
 
 
 def en_tete(d):
@@ -353,7 +388,7 @@ def en_tete(d):
     h.is_linked_to_previous = False
     p = h.paragraphs[0]
     p.alignment = WD_ALIGN_PARAGRAPH.RIGHT
-    r = p.add_run("Dossier de mise en situation professionnelle — Solaris / MOM-TECH")
+    r = p.add_run("Dossier de mise en situation professionnelle · Solaris / MOM-TECH")
     r.font.size = Pt(8.5)
     r.font.color.rgb = RGBColor.from_string(GRIS)
     pPr = p._p.get_or_add_pPr()
@@ -369,11 +404,17 @@ def main(entree, sortie, titre=None, sous_titre=None):
     styles(d)
     alignements(d)
     tableaux(d)
-    n = legendes(d)
+    n, textes = legendes(d)
     figures_paysage(d)
-    page_de_garde(d, titre.split("|") if titre else TITRE, sous_titre or SOUS_TITRE)
-    table_des_figures(d)
+    lignes = titre.split("|") if titre else TITRE
+    page_de_garde(d, lignes, sous_titre or SOUS_TITRE)
+    pages = {}
+    if os.environ.get("PAGES_FIGURES") and os.path.exists(os.environ["PAGES_FIGURES"]):
+        with open(os.environ["PAGES_FIGURES"], encoding="utf-8") as f:
+            pages = json.load(f)
+    table_des_figures(d, textes, pages)
     en_tete(d)
+    proprietes(d, " ".join(lignes))
     d.save(sortie)
     print(f"{sortie} : {n} figures, {len(d.tables)} tableaux, {len(d.sections)} sections")
 

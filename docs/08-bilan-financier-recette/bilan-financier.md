@@ -13,13 +13,13 @@
 | Licences Microsoft 365 E5 (980 utilisateurs, 1ʳᵉ année) | 57 €/utilisateur/mois × 980 × 12 mois | 670 320 € |
 | Bases de données ([Lot 5](../05-solutions/lots-complementaires.md)) | Licences SQL Server 2022 Enterprise (Always On), migration Oracle 19c | 380 000 € |
 | VOIP ([Lot 6](../05-solutions/lots-complementaires.md)) | Licences Teams Phone + SBC | 120 000 € |
-| Prestations d'ingénierie MOM-TECH | Audit, conception, déploiement, recette — 4 ingénieurs × 6 mois | 480 000 € |
+| Prestations d'ingénierie MOM-TECH | Audit, conception, déploiement, recette : 4 ingénieurs × 6 mois | 480 000 € |
 | Formation | Utilisateurs et équipes techniques internes | 90 000 € |
 | **Sous-total** | | **4 520 320 €** |
 | Marge pour aléas (cf. risque **P3**, [registre des risques](../03-gestion-de-projet/gestion-des-risques.md)) | 10 % | 452 032 € |
 | **Total investissement (CAPEX)** | | **≈ 4 972 000 €** |
 
-## 2. Facturation récurrente (OPEX — contrat de maintenance)
+## 2. Facturation récurrente (OPEX : contrat de maintenance)
 
 | Poste | Coût mensuel | Coût annuel |
 |---|---:|---:|
@@ -33,12 +33,12 @@
 
 ## 3. Analyse au regard du budget contractuel
 
-Le cahier des charges indique que Solaris dispose d'un **budget annuel de 12 000 000 €** destiné à la
+Le cahier des charges indique que Solaris dispose d'un budget annuel de 12 000 000 € destiné à la
 maintenance de son système d'information (tous postes confondus).
 
-- L'investissement initial (CAPEX, ≈ 5,0 M€) est un coût **ponctuel**, amorti sur la durée du projet
+- L'investissement initial (CAPEX, ≈ 5,0 M€) est un coût ponctuel, amorti sur la durée du projet
   (6 mois) et financé sur l'exercice budgétaire en cours.
-- Le coût de fonctionnement récurrent (OPEX, ≈ 1,6 M€/an) représente environ **13 %** du budget annuel
+- Le coût de fonctionnement récurrent (OPEX, ≈ 1,6 M€/an) représente environ 13 % du budget annuel
   disponible, laissant une marge significative pour les autres postes de dépenses IT de Solaris
   (applicatifs métiers, autres projets, personnel interne).
 
@@ -50,7 +50,7 @@ rapport à la situation antérieure, malgré l'investissement initial.
 
 ## 4. Gains de performance et économies attendues
 
-Le cahier des charges (§3.1) demande de chiffrer les **gains de performance** : hausse de productivité,
+Le cahier des charges (§3.1) demande de chiffrer les gains de performance : hausse de productivité,
 délai réduit ou dysfonctionnement supprimé. Les valeurs ci-dessous sont des estimations établies à partir
 de l'audit ; les sondes de supervision du [Lot H](../05-solutions/lot-h-monitoring-ticketing.md) les
 mesurent avant et après la migration.

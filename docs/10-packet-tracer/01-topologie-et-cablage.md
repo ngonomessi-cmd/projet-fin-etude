@@ -1,8 +1,8 @@
 # Topologie et câblage
 
-> Version allégée (20 équipements au lieu de 28) : mêmes compétences démontrées (VLAN, HSRP, ACL, NAT,
-> VPN, DHCP, sécurité des ports), avec un seul switch d'accès et un seul serveur par site, moins
-> d'appareils terminaux redondants. Voir les [simplifications assumées](README.md#simplifications-assumées-à-annoncer-en-soutenance).
+Version allégée (20 équipements au lieu de 28) : mêmes compétences démontrées (VLAN, HSRP, ACL, NAT,
+VPN, DHCP, sécurité des ports), avec un seul switch d'accès et un seul serveur par site, moins
+d'appareils terminaux redondants. Voir les [simplifications de la maquette](README.md#simplifications-de-la-maquette).
 
 ## 1. Inventaire des équipements
 
@@ -19,7 +19,7 @@
 | SRV-PARIS | Server-PT | DHCP + DNS + fichiers (HTTP/FTP), un seul serveur |
 | PC-BUR-PARIS-1 | PC-PT | Poste bureautique (VLAN 10) |
 | PC-METIER-PARIS-1 | PC-PT | Poste application SolarisAid (VLAN 20) |
-| LAPTOP-WIFI-PARIS-1 | Laptop-PT | Poste invité (VLAN 40) — **branché en filaire**, cf. note ci-dessous |
+| LAPTOP-WIFI-PARIS-1 | Laptop-PT | Poste invité (VLAN 40) : **branché en filaire**, cf. note ci-dessous |
 | IPPHONE-PARIS-1 | IP Phone-PT | Téléphonie (VLAN 50, voix) |
 
 ### Site Lyon (secondaire)
@@ -41,12 +41,12 @@
 | ISP-RTR | Router 2911 | Représente le fournisseur d'accès Internet |
 | SRV-INTERNET-TEST | Server-PT | Cible de test (ping, DNS, HTTP) « côté Internet » |
 
-> **Note — LAPTOP-WIFI-PARIS-1 en filaire :** le module Wi-Fi (WPC300N) s'est révélé incompatible avec
-> le modèle Laptop-PT dans certaines versions de Packet Tracer ("Module Not Compatible"). Le laptop est
-> donc connecté par câble, sur un port d'accès VLAN 40 dédié de ACC-PARIS-SW — la compétence démontrée
-> (isolement du VLAN invités) reste strictement identique, seul le support physique change.
+**Note, LAPTOP-WIFI-PARIS-1 en filaire :** le module Wi-Fi (WPC300N) s'est révélé incompatible avec
+le modèle Laptop-PT dans certaines versions de Packet Tracer ("Module Not Compatible"). Le laptop est
+donc connecté par câble, sur un port d'accès VLAN 40 dédié de ACC-PARIS-SW, la compétence démontrée
+(isolement du VLAN invités) reste strictement identique, seul le support physique change.
 
-**Total : 20 équipements** (contre 28 dans la version initiale — Wi-Fi et téléphonie ne sont démontrés
+**Total : 20 équipements** (contre 28 dans la version initiale, Wi-Fi et téléphonie ne sont démontrés
 qu'à Paris, un site suffit à prouver la compétence ; un seul serveur et un seul switch d'accès par site).
 
 ## 2. Ce qui change par rapport à la version initiale

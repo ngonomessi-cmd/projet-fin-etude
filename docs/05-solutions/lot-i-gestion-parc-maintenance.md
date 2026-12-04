@@ -1,9 +1,9 @@
-# Lot I — Gestion de parc informatique et contrat de maintenance
+# Lot I : Gestion de parc informatique et contrat de maintenance
 
 ## Constats traités
 
 S7 (absence d'outil de gestion de parc), R6 (équipements hors garantie), S9 (anciens serveurs de Lyon
-sans rôle connu) — cf.
+sans rôle connu), cf.
 [audits systèmes et réseau](../04-audit-existant/).
 
 ## Solution proposée
@@ -29,7 +29,7 @@ Le détail contractuel (niveaux de service, pénalités, durée) est présenté 
 ## Justification
 
 Un inventaire centralisé et à jour est la condition préalable à toute politique de renouvellement matériel
-maîtrisée : il permet d'anticiper les fins de garantie (constat **R6**) avant qu'elles ne deviennent un
+maîtrisée : il permet d'anticiper les fins de garantie (constat R6) avant qu'elles ne deviennent un
 risque opérationnel.
 
 ## Bénéfices attendus

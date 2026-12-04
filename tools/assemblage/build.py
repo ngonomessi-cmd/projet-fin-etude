@@ -130,7 +130,6 @@ PARTS = [
     ]),
     ("9. Procédures détaillées", [
         "09-procedures/README.md",
-        "09-procedures/configuration-commutateur-coeur-n3.md",
         "09-procedures/procedure-lot1-stockage-sauvegarde.md",
     ]),
     ("10. Maquette Cisco Packet Tracer", [
@@ -140,15 +139,18 @@ PARTS = [
 ]
 
 ANNEXES = [
-    ("Annexe A — Cahier des charges Solaris (texte intégral)", [
+    ("Annexe A : Cahier des charges Solaris (texte intégral)", [
         "02-cahier-des-charges/cahier-des-charges-solaris.md",
     ]),
-    ("Annexe B — Maquette Packet Tracer : topologie, adressage, tests, construction et configuration des postes", [
+    ("Annexe B : Maquette Packet Tracer, topologie, adressage, tests, construction et configuration des postes", [
         "10-packet-tracer/01-topologie-et-cablage.md",
         "10-packet-tracer/02-plan-adressage.md",
         "10-packet-tracer/05-plan-de-test.md",
         "10-packet-tracer/03-guide-construction.md",
         "10-packet-tracer/04-configuration-serveurs-et-postes.md",
+    ]),
+    ("Annexe C : Procédure de configuration du commutateur de cœur", [
+        "09-procedures/configuration-commutateur-coeur-n3.md",
     ]),
 ]
 
@@ -164,7 +166,7 @@ DOSSIER DE MISE EN SITUATION PROFESSIONNELLE
 Évolution et sécurisation du système d'information de Solaris
 :::
 
-**Titre RNCP Ingénieur Systèmes, Réseaux et Cybersécurité — Niveau 7 (EU)**
+**Titre RNCP Ingénieur Systèmes, Réseaux et Cybersécurité, niveau 7 (EU)**
 
 **Institut Européen F2I**
 
@@ -187,6 +189,9 @@ def build():
     chunks.append(pagebreak())
 
     chunks.append(TOC_BLOCK)
+    chunks.append(pagebreak())
+
+    chunks.append(load("00-introduction/introduction.md", shift=0))
     chunks.append(pagebreak())
 
     for title, files in PARTS:

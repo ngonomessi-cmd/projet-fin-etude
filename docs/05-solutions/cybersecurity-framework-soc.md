@@ -10,44 +10,44 @@ MOM-TECH élabore, en collaboration avec le RSSI de Solaris, l'ensemble des docu
 attendus :
 
 - **Politique de Sécurité du Système d'Information (PSSI)**, structurée selon les grands domaines de la
-  norme **ISO 27001** (contrôle d'accès, cryptographie, sécurité physique, continuité, conformité) ;
+  norme ISO 27001 (contrôle d'accès, cryptographie, sécurité physique, continuité, conformité) ;
 - **Procédure de gestion des incidents de sécurité**, alignée sur la pratique ITIL v4 *Incident
   Management* ;
 - **Procédure de révocation des accès** (départ, changement de poste), intégrée au workflow RH-DSI ;
-- **Registre des traitements** (RGPD) et **cartographie des données** sensibles, en cohérence avec la
+- **Registre des traitements** (RGPD) et cartographie des données sensibles, en cohérence avec la
   [GED sécurisée du Lot F](lot-f-audit-securite-ged.md).
 
 ### Plan de gestion de la cyber-crise
 
 Un plan de gestion de crise cyber est formalisé, couvrant :
 
-- la **cellule de crise** (RSSI, DSI, Direction Générale, MOM-TECH, communication) et son mode
+- la cellule de crise (RSSI, DSI, Direction Générale, MOM-TECH, communication) et son mode
   d'activation ;
-- les **scénarios de crise** prioritaires pour Solaris : rançongiciel bloquant la prise en charge des
+- les scénarios de crise prioritaires pour Solaris : rançongiciel bloquant la prise en charge des
   déchets, fuite d'informations sur les matières de la plateforme radioactive, perte des registres de
   traçabilité des déchets dangereux, vol de données de recherche et développement ;
-- la **procédure de notification** réglementaire : CNIL sous 72 h en cas de violation de données
+- la procédure de notification réglementaire : CNIL sous 72 h en cas de violation de données
   personnelles, ANSSI (alerte précoce sous 24 h, notification sous 72 h) au titre de NIS2, autorité de
   sûreté nucléaire pour tout incident touchant la plateforme radioactive ;
-- des **exercices de crise** semestriels (simulation d'incident) pour tester la procédure en conditions
+- des exercices de crise semestriels (simulation d'incident) pour tester la procédure en conditions
   réelles.
 
 ## 2. Mise en place du SOC (Security Operations Center)
 
 ### Architecture du SOC
 
-Le SOC repose sur **Microsoft Sentinel**, SIEM/SOAR cloud natif, alimenté par l'ensemble des sources de
+Le SOC repose sur Microsoft Sentinel, SIEM/SOAR cloud natif, alimenté par l'ensemble des sources de
 journalisation mises en place dans les lots précédents :
 
 ![Architecture du SOC : sources d'événements, Microsoft Sentinel et analystes](../figures/soc.png)
 
-L'exploitation de l'**intelligence artificielle** (analyse comportementale — UEBA) permet de détecter des
+L'exploitation de l'intelligence artificielle (analyse comportementale : UEBA) permet de détecter des
 scénarios propres à Solaris : connexions atypiques à des heures inhabituelles, extractions massives de
 données clients dans SolarisAid, consultation inhabituelle des dossiers de la plateforme radioactive,
-exfiltration de documents depuis la GED
-— un axe différenciant porté par le pôle IA & Data de MOM-TECH.
+exfiltration de documents depuis la GED. Ces règles de détection sont rédigées et ajustées par le pôle
+IA & Data de MOM-TECH.
 
-Sentinel est enrichi par des flux de **renseignement sur les menaces** (*threat intelligence*) : les
+Sentinel est enrichi par des flux de renseignement sur les menaces (*threat intelligence*) : les
 indicateurs de compromission publiés par Microsoft et par le CERT-FR de l'ANSSI (adresses, domaines,
 empreintes de fichiers malveillants) sont importés et rapprochés automatiquement des journaux.
 

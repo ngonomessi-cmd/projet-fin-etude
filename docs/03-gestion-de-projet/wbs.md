@@ -1,4 +1,4 @@
-# WBS — Work Breakdown Structure
+# WBS : Work Breakdown Structure
 
 Le WBS décompose le projet en six phases séquencées, chacune subdivisée par thème (Réseau, Systèmes,
 Cybersécurité) lorsque pertinent.

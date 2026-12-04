@@ -56,7 +56,7 @@ qu'il faut être le plus solide.
 
 | Comp. | Le jury vérifie | Votre réponse |
 |---|---|---|
-| C07 | HA réseau, VLAN, routage inter-VLAN, STP, stack | Cœurs N3 en redondance, VLAN par usage (10 bureautique, 20 métiers sensibles/SolarisAid, 30 serveurs, 40 invités, 50 voix, 99 administration), routage inter-VLAN sur le cœur, Rapid-PVST + PortFast + BPDU Guard (procédure partie 9). **Preuve : maquette, HSRP en 6 s** |
+| C07 | HA réseau, VLAN, routage inter-VLAN, STP, stack | Cœurs N3 en redondance, VLAN par usage (10 bureautique, 20 métiers sensibles/SolarisAid, 30 serveurs, 40 invités, 50 voix, 99 administration), routage inter-VLAN sur le cœur, Rapid-PVST + PortFast + BPDU Guard (procédure en annexe C). **Preuve : maquette, HSRP en 6 s** |
 | C08 | PRA/PCA, cluster de basculement | Cluster vSphere HA/DRS réparti Paris/Lyon, SQL Server Always On pour SolarisAid, Lyon devient site de secours actif |
 | C09 | Risques et monitoring | Registre des risques (probabilité × impact), supervision PRTG/Zabbix avec seuils d'alerte (partie 7, « éléments à surveiller »), dimensionnement des serveurs |
 | C10 | Outil de déploiement, compatibilité | Intune + WSUS (Lot J), anneaux de déploiement avec pilote de 30 utilisateurs (réponse à l'échec de 2018), tests de compatibilité SolarisAid (risque P5), migration en 7 étapes avec retour arrière |

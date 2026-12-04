@@ -1,8 +1,8 @@
 # Démarche ITIL v4
 
 Le [cahier des charges](../02-cahier-des-charges/cahier-des-charges-solaris.md) impose que la démarche
-projet s'appuie sur le référentiel **ITIL v4**. MOM-TECH structure donc le projet autour du **Système de
-Valeur des Services (SVS)** et de sa **chaîne de valeur des services (Service Value Chain)**, plutôt que
+projet s'appuie sur le référentiel ITIL v4. MOM-TECH structure donc le projet autour du Système de
+Valeur des Services (SVS) et de sa chaîne de valeur des services (Service Value Chain), plutôt que
 sur les seuls processus séquentiels historiques d'ITIL v3.
 
 ## Les quatre dimensions ITIL v4 appliquées au projet
@@ -29,12 +29,12 @@ sur les seuls processus séquentiels historiques d'ITIL v3.
 
 - **Gestion des changements (Change Enablement)** : chaque intervention en production (migration
   réseau, bascule SolarisAid) est soumise à une procédure de changement documentée, validée en COPIL,
-  avec un plan de retour arrière — directement lié à l'exigence contractuelle de ne jamais arrêter
+  avec un plan de retour arrière, directement lié à l'exigence contractuelle de ne jamais arrêter
   totalement un service.
 - **Gestion de la sécurité de l'information** : intégrée dès la phase de conception (SOC/SIEM, IAM/MFA,
-  GED sécurisée), conformément au principe *security by design* porté par MOM-TECH.
+  GED sécurisée), selon le principe de sécurité dès la conception appliqué par MOM-TECH.
 - **Gestion de la continuité des services** : formalisation du PRA/PCA avec RPO/RTO définis par service
-  (cf. [Lot G](../05-solutions/lot-g-pra-pca.md)), répondant au constat d'audit **S8/C3**.
+  (cf. [Lot G](../05-solutions/lot-g-pra-pca.md)), répondant au constat d'audit S8/C3.
 - **Gestion des niveaux de service (SLM)** : indicateurs de suivi définis dans la [gestion de projet](README.md#indicateurs-de-suivi-du-projet)
   et futurs SLA du [contrat de maintenance](../08-bilan-financier-recette/).
 - **Amélioration continue** : revue de fin de projet et recommandations de veille technologique

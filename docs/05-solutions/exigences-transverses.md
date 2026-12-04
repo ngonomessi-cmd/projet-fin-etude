@@ -47,6 +47,6 @@ poste et d'horaires dont un membre de l'équipe aurait besoin.
 | Administrateurs | Administration des équipements | Bastion PAM uniquement, via le VPN | Entra PIM : droits accordés à la demande et limités dans le temps |
 
 Le dimensionnement des liens Internet tient compte de ce trafic : un lien principal et un lien de secours
-de deux opérateurs différents par site. Pour la suite, la fonction **SD-WAN** des FortiGate, déjà
+de deux opérateurs différents par site. Pour la suite, la fonction SD-WAN des FortiGate, déjà
 présente dans l'équipement, permettra de répartir le trafic entre les deux liens selon sa criticité
 (SolarisAid et la voix en priorité), sans recourir à un réseau MPLS opérateur plus coûteux.

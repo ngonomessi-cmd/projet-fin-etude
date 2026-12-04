@@ -1,6 +1,6 @@
 # Plan d'adressage
 
-Le plan VLAN et VLSM reprend **exactement** celui du [dossier](../06-architecture/architecture-reseau-cible.md#3-plan-dadressage-vlsm),
+Le plan VLAN et VLSM reprend exactement celui du [dossier](../06-architecture/architecture-reseau-cible.md#3-plan-dadressage-vlsm),
 pour démontrer la cohérence entre la conception et la maquette. Seules les adresses des liaisons
 routeur/pare-feu/WAN (non présentes dans le dossier, propres à la construction Packet Tracer) sont
 ajoutées ici.
@@ -75,7 +75,7 @@ ajoutées ici.
 ## Logique de routage (résumé)
 
 - **RTR-PARIS / RTR-LYON** : route par défaut vers `ISP-RTR` (Internet) + route statique spécifique vers
-  le réseau distant (10.20.0.0/16 ou 10.10.0.0/16) via le **Tunnel0**.
+  le réseau distant (10.20.0.0/16 ou 10.10.0.0/16) via le Tunnel0.
 - **FW-PARIS / FW-LYON** : route par défaut vers le routeur de site (`outside`) ; exemption de NAT
   (Network Address Translation) pour le trafic à destination du site distant (trafic inter-site jamais
   traduit, uniquement le trafic réellement destiné à Internet).

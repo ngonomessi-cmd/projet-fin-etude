@@ -1,4 +1,4 @@
-# PBS — Product Breakdown Structure
+# PBS : Product Breakdown Structure
 
 Le PBS décompose le projet en livrables (produits attendus), indépendamment de l'ordre dans lequel ils
 sont réalisés.

@@ -11,15 +11,14 @@ dispositif de détection et de continuité (pas de SOC, pas de PRA/PCA formalis�
 insuffisante des données sensibles (pas de MFA, pas de GED sécurisée).
 
 MOM-TECH a répondu à chacun de ces constats par une [architecture cible](../06-architecture/) cohérente,
-construite autour de trois piliers technologiques limitant la fragmentation des éditeurs : Cisco/Fortinet
+construite autour de trois familles de technologies qui limitent le nombre d'éditeurs : Cisco/Fortinet
 pour le réseau, VMware/Veeam pour la virtualisation et le PRA/PCA, et un socle Microsoft 365 E5/Entra ID
-pour l'identité, la bureautique et une large part de la cybersécurité — complété par **Microsoft
-Sentinel**, SOC exploitant la détection assistée par intelligence artificielle, cœur de métier de
-MOM-TECH.
+pour l'identité, la bureautique et une large part de la cybersécurité, complété par Microsoft
+Sentinel pour le SOC, avec une détection assistée par intelligence artificielle.
 
 Le [plan de migration](../07-migration/) en sept étapes, construit sur un principe de coexistence
-progressive, a permis d'atteindre l'exigence centrale du cahier des charges : **aucun arrêt total d'un
-service** pendant toute la durée du projet. La [recette](recette.md) confirme la conformité de
+progressive, a permis d'atteindre l'exigence centrale du cahier des charges : aucun arrêt total d'un
+service pendant toute la durée du projet. La [recette](recette.md) confirme la conformité de
 l'ensemble des lots aux exigences du cahier des charges.
 
 ## Résultats au regard des objectifs initiaux
@@ -37,14 +36,14 @@ l'ensemble des lots aux exigences du cahier des charges.
 ## Perspectives
 
 Conformément à l'article 3.1 du cahier des charges, MOM-TECH poursuit dans le cadre du
-[contrat de maintenance](contrat-maintenance.md) une **veille technologique continue** en matière
+[contrat de maintenance](contrat-maintenance.md) une veille technologique continue en matière
 d'infrastructure, d'intelligence artificielle et de cybersécurité, avec deux axes prioritaires identifiés
 pour les prochaines évolutions :
 
-- l'usage de l'**intelligence artificielle** au service des plateformes : prévision des volumes de
+- l'usage de l'intelligence artificielle au service des plateformes : prévision des volumes de
   déchets à prendre en charge en situation de crise et détection d'anomalies dans les registres de
   traçabilité, à partir des données déjà centralisées ;
-- l'évaluation d'une architecture **cloud souverain** pour les données les plus sensibles, à mesure que
+- l'évaluation d'une architecture cloud souverain pour les données les plus sensibles, à mesure que
   l'offre française/européenne se consolide, en cohérence avec les exigences de souveraineté
   numérique propres aux informations de la plateforme radioactive.
 

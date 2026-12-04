@@ -1,4 +1,4 @@
-# Conclusion de l'audit — synthèse et priorisation
+# Conclusion de l'audit : synthèse et priorisation
 
 ## Synthèse consolidée des constats
 
@@ -36,10 +36,10 @@
 
 ## Priorisation
 
-Sur les 29 constats relevés, vingt et un sont classés en criticité **élevée** (6 pour le réseau, 7 pour
+Sur les 29 constats relevés, vingt et un sont classés en criticité élevée (6 pour le réseau, 7 pour
 les systèmes, 8 pour la cybersécurité) et huit en criticité moyenne. Les constats élevés concernent en priorité la résilience du réseau
 inter-sites, la continuité d'activité (PRA/PCA, sauvegarde), la détection des incidents (SOC/SIEM), le
-contrôle des accès (MFA, PAM) et la protection des documents sensibles (GED sécurisée) — autant de
+contrôle des accès (MFA, PAM) et la protection des documents sensibles (GED sécurisée), autant de
 points directement liés aux exigences du cahier des charges : confidentialité extrême des données,
 RGPD et CNIL, sûreté nucléaire, traçabilité des déchets dangereux et NIS2. Viennent ensuite les causes
 des lenteurs et des pertes de fichiers décrites par les utilisateurs (liens sous-dimensionnés, baie

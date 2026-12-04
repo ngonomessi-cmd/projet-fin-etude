@@ -1,19 +1,19 @@
 # Propositions de solutions
 
 Chaque lot du [cahier des charges](../02-cahier-des-charges/cahier-des-charges-solaris.md) est traité
-individuellement, avec un fil conducteur cohérent :
+individuellement, avec les mêmes choix technologiques d'un lot à l'autre :
 
 - **Réseau** : Cisco (cœur/distribution/accès) + Fortinet (pare-feu/IPS), en cohérence avec le parc
   existant et les compétences de l'équipe Réseau & Sécurité.
 - **Virtualisation & stockage** : VMware vSphere + Veeam Backup & Replication, pour un cluster haute
   disponibilité répliqué entre les deux sites (socle du PRA/PCA).
-- **Identité, bureautique & sécurité applicative** : socle **Microsoft 365 E5 / Microsoft Entra ID**
-  (ex-Azure AD) — bureautique, messagerie, IAM/MFA, EDR (Defender for Endpoint), protection des
-  données (Purview DLP) s'appuient sur la **même plateforme**, ce qui simplifie l'administration, réduit
-  le nombre d'éditeurs et permet une intégration native avec le SOC. La **GED sécurisée** est réalisée par
+- **Identité, bureautique & sécurité applicative** : socle Microsoft 365 E5 / Microsoft Entra ID
+  (ex-Azure AD), bureautique, messagerie, IAM/MFA, EDR (Defender for Endpoint), protection des
+  données (Purview DLP) s'appuient sur la même plateforme, ce qui simplifie l'administration, réduit
+  le nombre d'éditeurs et permet une intégration native avec le SOC. La GED sécurisée est réalisée par
   MOM-TECH (ateliers Word/Excel/PowerPoint intégrés) et s'appuie sur Entra ID pour la gouvernance des accès
   privilégiés.
-- **Supervision & SOC** : **Microsoft Sentinel** (SIEM/SOAR avec détection assistée par IA — UEBA), au
+- **Supervision & SOC** : Microsoft Sentinel (SIEM/SOAR avec détection assistée par IA : UEBA), au
   cœur de l'expertise IA de MOM-TECH, complété par PRTG/Zabbix pour la supervision infrastructure et
   GLPI pour la gestion de parc et le ticketing.
 
@@ -49,10 +49,10 @@ traçabilité des déchets dangereux, secret des affaires et NIS2.
 | [5](lots-complementaires.md) | Bases de données | SQL Server 2022 Always On (SolarisAid), Oracle 19c | Synthétique |
 | [6](lots-complementaires.md) | VOIP | Microsoft Teams Phone + SBC, fax dématérialisé | Synthétique (S11) |
 
-> Conformément au cahier des charges (§4.4), **le lot 1 (Stockage et sauvegarde)** est le lot
-> complémentaire approfondi : il répond aux constats d'audit les plus critiques (baie unique, sauvegarde
-> sans copie externalisée) et conditionne directement le PRA/PCA. Sa [procédure de mise en œuvre
-> détaillée](../09-procedures/) est fournie dans la section Procédures.
+Conformément au cahier des charges (§4.4), le lot 1 (Stockage et sauvegarde) est le lot
+complémentaire approfondi : il répond aux constats d'audit les plus critiques (baie unique, sauvegarde
+sans copie externalisée) et conditionne directement le PRA/PCA. Sa [procédure de mise en œuvre
+détaillée](../09-procedures/) est fournie dans la section Procédures.
 
 ## Cybersécurité (hors lots A-J)
 
