@@ -247,12 +247,13 @@ def figures_paysage(d):
         if p.style.name != "Image Caption" or not any(x in p.text for x in PAYSAGE):
             continue
         fig = paras[i - 1]._p
-        prec = fig.getprevious()
-        if prec is None or prec.tag != qn("w:p"):
-            vide = el("w:p")
-            fig.addprevious(vide)
-            prec = vide
-        prec.get_or_add_pPr().append(sect(modele, False))
+        # Le saut de section est porté par un paragraphe vide dédié : posé sur le paragraphe de texte
+        # qui précède, il ferait étirer par Word la dernière ligne de ce paragraphe justifié.
+        vide = el("w:p")
+        fig.addprevious(vide)
+        ppr = vide.get_or_add_pPr()
+        ppr.append(el("w:spacing", **{"w:before": "0", "w:after": "0", "w:line": "20", "w:lineRule": "exact"}))
+        ppr.append(sect(modele, False))
         p._p.get_or_add_pPr().append(sect(modele, True))
         # image agrandie à la largeur utile du paysage (25,7 x 15,5 cm au plus)
         for ext in fig.iter(qn("wp:extent")):
