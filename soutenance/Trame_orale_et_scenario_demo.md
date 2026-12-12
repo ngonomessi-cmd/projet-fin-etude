@@ -23,13 +23,15 @@ Julien Joël NGONO MESSI conduit la présentation (ouverture, enchaînements, cl
 
 | Diapositives | Partie | Présentateur |
 |---|---|---|
-| 1 à 6 | Introduction, acteurs | Julien Joël |
-| 7 à 13 | Cahier des charges, gestion de projet, audit, solutions, architecture et migration | *à répartir avec les trois autres membres* |
+| 1 à 10 | Ouverture, acteurs, cahier des charges, gestion de projet | Julien Joël |
+| 11 | Audit de l'existant | ABAYOMI |
+| 12 et 13 | Solutions, architecture cible et migration | ADJE |
 | 14 et 15 | Maquette Cisco Packet Tracer | **Julien Joël** |
 | 16 à 20 | GED sécurisée (Lot F), preuve de sécurité, démonstration | **Julien Joël** |
-| 21 à 25 | Bilan financier, recette, conclusion | *à répartir* (clôture par Julien Joël) |
+| 21 à 23 | Bilan financier et recette | WAFO |
+| 24 et 25 | Conclusion et clôture | Julien Joël |
 
-Chaque changement de présentateur se fait par une phrase de passage (« La parole est maintenant à … pour … ») ; prévoir deux répétitions complètes.
+Chaque changement de présentateur est annoncé par le modérateur ; les phrases de passage, l'ouverture et la clôture sont dans le document *Textes du modérateur et phrases clés*. Prévoir deux répétitions complètes.
 
 # 3. Trame orale diapositive par diapositive
 

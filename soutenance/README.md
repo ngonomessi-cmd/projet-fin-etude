@@ -6,3 +6,4 @@
 - `Recette_maquette_Packet_Tracer.docx` / `.md` — recette de la maquette Packet Tracer : chaque test expliqué (objectif, commande, résultat réel, interprétation), les 11 anomalies trouvées et corrigées, les limites, le PV, les questions du jury et un glossaire de tous les sigles. Journal brut : `docs/10-packet-tracer/07-journal-de-recette.md`.
 - `Procedure_demo_HSRP.docx` / `.md` — procédure pas à pas pour démontrer la bascule HSRP en 6 secondes dans Packet Tracer : où taper chaque commande, résultats attendus, retour à la normale, dépannage, réponses au jury.
 - `Renommage_Solaris_Packet_Tracer.docx` / `.md` — commandes à taper dans la maquette Packet Tracer pour remplacer KHS Bank par Solaris (bannières, domaine, VLAN 20, noms des postes, SSID).
+- `Textes_moderateur_et_phrases_cles.docx` / `.md` — ouverture et clôture par le modérateur, passages de parole, phrases clés par thème, conduite de la séance de questions.
