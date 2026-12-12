@@ -1,9 +1,9 @@
-# Lot J — Déploiements et mises à jour (OS et applications)
+# Lot J : Déploiements et mises à jour (OS et applications)
 
 ## Constats traités
 
 S6 (absence d'outil centralisé de gestion des correctifs), S10 (compatibilité jamais testée, échec du
-renouvellement de 2018) — cf.
+renouvellement de 2018), cf.
 [audit systèmes](../04-audit-existant/audit-systemes.md).
 
 ## Solution proposée
@@ -23,7 +23,7 @@ renouvellement de 2018) — cf.
 ## Justification
 
 L'intégration Intune/Entra ID (cf. [Lot C](lot-c-office365-entra-id.md)) permet un déploiement conditionné
-à la conformité du poste (chiffrement actif, antivirus à jour) avant tout accès aux ressources sensibles —
+à la conformité du poste (chiffrement actif, antivirus à jour) avant tout accès aux ressources sensibles,
 un principe de sécurité *zero trust* cohérent avec la confidentialité extrême des données de Solaris.
 
 ## Bénéfices attendus

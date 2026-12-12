@@ -7,7 +7,7 @@
 | Raison sociale | Solaris |
 | Secteur | Écologie industrielle : traitement de déchets et solutions vertes pour l'industrie |
 | Création | Janvier 2011 |
-| Siège social | Paris — l'ensemble des services du siège dans un même immeuble |
+| Siège social | Paris : l'ensemble des services du siège dans un même immeuble |
 | Site secondaire | Lyon, qui doit accéder aux ressources du siège |
 | Effectif | ≈ 980 utilisateurs : ≈ 850 au siège, ≈ 130 à Lyon |
 | Budget annuel de maintenance du SI | 12 000 000 € |
@@ -42,7 +42,7 @@ protection des données.
 
 ## Un contexte de données très sensibles
 
-Le cahier des charges impose de tenir compte de la **confidentialité extrême des données** de
+Le cahier des charges impose de tenir compte de la confidentialité extrême des données de
 l'entreprise. Plusieurs régimes s'appliquent simultanément :
 
 - **RGPD et contrôle de la CNIL**, pour les données personnelles des collaborateurs, des clients et des
@@ -60,7 +60,7 @@ l'entreprise. Plusieurs régimes s'appliquent simultanément :
 Consciente depuis 2019 de la vétusté de son système d'information, Solaris n'a pas pu, faute de
 compétences internes, décider des actions nécessaires (cf. [cahier des charges](../02-cahier-des-charges/cahier-des-charges-solaris.md)).
 Le SI repose sur des postes Windows 8 et des Mac aux suites bureautiques hétérogènes, un annuaire
-Active Directory 2016, une messagerie Exchange 2013, l'application métier **SolarisAid** (intranet et
+Active Directory 2016, une messagerie Exchange 2013, l'application métier SolarisAid (intranet et
 CRM) sur SQL Server 2012, deux serveurs Linux et des bases Oracle pour la gestion, une baie de
 stockage unique et des sauvegardes sur bandes conservées au sous-sol du siège. Les deux sites sont
 reliés par un VPN et le réseau, à trois niveaux, est faiblement redondant.

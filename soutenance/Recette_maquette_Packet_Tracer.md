@@ -358,7 +358,7 @@ les 3 secondes). Quand SW2 n'entend plus SW1 pendant 10 secondes (hold time), il
 Les PC n'ont rien à changer : leur passerelle `10.10.0.1` existe toujours, elle a simplement changé
 d'équipement. Coupure observée : environ 6 secondes, sans intervention humaine.
 
-**À dire au jury.** « En audit, une panne du cœur coupait toute l'agence. Aujourd'hui, la même panne coûte six
+**À dire au jury.** « En audit, une panne du cœur coupait tout le siège. Aujourd'hui, la même panne coûte six
 secondes, sans intervention. »
 
 ## PT12 — Redondance du lien vers le pare-feu, puis retour à la normale

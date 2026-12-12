@@ -1,6 +1,6 @@
 # Matrice RACI
 
-**R** = Réalisateur · **A** = Approbateur, seul responsable de la validation (un seul par tâche) · **C** = Consulté ·
+**R** = Réalisateur · A = Approbateur, seul responsable de la validation (un seul par tâche) · C = Consulté ·
 **I** = Informé.
 
 La DSI et le RSSI représentent Solaris ; le chef de projet et les ingénieurs représentent MOM-TECH.

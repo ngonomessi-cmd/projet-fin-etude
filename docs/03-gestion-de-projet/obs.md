@@ -1,4 +1,4 @@
-# OBS — Organizational Breakdown Structure
+# OBS : Organizational Breakdown Structure
 
 L'OBS identifie qui, côté Solaris et côté MOM-TECH, porte la responsabilité de chaque grande famille
 de tâches du WBS.

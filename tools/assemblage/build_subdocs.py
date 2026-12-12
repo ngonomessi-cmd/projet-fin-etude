@@ -16,7 +16,7 @@ COVER_TEMPLATE = """::: {{custom-style="Title"}}
 {subtitle}
 :::
 
-**Titre RNCP Ingénieur Systèmes, Réseaux et Cybersécurité — Niveau 7 (EU)**
+**Titre RNCP Ingénieur Systèmes, Réseaux et Cybersécurité, niveau 7 (EU)**
 
 **Institut Européen F2I**
 
@@ -35,7 +35,7 @@ DOCS = [
     {
         "out": "Presentation_des_societes_Solaris_MOM-TECH.md",
         "title": "PRÉSENTATION DES SOCIÉTÉS",
-        "subtitle": "Client : Solaris — Prestataire : MOM-TECH",
+        "subtitle": "Client : Solaris · Prestataire : MOM-TECH",
         "parts": [
             "01-presentation-societes/client-solaris.md",
             "01-presentation-societes/prestataire-mom-tech.md",
@@ -49,7 +49,7 @@ DOCS = [
             "02-cahier-des-charges/etude-cahier-des-charges.md",
         ],
         "annex": {
-            "title": "Annexe — Cahier des charges Solaris (texte intégral)",
+            "title": "Annexe : Cahier des charges Solaris (texte intégral)",
             "file": "02-cahier-des-charges/cahier-des-charges-solaris.md",
         },
     },

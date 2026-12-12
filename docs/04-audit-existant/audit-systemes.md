@@ -2,7 +2,7 @@
 
 ## 1. Audit serveurs
 
-### 1.1 Salle serveurs — siège de Paris
+### 1.1 Salle serveurs : siège de Paris
 
 | Rôle | Système | Quantité | Constat |
 |---|---|---|---|
@@ -13,20 +13,20 @@
 | Serveur de fax | Windows Server (rack) | 1 serveur | Carte fax et lignes analogiques vieillissantes, usage résiduel |
 | Base applicative **SolarisAid** | SQL Server 2012 | 1 instance | Version en fin de support étendu, faille de sécurité potentielle |
 | Contrôleur de domaine (AD) | Windows Server 2016 | 1 (siège), 1 (Lyon) | Réplication AD fonctionnelle mais aucun test de bascule documenté |
-| Anciens serveurs locaux — Lyon | Windows Server 2008 / 2012 | 3 serveurs | Toujours actifs, rôle inconnu des équipes, non documentés ; l'un d'eux porte le partage « sauvage » de Lyon |
+| Anciens serveurs locaux : Lyon | Windows Server 2008 / 2012 | 3 serveurs | Toujours actifs, rôle inconnu des équipes, non documentés ; l'un d'eux porte le partage « sauvage » de Lyon |
 | Messagerie | Exchange 2013 | 1 serveur | Version obsolète, fin de support Microsoft dépassée |
 
 ### 1.2 Stockage et sauvegarde
 
-- L'ensemble des données est stocké sur **une seule baie de stockage** (SAN), sans réplication vers un
+- L'ensemble des données est stocké sur une seule baie de stockage (SAN), sans réplication vers un
   second équipement : point de défaillance unique critique pour des données soumises à des obligations de
   traçabilité et de conservation (registres de déchets dangereux, dossiers de la plateforme radioactive).
   La baie, saturée, explique une partie des fichiers annoncés verrouillés, impossibles à ouvrir ou disparus.
-- Les sauvegardes sont réalisées par **deux robots de sauvegarde** (bandes), mais les bandes sont
-  **conservées dans les sous-sols du siège** — aucune copie externalisée (« règle 3-2-1 » non respectée).
-- Aucun **RPO/RTO** formalisé n'existe à ce jour ; aucun test de restauration documenté n'a été retrouvé.
+- Les sauvegardes sont réalisées par deux robots de sauvegarde (bandes), mais les bandes sont
+  **conservées dans les sous-sols du siège**, aucune copie externalisée (« règle 3-2-1 » non respectée).
+- Aucun RPO/RTO formalisé n'existe à ce jour ; aucun test de restauration documenté n'a été retrouvé.
 
-### 1.3 Salle serveurs — équipements généraux
+### 1.3 Salle serveurs : équipements généraux
 
 | Équipement | État constaté |
 |---|---|
@@ -44,7 +44,7 @@
 | Partage « sauvage » de Lyon | Monté par l'équipe de Lyon sur un ancien serveur local, hors annuaire, hors sauvegarde et hors supervision |
 | Impression | Serveur Windows unique et application propriétaire pour les impressions en quantité des deux sites ; aucune gestion des files ni des quotas |
 | Fax | Serveur dédié, usage résiduel (quelques établissements de santé et administrations) |
-| Sauvegarde | Cf. §1.2 — absence de copie externalisée et de PRA formalisé |
+| Sauvegarde | Cf. §1.2 : absence de copie externalisée et de PRA formalisé |
 | Déploiement et mises à jour | Pas d'outil centralisé de gestion des correctifs (WSUS/SCCM absent ou non exploité) |
 
 ## 3. Audit postes clients
@@ -54,7 +54,7 @@
 | Système d'exploitation | Windows 8 (fin de support Microsoft dépassée) sur ≈ 850 PC, bureaux et portables, issus de configurations différentes ; Mac pour les équipes de création |
 | Suite bureautique | Hétérogène : Office 2007 sur la plupart des services, Office 2016 (Wintel), Office 2011 (Mac), OpenOffice 3 |
 | Logiciels de création | Adobe CS3 Pro et outils Apple d'édition vidéo, versions anciennes non supportées |
-| Navigateurs | Internet Explorer 7 et 9 — versions obsolètes et non sécurisées |
+| Navigateurs | Internet Explorer 7 et 9 : versions obsolètes et non sécurisées |
 | Ancienneté du matériel | Achats étalés entre 2006 et 2016, sans politique de renouvellement |
 | Compatibilité applicative | Anciens modèles Excel de simulation financière (macros) inutilisables ; en 2018, une trentaine d'utilisateurs n'ont plus pu utiliser leur application métier après un renouvellement de postes : retour aux anciennes machines, nouvelles acquisitions remisées et achetées en pure perte |
 | Antivirus | Présent mais géré poste par poste, sans console centrale ni visibilité SOC |

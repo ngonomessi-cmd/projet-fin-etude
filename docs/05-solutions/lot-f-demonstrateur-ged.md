@@ -1,8 +1,8 @@
-# Lot F (suite) — La GED sécurisée réalisée par MOM-TECH
+# Lot F (suite) : La GED sécurisée réalisée par MOM-TECH
 
 ## 1. Du Lot F à la réalisation
 
-Le Lot F retient une **GED sécurisée dédiée**, réalisée par MOM-TECH avec des outils libres, qui permet de
+Le Lot F retient une GED sécurisée dédiée, réalisée par MOM-TECH avec des outils libres, qui permet de
 **créer, valider, signer et archiver** les documents de Solaris dans un même outil. Ce chapitre présente
 cette réalisation : elle est déployée et utilisable, et les règles de sécurité y sont réellement appliquées
 et testées, et non simplement décrites. Le socle Microsoft 365 E5 du [Lot C](lot-c-office365-entra-id.md)
@@ -22,12 +22,12 @@ DLP, Entra PIM).
 | Traçabilité du courrier physique | C5 | Service du courrier : registres numérotés, numérisation, décharge |
 
 Les fonctions propres à Microsoft 365 (étiquetage automatique par détection de contenu, DLP sur la
-messagerie, Entra PIM) sont **apportées par le socle Microsoft 365 E5** et non par la GED : la classification
+messagerie, Entra PIM) sont apportées par le socle Microsoft 365 E5 et non par la GED : la classification
 est posée par l'agent à la création du document et appliquée par la base.
 
 ## 2. Les ateliers documentaires : Word, Excel et PowerPoint dans la GED
 
-Les agents **créent leurs documents directement dans la plateforme**, sans logiciel installé sur le poste :
+Les agents créent leurs documents directement dans la plateforme, sans logiciel installé sur le poste :
 
 | Atelier | Usage | Contenu |
 |---|---|---|
@@ -37,7 +37,7 @@ Les agents **créent leurs documents directement dans la plateforme**, sans logi
 
 - **Modèles bilingues** (français / anglais) : note de service, compte rendu, rapport, etc., réservés à
   l'organisation ou communs à toutes ; l'administrateur gère la bibliothèque de modèles.
-- **Export** au **format natif** (.docx, .xlsx, .pptx), pour un échange avec l'extérieur, et en **PDF**,
+- **Export** au format natif (.docx, .xlsx, .pptx), pour un échange avec l'extérieur, et en PDF,
   avec l'en-tête de l'organisation.
 - **Chaque document naît classé et tracé** : classification, nature (qui fixe la durée de conservation),
   département, référence unique attribuée par la base (`SOL-2026-000123`), historique dans le journal d'audit.
@@ -45,7 +45,7 @@ Les agents **créent leurs documents directement dans la plateforme**, sans logi
 - **Versions** : une correction d'un document publié ou archivé crée une nouvelle version (v2, v3…).
 - **Recherche plein texte** (titre, référence, description, contenu), limitée à ce que l'agent a le droit de
   lire.
-- Il est aussi possible de **déposer un fichier existant** : il suit le même circuit
+- Il est aussi possible de déposer un fichier existant : il suit le même circuit
   de validation et de classification.
 
 Le document rédigé dans la GED suit ensuite le circuit de validation, la signature du Directeur Général et
@@ -69,7 +69,7 @@ infrastructure maîtrisée par l'organisation est une évolution prévue (voir �
 
 ![Architecture applicative de la GED sécurisée](../figures/ged-architecture.png)
 
-Principe central : **la sécurité est portée par la base de données et non par l'application**. Chaque
+Principe central : la sécurité est portée par la base de données et non par l'application. Chaque
 requête, qu'elle vienne de l'interface ou d'un accès direct à l'API, est filtrée par PostgreSQL selon
 l'identité, le rôle, le département et l'organisation de l'appelant.
 
@@ -78,13 +78,13 @@ l'identité, le rôle, le département et l'organisation de l'appelant.
 *Row Level Security* (RLS) attache à chaque table des règles évaluées par PostgreSQL à chaque lecture ou
 écriture. La règle de lecture d'un document, simplifiée, est la suivante :
 
-- le **propriétaire** lit toujours son document ;
-- l'**administrateur**, le **superviseur** et l'**auditeur** lisent tout document sorti du brouillon ;
-- un document **publié** est lu selon sa classification : *public interne* par toute l'organisation,
+- le propriétaire lit toujours son document ;
+- l'administrateur, le superviseur et l'auditeur lisent tout document sorti du brouillon ;
+- un document publié est lu selon sa classification : *public interne* par toute l'organisation,
   *restreint* par le département concerné, *confidentiel* par le seul validateur du département
   (en plus du propriétaire, de l'administrateur et de l'auditeur) ;
-- un document **en vérification, validé ou rejeté** est lu par le validateur du département ;
-- un **brouillon** reste privé : seuls son auteur et les personnes avec qui il est partagé le voient.
+- un document en vérification, validé ou rejeté est lu par le validateur du département ;
+- un brouillon reste privé : seuls son auteur et les personnes avec qui il est partagé le voient.
 
 **Les six rôles.** Chaque agent a un rôle, attribué par un administrateur ; la base de données en
 déduit ce qu'il peut lire et faire.
@@ -98,8 +98,8 @@ déduit ce qu'il peut lire et faire.
 | Administrateur | Tout ce que fait le superviseur, plus les réglages : comptes et rôles, modèles, archivage, signatures, site public | Lire les brouillons des autres |
 | Auditeur | Consulter tous les documents sortis du brouillon et le journal d'audit | Produire ou modifier quoi que ce soit |
 
-Le rôle **superviseur** a été ajouté pour les personnes qui doivent superviser l'ensemble des
-contenus sans administrer la plateforme : membres de l'équipe projet, jury, direction. Il
+Le rôle superviseur a été ajouté pour les personnes qui doivent superviser l'ensemble des
+contenus sans administrer la plateforme : membres de l'équipe projet, direction, auditeurs externes. Il
 sépare deux responsabilités que l'administrateur cumulait : agir sur les documents de tous les
 départements, et régler la plateforme. Les réglages (rôles et profils, double authentification des
 agents, modèles, actualités, courrier du public, paramètres d'archivage et de messagerie,
@@ -119,7 +119,7 @@ Autres dispositions qui renforcent le modèle :
   base. Une tentative de la fixer ou de la modifier est ignorée.
 
 **Preuve en situation.** La capture ci-dessous a été réalisée sur le site déployé. Un agent connecté avec
-le rôle **Rédacteur** (Joël MESSI, département Conformité) a forcé l'adresse de la page d'administration
+le rôle Rédacteur (Joël MESSI, département Conformité) a forcé l'adresse de la page d'administration
 des utilisateurs. L'accès est refusé. Le refus s'appuie sur trois niveaux de contrôle :
 
 1. **interface** : le menu de l'agent ne propose aucune entrée d'administration ;
@@ -135,11 +135,11 @@ celles de la base ; un agent d'un autre département ou un lecteur reçoit une r
 
 ## 6. Double authentification obligatoire
 
-La GED exige un second facteur **TOTP** (code à 6 chiffres renouvelé toutes les 30 secondes, application
-Google Authenticator). Elle ne repose pas sur l'interface : sur **toutes les tables**, une règle
+La GED exige un second facteur TOTP (code à 6 chiffres renouvelé toutes les 30 secondes, application
+Google Authenticator). Elle ne repose pas sur l'interface : sur toutes les tables, une règle
 RLS *restrictive* (`mfa_obligatoire`) n'autorise l'accès que si le jeton de session porte le niveau
 d'assurance `aal2`, c'est-à-dire après validation du code. Sans cela, un agent authentifié par mot de
-passe seul ne lit et ne modifie rien, **même en appelant directement l'API de la base**.
+passe seul ne lit et ne modifie rien, même en appelant directement l'API de la base.
 
 Cette mesure répond au constat C2 (absence de MFA) et à l'exigence de chaîne d'authentification forte
 pour la messagerie et les données (compétence C16).
@@ -148,20 +148,20 @@ pour la messagerie et les données (compétence C16).
 
 - **Journal d'audit immuable.** Chaque action (dépôt, transition, signature, archivage, courrier…) est
   inscrite dans `audit_log`. Un déclencheur `BEFORE UPDATE OR DELETE` refuse toute modification ou
-  suppression, **y compris avec la clé de service**. L'auditeur consulte le journal sans pouvoir le
+  suppression, y compris avec la clé de service. L'auditeur consulte le journal sans pouvoir le
   modifier.
 - **Archivage scellé.** Un document publié est archivé par le validateur ou l'administrateur, ou
-  automatiquement après *N* mois (12 par défaut). L'empreinte **SHA-256** est calculée et scellée à
-  l'archivage ; le document devient en **lecture seule définitive**, même pour l'administrateur. Une
+  automatiquement après *N* mois (12 par défaut). L'empreinte SHA-256 est calculée et scellée à
+  l'archivage ; le document devient en lecture seule définitive, même pour l'administrateur. Une
   nouvelle version (v2, v3…) est la seule façon de corriger.
 - **Signature du Directeur Général.** Le spécimen de signature et le cachet sont enregistrés une fois et
   protégés. La signature d'un document exige un nouveau code TOTP. Le PDF signé porte un bloc de
-  signature et un **QR code** unique. La page publique `/verifier` permet à toute personne (partenaire,
+  signature et un QR code unique. La page publique `/verifier` permet à toute personne (partenaire,
   régulateur) de contrôler l'authenticité en saisissant le code ou en déposant le fichier, sans compte
   et sans divulguer le contenu. Les qualités de signature, les titulaires et les délégations sont gérés
   par l'administrateur, avec un registre complet.
-- **Fichiers.** Aucun lien public permanent : chaque téléchargement passe par une **URL signée valable
-  5 minutes**. Les pièces jointes de la messagerie passent par une analyse antivirus (type réel du
+- **Fichiers.** Aucun lien public permanent : chaque téléchargement passe par une URL signée valable
+  5 minutes. Les pièces jointes de la messagerie passent par une analyse antivirus (type réel du
   fichier, exécutables cachés, macros, JavaScript dans un PDF), complétée en option par un moteur
   externe.
 - **En-têtes HTTP de sécurité** : `nosniff`, interdiction d'affichage dans le cadre d'un autre site,
@@ -177,19 +177,19 @@ dangereux, contrats signés avec les hôpitaux).
   base), récépissé PDF, numérisation par scanner ou photos de téléphone assemblées en PDF, remise au
   destinataire avec accusé, imputation au département.
 - **Courrier départ** : demande d'expédition depuis un document validé (la lettre signée est jointe),
-  numéro `DEP-…`, bordereau d'envoi, relances, et accusé de réception prouvé par une **décharge**
+  numéro `DEP-…`, bordereau d'envoi, relances, et accusé de réception prouvé par une décharge
   (fichier, date réelle de remise, signataire) ; l'exception sans décharge est réservée au chef du
   courrier et doit être motivée (10 caractères au moins).
-- **Conservation** : catégories et durées de conservation (propositions à valider par la conformité),
-  gel de conservation, propositions de destruction validées par le chef du courrier. **Aucune
-  destruction automatique.**
+- **Conservation** : catégories et durées de conservation paramétrées par organisation,
+  gel de conservation, propositions de destruction validées par le chef du courrier. Aucune
+  destruction automatique.
 - **Protection des plis personnels** : un pli signalé comme personnel n'est ni décrit ni numérisé.
 - Le chef du courrier est désigné par un administrateur ; personne ne peut s'attribuer ce rôle.
 
 ## 9. Une plateforme, plusieurs organisations
 
-Le même code et la même base servent plusieurs organisations (Solaris pour la soutenance, l'Agence de
-Promotion des Investissements du Cameroun pour un second cas d'usage réel). Le cloisonnement est
+Le même code et la même base servent plusieurs organisations (Solaris et l'Agence de Promotion
+des Investissements du Cameroun, second cas d'usage réel). Le cloisonnement est
 **garanti par la base** : chaque ligne porte une colonne `organisation`, posée par un déclencheur à
 partir du profil de l'appelant et jamais par le navigateur ; les règles RLS comparent systématiquement
 cette valeur. Un agent d'une organisation ne voit donc jamais les données d'une autre.
@@ -210,7 +210,7 @@ Les catégories de conservation du courrier sont paramétrées par organisation.
 - compilation de production (`next build`) et typage TypeScript sans erreur ;
 - mise à niveau de sécurité du framework (Next.js 16.4.5) après audit des dépendances.
 
-**Limites assumées :**
+**Limites :**
 - pas de filtrage DLP ni d'étiquettes de sensibilité automatiques dans la GED elle-même : le DLP sur les
   flux sortants est assuré par Microsoft Purview (messagerie, Teams, OneDrive) ; dans la GED, la
   classification est posée par l'agent et appliquée par la base ;
@@ -230,8 +230,8 @@ dans le SIEM.
 
 | Compétence | Apport de la GED |
 |---|---|
-| C11 — Recenser les points de vulnérabilité | Audit de dépendances, correctifs de sécurité du framework, tests de falsification |
-| C12 — Scénarios d'attaque | Tentatives de contournement testées : falsification de références, accès direct à l'API sans second facteur, modification du journal, lecture inter-départements et inter-organisations |
-| C16 — Authentification et protection des comptes | MFA TOTP obligatoire appliquée par la base |
-| C17 — Protection des données au repos et en transit, archivage | HTTPS, URL signées, empreintes SHA-256, archivage en lecture seule, durées de conservation |
-| C18 — Besoins de protection des données | Classification en trois niveaux, cloisonnement par département et par organisation |
+| C11 : Recenser les points de vulnérabilité | Audit de dépendances, correctifs de sécurité du framework, tests de falsification |
+| C12 : Scénarios d'attaque | Tentatives de contournement testées : falsification de références, accès direct à l'API sans second facteur, modification du journal, lecture inter-départements et inter-organisations |
+| C16 : Authentification et protection des comptes | MFA TOTP obligatoire appliquée par la base |
+| C17 : Protection des données au repos et en transit, archivage | HTTPS, URL signées, empreintes SHA-256, archivage en lecture seule, durées de conservation |
+| C18 : Besoins de protection des données | Classification en trois niveaux, cloisonnement par département et par organisation |

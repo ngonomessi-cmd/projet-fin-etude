@@ -1,12 +1,12 @@
-# Gestion de projet — Migration et sécurisation du SI de Solaris
+# Gestion de projet : Migration et sécurisation du SI de Solaris
 
 Cette section formalise la gestion de projet exigée par le [cahier des charges](../02-cahier-des-charges/cahier-des-charges-solaris.md) :
 structuration en deux sous-équipes, instance de pilotage, gestion des risques, indicateurs de suivi,
 démarche ITIL v4.
 
-- [PBS — Product Breakdown Structure](pbs.md)
-- [WBS — Work Breakdown Structure](wbs.md)
-- [OBS — Organizational Breakdown Structure](obs.md)
+- [PBS, Product Breakdown Structure](pbs.md)
+- [WBS, Work Breakdown Structure](wbs.md)
+- [OBS, Organizational Breakdown Structure](obs.md)
 - [Matrice RACI](raci.md)
 - [Gestion des risques projet](gestion-des-risques.md)
 - [Diagramme de Gantt et gestion des ressources humaines](gantt.md)
@@ -14,7 +14,7 @@ démarche ITIL v4.
 
 ## Instance de pilotage
 
-Un **Comité de Pilotage (COPIL)** est institué, réunissant mensuellement :
+Un Comité de Pilotage (COPIL) est institué, réunissant mensuellement :
 
 - côté Solaris : le Directeur des Systèmes d'Information (sponsor), le RSSI, un représentant de la
   Direction QSE ;

@@ -6,7 +6,7 @@ DOSSIER DE MISE EN SITUATION PROFESSIONNELLE
 Évolution et sécurisation du système d'information de Solaris
 :::
 
-**Titre RNCP Ingénieur Systèmes, Réseaux et Cybersécurité — Niveau 7 (EU)**
+**Titre RNCP Ingénieur Systèmes, Réseaux et Cybersécurité, niveau 7 (EU)**
 
 **Institut Européen F2I**
 
@@ -59,6 +59,64 @@ stages of coexistence; it gives back about 28,700 working hours a year, within 1
 <w:p><w:r><w:br w:type="page"/></w:r></w:p>
 ```
 
+# Introduction
+
+Solaris est une entreprise d'écologie industrielle créée en 2011. Elle prend en charge les résidus
+radioactifs de l'industrie nucléaire, les déchets chimiques et les déchets médicaux des hôpitaux, et
+développe des produits pour le tri sélectif. Son siège parisien et son site de Lyon réunissent environ
+980 utilisateurs. Depuis plusieurs années, son système d'information ne suit plus : postes sous
+Windows 8, messagerie et bases de données hors support, données concentrées sur une seule baie de
+stockage, réseau peu redondant. Les utilisateurs subissent des lenteurs, des pertes de fichiers et des
+applications qui cessent de répondre, au point que certains contournent le réseau par la 4G ou par des
+partages FTP. Ces dérives inquiètent d'autant plus que Solaris traite des données très sensibles,
+soumises au RGPD, aux règles de sûreté nucléaire, à la traçabilité des déchets dangereux et à la
+directive européenne NIS2.
+
+Solaris a confié la refonte de l'ensemble de son système d'information à MOM-TECH, cabinet spécialisé
+en cybersécurité, cloud et intelligence artificielle. Notre équipe de quatre ingénieurs, organisée en
+deux sous-équipes, Architecture Système et Réseau & Sécurité, a conduit le projet selon la démarche
+ITIL v4 demandée par le cahier des charges, avec une contrainte forte : une gêne temporaire est
+acceptée, mais aucun service ne doit être arrêté totalement pendant la migration.
+
+Ce dossier suit l'ordre dans lequel le projet a été mené. Il présente d'abord les deux sociétés, puis
+l'analyse du cahier des charges et l'organisation du projet. Il expose ensuite l'audit de l'existant,
+les solutions retenues lot par lot, l'architecture cible et le plan de migration, avant de terminer par
+le bilan financier, la recette et nos conclusions. Deux réalisations concrètes appuient la démarche :
+une maquette réseau construite et testée dans Cisco Packet Tracer, et une plateforme de gestion
+électronique des documents sécurisée, développée par MOM-TECH pour le lot F. La procédure de stockage et de
+sauvegarde figure en partie 9 ; celle du commutateur de cœur et le cahier des charges complet sont en
+annexe.
+
+# Introduction (English version)
+
+Solaris is an industrial ecology company founded in 2011. It handles radioactive residues from the
+nuclear industry, chemical waste and medical waste from hospitals, and develops products for waste
+sorting. Its head office in Paris and its site in Lyon bring together about 980 users. For several years
+its information system has been falling behind: Windows 8 workstations, unsupported mail and database
+servers, all data held on a single storage array and a network with little redundancy. Users face
+slowdowns, lost files and applications that stop responding, and some of them now bypass the network
+through 4G or FTP shares. This is all the more worrying because Solaris handles highly sensitive data,
+subject to the GDPR, to nuclear safety rules, to hazardous waste traceability and to the European NIS2
+directive.
+
+Solaris entrusted the overhaul of its entire information system to MOM-TECH, a consultancy
+specialising in cybersecurity, cloud and artificial intelligence. Our team of four engineers, organised
+in two sub-teams, System Architecture and Network & Security, ran the project following the ITIL v4
+approach required by the specification, under one firm constraint: temporary disruption is accepted,
+but no service may be completely stopped during the migration.
+
+This report follows the order in which the project was carried out. It first presents the two
+companies, then the analysis of the specification and the project organisation. It goes on to the audit
+of the existing system, the solutions chosen for each work package, the target architecture and the
+migration plan, and ends with the financial review, the acceptance tests and our conclusions. Two
+practical achievements support this work: a network model built and tested in Cisco Packet Tracer, and
+a secure document management platform developed by MOM-TECH for work package F. The storage and backup
+procedure is in part 9; the core switch procedure and the full specification are in the appendix.
+
+```{=openxml}
+<w:p><w:r><w:br w:type="page"/></w:r></w:p>
+```
+
 # 1. Présentation des sociétés
 
 ## Présentation de la société cliente : Solaris
@@ -70,7 +128,7 @@ stages of coexistence; it gives back about 28,700 working hours a year, within 1
 | Raison sociale | Solaris |
 | Secteur | Écologie industrielle : traitement de déchets et solutions vertes pour l'industrie |
 | Création | Janvier 2011 |
-| Siège social | Paris — l'ensemble des services du siège dans un même immeuble |
+| Siège social | Paris : l'ensemble des services du siège dans un même immeuble |
 | Site secondaire | Lyon, qui doit accéder aux ressources du siège |
 | Effectif | ≈ 980 utilisateurs : ≈ 850 au siège, ≈ 130 à Lyon |
 | Budget annuel de maintenance du SI | 12 000 000 € |
@@ -105,7 +163,7 @@ protection des données.
 
 ### Un contexte de données très sensibles
 
-Le cahier des charges impose de tenir compte de la **confidentialité extrême des données** de
+Le cahier des charges impose de tenir compte de la confidentialité extrême des données de
 l'entreprise. Plusieurs régimes s'appliquent simultanément :
 
 - **RGPD et contrôle de la CNIL**, pour les données personnelles des collaborateurs, des clients et des
@@ -123,7 +181,7 @@ l'entreprise. Plusieurs régimes s'appliquent simultanément :
 Consciente depuis 2019 de la vétusté de son système d'information, Solaris n'a pas pu, faute de
 compétences internes, décider des actions nécessaires (cf. cahier des charges).
 Le SI repose sur des postes Windows 8 et des Mac aux suites bureautiques hétérogènes, un annuaire
-Active Directory 2016, une messagerie Exchange 2013, l'application métier **SolarisAid** (intranet et
+Active Directory 2016, une messagerie Exchange 2013, l'application métier SolarisAid (intranet et
 CRM) sur SQL Server 2012, deux serveurs Linux et des bases Oracle pour la gestion, une baie de
 stockage unique et des sauvegardes sur bandes conservées au sous-sol du siège. Les deux sites sont
 reliés par un VPN et le réseau, à trois niveaux, est faiblement redondant.
@@ -157,7 +215,7 @@ reliés par un VPN et le réseau, à trois niveaux, est faiblement redondant.
 MOM-TECH accompagne des organisations à fort enjeu de conformité (industrie, énergie, santé, secteur
 public) dans la modernisation de leur système d'information, avec une conviction : la sécurité et
 l'intelligence artificielle ne sont pas des couches ajoutées après coup, mais des éléments qui doivent
-structurer l'architecture dès la conception — un principe qui rejoint directement les attentes exprimées
+structurer l'architecture dès la conception, un principe qui rejoint directement les attentes exprimées
 par Solaris dans son cahier des charges, qui insiste sur la confidentialité extrême de ses données.
 
 L'offre de MOM-TECH s'organise autour de trois pôles complémentaires :
@@ -170,10 +228,9 @@ L'offre de MOM-TECH s'organise autour de trois pôles complémentaires :
   sécurité (couplée au SOC), automatisation de la supervision.
 
 Cette organisation en trois pôles permet à MOM-TECH de répondre à l'exigence du cahier des charges de
-Solaris de structurer l'équipe projet en deux sous-équipes (**Architecture Système** et **Réseau &
-Sécurité**), tout en apportant une valeur ajoutée différenciante sur l'IA appliquée à la détection d'incidents
-et à la protection des données — un axe stratégique pour une entreprise qui traite des informations
-nucléaires, chimiques et médicales.
+Solaris de structurer l'équipe projet en deux sous-équipes (Architecture Système et Réseau &
+Sécurité). Le pôle IA & Data apporte en plus la détection d'incidents assistée par l'intelligence
+artificielle, utile pour une entreprise qui traite des informations nucléaires, chimiques et médicales.
 
 ### Organisation de l'équipe projet
 
@@ -192,21 +249,21 @@ l'ensemble des lots principaux et complémentaires.)*
 
 ### Méthodologie
 
-MOM-TECH s'appuie sur le référentiel **ITIL v4** pour l'ensemble de sa démarche projet (gestion des
+MOM-TECH s'appuie sur le référentiel ITIL v4 pour l'ensemble de sa démarche projet (gestion des
 niveaux de service, gestion des incidents et des changements), conformément à l'exigence du cahier des
-charges de Solaris, ainsi que sur les recommandations de l'**ANSSI** pour la sécurisation des
-infrastructures et sur les bonnes pratiques **ISO 27001 / ISO 9001** pour la qualité et la sécurité de
+charges de Solaris, ainsi que sur les recommandations de l'ANSSI pour la sécurisation des
+infrastructures et sur les bonnes pratiques ISO 27001 / ISO 9001 pour la qualité et la sécurité de
 l'information.
 
 ### Pourquoi MOM-TECH pour Solaris
 
-1. Une double compétence rare — infrastructure/réseau **et** cybersécurité/IA — directement alignée
+1. Une double compétence rare, infrastructure/réseau et cybersécurité/IA, directement alignée
    avec les enjeux d'une entreprise industrielle qui manipule des données très sensibles et doit rester
    disponible pour ses clients, y compris en situation de crise.
 2. Une méthodologie de gestion de projet formalisée (ITIL v4, RACI, gestion des risques) répondant point
    par point au formalisme exigé par le cahier des charges.
 3. Une approche de la sécurité « by design », intégrée dès la phase d'architecture plutôt qu'ajoutée en fin
-   de projet — illustrée notamment par la proposition de GED sécurisée du lot cybersécurité.
+   de projet, illustrée notamment par la proposition de GED sécurisée du lot cybersécurité.
 
 ```{=openxml}
 <w:p><w:r><w:br w:type="page"/></w:r></w:p>
@@ -216,9 +273,9 @@ l'information.
 
 ## Étude du cahier des charges et évaluation du besoin
 
-> Analyse du cahier des charges Solaris par MOM-TECH, préalable à
-> toute proposition de solution. Cette étude structure les besoins exprimés par domaine, formalise les
-> contraintes à respecter et fixe la méthode d'audit qui sera mise en œuvre (cf. audit de l'existant).
+Analyse du cahier des charges Solaris par MOM-TECH, préalable à
+toute proposition de solution. Cette étude structure les besoins exprimés par domaine, formalise les
+contraintes à respecter et fixe la méthode d'audit qui sera mise en œuvre (cf. audit de l'existant).
 
 ### 1. Synthèse des objectifs du projet
 
@@ -267,7 +324,7 @@ l'audit devra confirmer.
 - Inventorier, documenter puis rationaliser les serveurs (une dizaine de serveurs rack, anciens serveurs
   de Lyon, serveur d'impression, serveur de fax).
 - Unifier le déploiement des postes PC et Mac, en tenant compte des outils Apple et Adobe de création.
-- Garantir la continuité de **SolarisAid** (intranet et CRM) et des applications de gestion sur Oracle
+- Garantir la continuité de SolarisAid (intranet et CRM) et des applications de gestion sur Oracle
   (gestion des clients, finance, demandes, plannings, paye).
 
 #### 3.3 Besoins en cybersécurité
@@ -277,7 +334,7 @@ l'audit devra confirmer.
 - Gérer les identités et les accès avec une authentification forte.
 - Détecter et traiter les incidents : SOC, SIEM, antivirus centralisé, prévention d'intrusion.
 - Formaliser la politique de sécurité, le plan de gestion de crise cyber et le PRA/PCA.
-- Réaliser un **audit de sécurité après la mise en place de l'infrastructure** (exigence du cahier des
+- Réaliser un audit de sécurité après la mise en place de l'infrastructure (exigence du cahier des
   charges).
 
 ### 4. Contraintes identifiées
@@ -304,15 +361,15 @@ parallèle par les deux sous-équipes projet :
 3. **Audit cybersécurité** (transverse) : politiques de sécurité, accès, exposition, conformité, selon le
    chapitre 5 du cahier des charges.
 
-Chaque volet suit la même méthode en quatre étapes : **inventaire exhaustif** → **entretiens avec les
-parties prenantes** (DSI, direction QSE, responsables de plateforme, utilisateurs représentatifs des
-deux sites) → **analyse des écarts** par rapport aux exigences du cahier des charges → **restitution
-structurée** (constats, risques, recommandations).
+Chaque volet suit la même méthode en quatre étapes : inventaire exhaustif → entretiens avec les
+parties prenantes (DSI, direction QSE, responsables de plateforme, utilisateurs représentatifs des
+deux sites) → analyse des écarts par rapport aux exigences du cahier des charges → restitution
+structurée (constats, risques, recommandations).
 
 ### 6. Résultats attendus, délais et évaluation
 
 - **Résultats attendus** : diagnostic global, architecture cible justifiée, plan de migration sans arrêt
-  total de service, description des coûts, des délais et des **gains de performance** (productivité,
+  total de service, description des coûts, des délais et des gains de performance (productivité,
   délais réduits ou dysfonctionnements supprimés, conformément au §3.1 du cahier des charges).
 - **Délais** : planning détaillé dans le diagramme de Gantt (cf. gestion de projet).
 - **Évaluation** : recette contractuelle lot par lot (cf. Recette),
@@ -324,15 +381,15 @@ structurée** (constats, risques, recommandations).
 
 # 3. Gestion de projet
 
-## Gestion de projet — Migration et sécurisation du SI de Solaris
+## Gestion de projet : Migration et sécurisation du SI de Solaris
 
 Cette section formalise la gestion de projet exigée par le cahier des charges :
 structuration en deux sous-équipes, instance de pilotage, gestion des risques, indicateurs de suivi,
 démarche ITIL v4.
 
-- PBS — Product Breakdown Structure
-- WBS — Work Breakdown Structure
-- OBS — Organizational Breakdown Structure
+- PBS, Product Breakdown Structure
+- WBS, Work Breakdown Structure
+- OBS, Organizational Breakdown Structure
 - Matrice RACI
 - Gestion des risques projet
 - Diagramme de Gantt et gestion des ressources humaines
@@ -340,7 +397,7 @@ démarche ITIL v4.
 
 ### Instance de pilotage
 
-Un **Comité de Pilotage (COPIL)** est institué, réunissant mensuellement :
+Un Comité de Pilotage (COPIL) est institué, réunissant mensuellement :
 
 - côté Solaris : le Directeur des Systèmes d'Information (sponsor), le RSSI, un représentant de la
   Direction QSE ;
@@ -369,7 +426,7 @@ utilisateurs pilotes.
 | Respect du budget | Écart ≤ 5 % du budget alloué au projet | Mensuel |
 | Incidents de sécurité pendant le déploiement | 0 incident majeur | Continu |
 
-## PBS — Product Breakdown Structure
+## PBS : Product Breakdown Structure
 
 Le PBS décompose le projet en livrables (produits attendus), indépendamment de l'ordre dans lequel ils
 sont réalisés.
@@ -388,14 +445,14 @@ sont réalisés.
 | Dossiers de recette & PV de livraison | Cahier de tests, PV de recette, PV de mise en production |
 | Bilan financier & contrat de maintenance | Devis détaillé, facturation, contrat de maintenance signé |
 
-## WBS — Work Breakdown Structure
+## WBS : Work Breakdown Structure
 
 Le WBS décompose le projet en six phases séquencées, chacune subdivisée par thème (Réseau, Systèmes,
 Cybersécurité) lorsque pertinent.
 
 ![WBS : décomposition du projet en lots de travaux](docs/figures/wbs.png)
 
-## OBS — Organizational Breakdown Structure
+## OBS : Organizational Breakdown Structure
 
 L'OBS identifie qui, côté Solaris et côté MOM-TECH, porte la responsabilité de chaque grande famille
 de tâches du WBS.
@@ -417,7 +474,7 @@ de tâches du WBS.
 
 ## Matrice RACI
 
-**R** = Réalisateur · **A** = Approbateur, seul responsable de la validation (un seul par tâche) · **C** = Consulté ·
+**R** = Réalisateur · A = Approbateur, seul responsable de la validation (un seul par tâche) · C = Consulté ·
 **I** = Informé.
 
 La DSI et le RSSI représentent Solaris ; le chef de projet et les ingénieurs représentent MOM-TECH.
@@ -463,9 +520,9 @@ La DSI et le RSSI représentent Solaris ; le chef de projet et les ingénieurs r
 
 ## Gestion des risques projet
 
-> À ne pas confondre avec les constats de l'audit de l'existant,
-> qui portent sur l'état du SI de Solaris. Cette section couvre les **risques liés à la conduite du
-> projet** lui-même (délais, ressources, budget, conduite du changement, réglementation).
+À ne pas confondre avec les constats de l'audit de l'existant,
+qui portent sur l'état du SI de Solaris. Cette section couvre les risques liés à la conduite du
+projet lui-même (délais, ressources, budget, conduite du changement, réglementation).
 
 ### Échelle d'évaluation
 
@@ -500,17 +557,17 @@ Criticité = Impact × Probabilité (sur 25).
 
 ### Priorisation
 
-Trois risques dépassent le seuil de criticité 12 avant mitigation (**P4**, **P5**, **P1**) et concentrent
-l'attention du COPIL en début de projet. Le risque **P5** (incompatibilité de SolarisAid), le plus critique du
+Trois risques dépassent le seuil de criticité 12 avant mitigation (P4, P5, P1) et concentrent
+l'attention du COPIL en début de projet. Le risque P5 (incompatibilité de SolarisAid), le plus critique du
 registre, justifie la mise en place systématique d'un environnement de test isolé avant toute migration en
-production — cohérent avec les étapes de pré-migration détaillées
+production, cohérent avec les étapes de pré-migration détaillées
 plus loin dans le dossier.
 
 ## Diagramme de Gantt et gestion des ressources humaines
 
 ### Planning macro
 
-Le projet est planifié sur **26 semaines** (≈ 6 mois), du **5 janvier 2026** au **26 juin 2026**, réparties en
+Le projet est planifié sur 26 semaines (≈ 6 mois), du 5 janvier 2026 au 26 juin 2026, réparties en
 six phases séquencées avec chevauchement limité entre la fin de l'audit et le début de la conception.
 
 | Phase | Durée | Début | Fin |
@@ -569,14 +626,14 @@ Le déploiement (phase 5, 45 jours) concentre la charge la plus forte et le plus
 parallèle : les quatre ressources y sont mobilisées simultanément, avec un chevauchement volontaire
 entre le déploiement réseau/systèmes (dès le 30/03) et le déploiement cybersécurité (à partir du 20/04),
 ce dernier nécessitant que l'infrastructure cible soit en place. Cette charge concentrée constitue un point
-de vigilance identifié dans le registre des risques (risque **P2** — indisponibilité
+de vigilance identifié dans le registre des risques (risque P2, indisponibilité
 d'un membre clé de l'équipe).
 
 ## Démarche ITIL v4
 
 Le cahier des charges impose que la démarche
-projet s'appuie sur le référentiel **ITIL v4**. MOM-TECH structure donc le projet autour du **Système de
-Valeur des Services (SVS)** et de sa **chaîne de valeur des services (Service Value Chain)**, plutôt que
+projet s'appuie sur le référentiel ITIL v4. MOM-TECH structure donc le projet autour du Système de
+Valeur des Services (SVS) et de sa chaîne de valeur des services (Service Value Chain), plutôt que
 sur les seuls processus séquentiels historiques d'ITIL v3.
 
 ### Les quatre dimensions ITIL v4 appliquées au projet
@@ -603,12 +660,12 @@ sur les seuls processus séquentiels historiques d'ITIL v3.
 
 - **Gestion des changements (Change Enablement)** : chaque intervention en production (migration
   réseau, bascule SolarisAid) est soumise à une procédure de changement documentée, validée en COPIL,
-  avec un plan de retour arrière — directement lié à l'exigence contractuelle de ne jamais arrêter
+  avec un plan de retour arrière, directement lié à l'exigence contractuelle de ne jamais arrêter
   totalement un service.
 - **Gestion de la sécurité de l'information** : intégrée dès la phase de conception (SOC/SIEM, IAM/MFA,
-  GED sécurisée), conformément au principe *security by design* porté par MOM-TECH.
+  GED sécurisée), selon le principe de sécurité dès la conception appliqué par MOM-TECH.
 - **Gestion de la continuité des services** : formalisation du PRA/PCA avec RPO/RTO définis par service
-  (cf. Lot G), répondant au constat d'audit **S8/C3**.
+  (cf. Lot G), répondant au constat d'audit S8/C3.
 - **Gestion des niveaux de service (SLM)** : indicateurs de suivi définis dans la gestion de projet
   et futurs SLA du contrat de maintenance.
 - **Amélioration continue** : revue de fin de projet et recommandations de veille technologique
@@ -635,7 +692,7 @@ sur les seuls processus séquentiels historiques d'ITIL v3.
 
 # 4. Audit de l'existant
 
-## Audit de l'existant — Solaris
+## Audit de l'existant : Solaris
 
 Cette section détaille l'audit mené par MOM-TECH conformément à la méthode décrite dans
 l'étude du cahier des charges : inventaire
@@ -647,14 +704,14 @@ les deux sites de Solaris :
 - Audit réseau
 - Audit systèmes
 - Audit cybersécurité
-- Conclusion de l'audit — synthèse des constats et matrice de criticité, base des
+- Conclusion de l'audit : synthèse des constats et matrice de criticité, base des
   propositions de solutions
 
 ### Périmètre et méthode de réalisation
 
 | Site | Rôle | Population | Éléments audités |
 |---|---|---|---|
-| Paris (siège) | Direction, DSI, fonctions support, équipes des quatre plateformes, salle serveurs principale — un seul immeuble | ≈ 850 utilisateurs | Réseau cœur, serveurs, sécurité, postes PC et Mac, impression |
+| Paris (siège) | Direction, DSI, fonctions support, équipes des quatre plateformes, salle serveurs principale : un seul immeuble | ≈ 850 utilisateurs | Réseau cœur, serveurs, sécurité, postes PC et Mac, impression |
 | Lyon (site secondaire) | Équipes opérationnelles et commerciales régionales | ≈ 130 utilisateurs | Réseau local, anciens serveurs locaux, partage « sauvage », liaison au siège |
 
 L'audit a été mené par les deux sous-équipes projet, en s'appuyant sur : la documentation existante
@@ -663,7 +720,7 @@ d'équipements), des entretiens avec le Responsable Infrastructure & Réseau, le
 responsables des quatre plateformes et un panel d'utilisateurs représentatif de chaque service, dont la
 direction financière (modèles Excel de simulation) et les équipes de création (postes Mac).
 
-Les entretiens sont complétés par un **questionnaire en ligne** adressé à l'ensemble des collaborateurs :
+Les entretiens sont complétés par un questionnaire en ligne adressé à l'ensemble des collaborateurs :
 lenteurs ressenties et moments de la journée concernés, applications utilisées, besoins de mobilité et de
 travail à distance, difficultés d'accessibilité éventuelles. Ses résultats ont servi à définir les profils
 d'usage du Lot B et les besoins d'accès distants.
@@ -673,7 +730,7 @@ d'usage du Lot B et les besoins d'accès distants.
 ### 1. Architecture réseau actuelle
 
 L'infrastructure réseau de Solaris repose sur une architecture à trois niveaux (cœur, distribution,
-accès), présente uniquement au siège de Paris et **faiblement redondante** ; le site de Lyon ne dispose
+accès), présente uniquement au siège de Paris et faiblement redondante ; le site de Lyon ne dispose
 que d'un niveau d'accès raccordé au siège par un lien VPN unique. Le réseau local est un Ethernet mixte :
 **liens de terminaison en 100BaseTX** (100 Mbit/s vers les postes) et dorsale en 1000BaseTX.
 
@@ -684,8 +741,8 @@ que d'un niveau d'accès raccordé au siège par un lien VPN unique. Le réseau 
 La segmentation est quasi inexistante : quelques VLAN ont été créés au fil du temps (postes utilisateurs,
 serveurs, invités) sans plan d'adressage documenté ni cohérence entre les deux sites. Aucune DMZ
 formalisée n'isole les services exposés (portail intranet/extranet) du réseau interne. Les flux de
-l'application métier **SolarisAid** (intranet et CRM) et ceux des quatre plateformes, dont la plateforme
-radioactive, transitent sur le même réseau que la bureautique et les invités, sans cloisonnement dédié —
+l'application métier SolarisAid (intranet et CRM) et ceux des quatre plateformes, dont la plateforme
+radioactive, transitent sur le même réseau que la bureautique et les invités, sans cloisonnement dédié,
 un écart majeur au regard de la confidentialité extrême exigée par le cahier des charges.
 
 ### 3. Inventaire des équipements réseau
@@ -694,24 +751,24 @@ un écart majeur au regard de la confidentialité extrême exigée par le cahier
 |---|---|---|---|---|---|
 | Switch cœur (N3) | Souhait de remplacement | Cisco | Catalyst 3560-X | 1 (siège uniquement) | Expirée |
 | Switch distribution | Utilisable | Cisco | Catalyst 2960-X | 6 (siège) | Expire bientôt |
-| Switch accès — siège | Souhait de remplacement | Cisco | Catalyst 2960 (48 ports 100BaseTX) | 22 | Expirée |
-| Switch accès — Lyon | Souhait de remplacement | Cisco | Catalyst 2960 (48 ports 100BaseTX) | 4 | Expirée |
+| Switch accès : siège | Souhait de remplacement | Cisco | Catalyst 2960 (48 ports 100BaseTX) | 22 | Expirée |
+| Switch accès : Lyon | Souhait de remplacement | Cisco | Catalyst 2960 (48 ports 100BaseTX) | 4 | Expirée |
 | Routeurs | Souhait de remplacement | Cisco | ISR 2911 | 2 (1 par site) | Expirée |
 | Pare-feu | Souhait de remplacement | Fortinet | FortiGate 100E | 1 (siège uniquement) | Expirée |
 | Points d'accès Wi-Fi | Performant | Cisco | Aironet 2802 | 22 (18 siège / 4 Lyon) | Active |
 | Câblage | Souhait de remplacement | — | Catégorie 5e | — | N/A |
-| Ligne Internet — siège | Utilisable, sans secours | Orange Business | Fibre 1 Gbps symétrique | 1 lien | N/A |
-| Ligne Internet — Lyon | Utilisable, sans secours | Orange Business | Fibre 200 Mbps symétrique | 1 lien | N/A |
+| Ligne Internet : siège | Utilisable, sans secours | Orange Business | Fibre 1 Gbps symétrique | 1 lien | N/A |
+| Ligne Internet : Lyon | Utilisable, sans secours | Orange Business | Fibre 200 Mbps symétrique | 1 lien | N/A |
 | Lien VPN inter-sites | Utilisable, non redondant | — | IPsec site-to-site | 1 tunnel | N/A |
 
-*Légende : État de la garantie — Expirée / Expire bientôt / Active.*
+*Légende : État de la garantie, Expirée / Expire bientôt / Active.*
 
 ### 4. Les liens VPN
 
 Le lien VPN IPsec entre le siège et Lyon est l'unique voie d'accès du site secondaire à l'annuaire Active
-Directory, à la messagerie, au serveur de fichiers et à l'application **SolarisAid**. Aucune redondance
+Directory, à la messagerie, au serveur de fichiers et à l'application SolarisAid. Aucune redondance
 n'est en place (pas de second tunnel, pas de FAI de secours) : une rupture de ce lien isole intégralement
-le site de Lyon, y compris pour le suivi des demandes de prise en charge des clients — alors que le
+le site de Lyon, y compris pour le suivi des demandes de prise en charge des clients, alors que le
 cahier des charges interdit l'arrêt total d'un service.
 
 ### 5. Mesures de charge et usages observés
@@ -726,7 +783,7 @@ charges :
   graphique et vidéo, rapports techniques des plateformes) ;
 - **partage « sauvage »** monté depuis Lyon sur un ancien serveur local, hors annuaire et hors sauvegarde ;
 - **connexions en 4G** depuis des smartphones utilisés en partage de connexion, et dépôts de fichiers sur
-  des **partages FTP** temporaires prévus pour les liens de secours : ces flux échappent au pare-feu, au
+  des partages FTP temporaires prévus pour les liens de secours : ces flux échappent au pare-feu, au
   filtrage et aux sauvegardes.
 
 ### 6. Constats de l'audit réseau
@@ -743,13 +800,13 @@ charges :
 | R8 | Liens de terminaison en 100BaseTX et VPN saturé aux heures de pointe | Lenteurs générales, applications qui ne répondent plus, contournements en 4G | Élevée |
 
 Ces constats alimentent directement la conclusion de l'audit et la proposition de
-solutions du lot A — Architecture réseau.
+solutions du lot A, Architecture réseau.
 
 ## Audit systèmes
 
 ### 1. Audit serveurs
 
-#### 1.1 Salle serveurs — siège de Paris
+#### 1.1 Salle serveurs : siège de Paris
 
 | Rôle | Système | Quantité | Constat |
 |---|---|---|---|
@@ -760,20 +817,20 @@ solutions du lot A — Architecture réseau.
 | Serveur de fax | Windows Server (rack) | 1 serveur | Carte fax et lignes analogiques vieillissantes, usage résiduel |
 | Base applicative **SolarisAid** | SQL Server 2012 | 1 instance | Version en fin de support étendu, faille de sécurité potentielle |
 | Contrôleur de domaine (AD) | Windows Server 2016 | 1 (siège), 1 (Lyon) | Réplication AD fonctionnelle mais aucun test de bascule documenté |
-| Anciens serveurs locaux — Lyon | Windows Server 2008 / 2012 | 3 serveurs | Toujours actifs, rôle inconnu des équipes, non documentés ; l'un d'eux porte le partage « sauvage » de Lyon |
+| Anciens serveurs locaux : Lyon | Windows Server 2008 / 2012 | 3 serveurs | Toujours actifs, rôle inconnu des équipes, non documentés ; l'un d'eux porte le partage « sauvage » de Lyon |
 | Messagerie | Exchange 2013 | 1 serveur | Version obsolète, fin de support Microsoft dépassée |
 
 #### 1.2 Stockage et sauvegarde
 
-- L'ensemble des données est stocké sur **une seule baie de stockage** (SAN), sans réplication vers un
+- L'ensemble des données est stocké sur une seule baie de stockage (SAN), sans réplication vers un
   second équipement : point de défaillance unique critique pour des données soumises à des obligations de
   traçabilité et de conservation (registres de déchets dangereux, dossiers de la plateforme radioactive).
   La baie, saturée, explique une partie des fichiers annoncés verrouillés, impossibles à ouvrir ou disparus.
-- Les sauvegardes sont réalisées par **deux robots de sauvegarde** (bandes), mais les bandes sont
-  **conservées dans les sous-sols du siège** — aucune copie externalisée (« règle 3-2-1 » non respectée).
-- Aucun **RPO/RTO** formalisé n'existe à ce jour ; aucun test de restauration documenté n'a été retrouvé.
+- Les sauvegardes sont réalisées par deux robots de sauvegarde (bandes), mais les bandes sont
+  **conservées dans les sous-sols du siège**, aucune copie externalisée (« règle 3-2-1 » non respectée).
+- Aucun RPO/RTO formalisé n'existe à ce jour ; aucun test de restauration documenté n'a été retrouvé.
 
-#### 1.3 Salle serveurs — équipements généraux
+#### 1.3 Salle serveurs : équipements généraux
 
 | Équipement | État constaté |
 |---|---|
@@ -791,7 +848,7 @@ solutions du lot A — Architecture réseau.
 | Partage « sauvage » de Lyon | Monté par l'équipe de Lyon sur un ancien serveur local, hors annuaire, hors sauvegarde et hors supervision |
 | Impression | Serveur Windows unique et application propriétaire pour les impressions en quantité des deux sites ; aucune gestion des files ni des quotas |
 | Fax | Serveur dédié, usage résiduel (quelques établissements de santé et administrations) |
-| Sauvegarde | Cf. §1.2 — absence de copie externalisée et de PRA formalisé |
+| Sauvegarde | Cf. §1.2 : absence de copie externalisée et de PRA formalisé |
 | Déploiement et mises à jour | Pas d'outil centralisé de gestion des correctifs (WSUS/SCCM absent ou non exploité) |
 
 ### 3. Audit postes clients
@@ -801,7 +858,7 @@ solutions du lot A — Architecture réseau.
 | Système d'exploitation | Windows 8 (fin de support Microsoft dépassée) sur ≈ 850 PC, bureaux et portables, issus de configurations différentes ; Mac pour les équipes de création |
 | Suite bureautique | Hétérogène : Office 2007 sur la plupart des services, Office 2016 (Wintel), Office 2011 (Mac), OpenOffice 3 |
 | Logiciels de création | Adobe CS3 Pro et outils Apple d'édition vidéo, versions anciennes non supportées |
-| Navigateurs | Internet Explorer 7 et 9 — versions obsolètes et non sécurisées |
+| Navigateurs | Internet Explorer 7 et 9 : versions obsolètes et non sécurisées |
 | Ancienneté du matériel | Achats étalés entre 2006 et 2016, sans politique de renouvellement |
 | Compatibilité applicative | Anciens modèles Excel de simulation financière (macros) inutilisables ; en 2018, une trentaine d'utilisateurs n'ont plus pu utiliser leur application métier après un renouvellement de postes : retour aux anciennes machines, nouvelles acquisitions remisées et achetées en pure perte |
 | Antivirus | Présent mais géré poste par poste, sans console centrale ni visibilité SOC |
@@ -833,14 +890,14 @@ Lot G (PRA/PCA).
 
 ### 1. Contexte de l'audit
 
-Le traitement des déchets est une activité sensible : la directive européenne **NIS2** range la gestion
+Le traitement des déchets est une activité sensible : la directive européenne NIS2 range la gestion
 des déchets parmi les secteurs dont la cybersécurité doit être renforcée, et la plateforme radioactive
 manipule des informations dont la diffusion intéresse la sûreté et la sécurité nucléaires. Les menaces
 principales sont le rançongiciel (arrêt de la prise en charge des déchets, perte des registres de
 traçabilité), l'espionnage industriel (recherche et développement du tri sélectif, contrats clients) et
 l'hameçonnage ciblé (*spear phishing*). L'audit cybersécurité évalue le niveau de maturité de Solaris
 au regard de ces menaces et des exigences applicables (RGPD et CNIL, sûreté nucléaire, traçabilité des
-déchets dangereux, secret des affaires, NIS2), en s'appuyant sur les recommandations de l'**ANSSI**.
+déchets dangereux, secret des affaires, NIS2), en s'appuyant sur les recommandations de l'ANSSI.
 
 ### 2. Audit organisationnel et physique
 
@@ -877,9 +934,9 @@ largement sur des habitudes non documentées.
 | Partages non maîtrisés | Partages FTP temporaires réservés aux liens de secours, utilisés pour échanger des fichiers ; partage « sauvage » de Lyon ; fichiers conservés localement sur les smartphones et les postes, hors sauvegarde |
 | Conformité RGPD / CNIL | Pas de registre des traitements à jour, durées de conservation non définies, pas de procédure de notification des violations de données à la CNIL sous 72 h |
 
-### 4. Analyse de l'audit — niveau de maturité
+### 4. Analyse de l'audit : niveau de maturité
 
-Le niveau de maturité cybersécurité de Solaris est jugé **insuffisant** au regard de la confidentialité
+Le niveau de maturité cybersécurité de Solaris est jugé insuffisant au regard de la confidentialité
 extrême de ses données : absence de détection (pas de SOC/SIEM), absence de plan de continuité formalisé,
 authentification faible (pas de MFA), absence de gestion sécurisée des documents sensibles, usages
 parallèles (4G, FTP, partage « sauvage ») hors de tout contrôle. Comme le souligne le cahier des charges,
@@ -906,7 +963,7 @@ D (antivirus/EDR), E (IDS/IPS), F (audit de sécurité),
 G (PRA/PCA), ainsi que par la [préparation de la cybersecurity framework et la mise en
 place du SOC](../05-solutions/).
 
-## Conclusion de l'audit — synthèse et priorisation
+## Conclusion de l'audit : synthèse et priorisation
 
 ### Synthèse consolidée des constats
 
@@ -944,10 +1001,10 @@ place du SOC](../05-solutions/).
 
 ### Priorisation
 
-Sur les 29 constats relevés, vingt et un sont classés en criticité **élevée** (6 pour le réseau, 7 pour
+Sur les 29 constats relevés, vingt et un sont classés en criticité élevée (6 pour le réseau, 7 pour
 les systèmes, 8 pour la cybersécurité) et huit en criticité moyenne. Les constats élevés concernent en priorité la résilience du réseau
 inter-sites, la continuité d'activité (PRA/PCA, sauvegarde), la détection des incidents (SOC/SIEM), le
-contrôle des accès (MFA, PAM) et la protection des documents sensibles (GED sécurisée) — autant de
+contrôle des accès (MFA, PAM) et la protection des documents sensibles (GED sécurisée), autant de
 points directement liés aux exigences du cahier des charges : confidentialité extrême des données,
 RGPD et CNIL, sûreté nucléaire, traçabilité des déchets dangereux et NIS2. Viennent ensuite les causes
 des lenteurs et des pertes de fichiers décrites par les utilisateurs (liens sous-dimensionnés, baie
@@ -966,19 +1023,19 @@ séquencer les lots à plus fort enjeu de conformité et de continuité en débu
 ## Propositions de solutions
 
 Chaque lot du cahier des charges est traité
-individuellement, avec un fil conducteur cohérent :
+individuellement, avec les mêmes choix technologiques d'un lot à l'autre :
 
 - **Réseau** : Cisco (cœur/distribution/accès) + Fortinet (pare-feu/IPS), en cohérence avec le parc
   existant et les compétences de l'équipe Réseau & Sécurité.
 - **Virtualisation & stockage** : VMware vSphere + Veeam Backup & Replication, pour un cluster haute
   disponibilité répliqué entre les deux sites (socle du PRA/PCA).
-- **Identité, bureautique & sécurité applicative** : socle **Microsoft 365 E5 / Microsoft Entra ID**
-  (ex-Azure AD) — bureautique, messagerie, IAM/MFA, EDR (Defender for Endpoint), protection des
-  données (Purview DLP) s'appuient sur la **même plateforme**, ce qui simplifie l'administration, réduit
-  le nombre d'éditeurs et permet une intégration native avec le SOC. La **GED sécurisée** est réalisée par
+- **Identité, bureautique & sécurité applicative** : socle Microsoft 365 E5 / Microsoft Entra ID
+  (ex-Azure AD), bureautique, messagerie, IAM/MFA, EDR (Defender for Endpoint), protection des
+  données (Purview DLP) s'appuient sur la même plateforme, ce qui simplifie l'administration, réduit
+  le nombre d'éditeurs et permet une intégration native avec le SOC. La GED sécurisée est réalisée par
   MOM-TECH (ateliers Word/Excel/PowerPoint intégrés) et s'appuie sur Entra ID pour la gouvernance des accès
   privilégiés.
-- **Supervision & SOC** : **Microsoft Sentinel** (SIEM/SOAR avec détection assistée par IA — UEBA), au
+- **Supervision & SOC** : Microsoft Sentinel (SIEM/SOAR avec détection assistée par IA : UEBA), au
   cœur de l'expertise IA de MOM-TECH, complété par PRTG/Zabbix pour la supervision infrastructure et
   GLPI pour la gestion de parc et le ticketing.
 
@@ -1014,10 +1071,10 @@ traçabilité des déchets dangereux, secret des affaires et NIS2.
 | 5 | Bases de données | SQL Server 2022 Always On (SolarisAid), Oracle 19c | Synthétique |
 | 6 | VOIP | Microsoft Teams Phone + SBC, fax dématérialisé | Synthétique (S11) |
 
-> Conformément au cahier des charges (§4.4), **le lot 1 (Stockage et sauvegarde)** est le lot
-> complémentaire approfondi : il répond aux constats d'audit les plus critiques (baie unique, sauvegarde
-> sans copie externalisée) et conditionne directement le PRA/PCA. Sa [procédure de mise en œuvre
-> détaillée](../09-procedures/) est fournie dans la section Procédures.
+Conformément au cahier des charges (§4.4), le lot 1 (Stockage et sauvegarde) est le lot
+complémentaire approfondi : il répond aux constats d'audit les plus critiques (baie unique, sauvegarde
+sans copie externalisée) et conditionne directement le PRA/PCA. Sa [procédure de mise en œuvre
+détaillée](../09-procedures/) est fournie dans la section Procédures.
 
 ### Cybersécurité (hors lots A-J)
 
@@ -1025,31 +1082,31 @@ traçabilité des déchets dangereux, secret des affaires et NIS2.
   (cahier des charges §5, §6, §7)
 - Exigences transverses : RSE, accessibilité et travail à distance
 
-## Lot A — Architecture réseau (switches, routeurs, DMZ, accès distants) et services DHCP/DNS
+## Lot A : Architecture réseau (switches, routeurs, DMZ, accès distants) et services DHCP/DNS
 
 ### Constats traités
 
 R1 (switch cœur unique), R2 (pare-feu unique), R3 (VPN non redondant), R4 (FAI unique), R5 (absence de
 segmentation/DMZ), R6 (équipements hors garantie), R7 (câblage vieillissant), R8 (liens 100BaseTX et VPN
-saturés), C9 (connexions 4G et partages FTP) — cf. audit réseau.
+saturés), C9 (connexions 4G et partages FTP), cf. audit réseau.
 
 ### Solution proposée
 
 #### Cœur et distribution
 
-- **Cœur de réseau (N3)** : 2 × Cisco Catalyst 9300 en **stack (StackWise Virtual)** par site → élimine le
+- **Cœur de réseau (N3)** : 2 × Cisco Catalyst 9300 en stack (StackWise Virtual) par site → élimine le
   point de défaillance unique R1.
 - **Distribution** : Cisco Catalyst 9200, redondance des uplinks vers le cœur.
-- **Accès** : Cisco Catalyst 9200L PoE+ en **1 Gbit/s vers chaque poste** (fin des liens de terminaison
+- **Accès** : Cisco Catalyst 9200L PoE+ en 1 Gbit/s vers chaque poste (fin des liens de terminaison
   100BaseTX, constat R8) et uplinks 10 Gbit/s vers le cœur ; le PoE+ alimente les bornes Wi-Fi et les
   futurs postes Teams Phone (cf. Lot 6).
 
 #### Sécurité périmétrique
 
-- **Pare-feu** : cluster **Fortinet FortiGate 200F en haute disponibilité (HA actif/passif)** sur chaque
-  site (siège **et** Lyon, corrigeant R2) intégrant le module IPS (cf. Lot E).
+- **Pare-feu** : cluster Fortinet FortiGate 200F en haute disponibilité (HA actif/passif) sur chaque
+  site (siège et Lyon, corrigeant R2) intégrant le module IPS (cf. Lot E).
 - **DMZ** dédiée pour les services exposés (portail intranet/extranet), isolée du réseau interne et des
-  flux des plateformes sensibles — corrige R5.
+  flux des plateformes sensibles, corrige R5.
 
 #### Segmentation
 
@@ -1069,9 +1126,9 @@ Plan d'adressage VLAN unifié entre les deux sites :
 - **Liaison inter-sites** : 2 tunnels IPsec redondants entre Paris et Lyon, sur deux fournisseurs d'accès
   distincts (corrige R3 et R4), avec bascule automatique par routage à métrique.
 - **Accès Internet** : double lien FAI par site (opérateur principal + opérateur de secours).
-- **DHCP/DNS** : services Windows en **DHCP failover** (un serveur par site, réplication de la base de
+- **DHCP/DNS** : services Windows en DHCP failover (un serveur par site, réplication de la base de
   baux) et DNS répliqué sur les deux contrôleurs de domaine (cf. Lot 2).
-- **Câblage** : remplacement du câblage catégorie 5e par du **catégorie 6A**, corrigeant R7.
+- **Câblage** : remplacement du câblage catégorie 5e par du catégorie 6A, corrigeant R7.
 - **Fin de l'informatique parallèle** (C9) : les liens de secours ne portent plus de partages FTP ; les
   échanges de fichiers passent par OneDrive et SharePoint (Lot C), et le
   Wi-Fi d'entreprise (802.1X) offre un débit suffisant pour que le recours à la 4G n'ait plus de raison
@@ -1079,8 +1136,8 @@ Plan d'adressage VLAN unifié entre les deux sites :
 
 #### Situations de crise : mobilité et sites temporaires
 
-Le cahier des charges demande de pouvoir déployer rapidement des **sites temporaires ou fixes** et
-d'équiper les équipes mobiles sur le terrain. MOM-TECH prévoit un **kit de site temporaire** préparé
+Le cahier des charges demande de pouvoir déployer rapidement des sites temporaires ou fixes et
+d'équiper les équipes mobiles sur le terrain. MOM-TECH prévoit un kit de site temporaire préparé
 à l'avance : un FortiGate 40F avec modem 4G/5G intégré, un commutateur PoE et une borne Wi-Fi. Le kit
 se configure seul à sa mise sous tension (FortiZTP, *zero-touch provisioning*) : il monte un tunnel IPsec
 vers les deux sites et applique la politique de sécurité centrale. Un site temporaire est ainsi
@@ -1089,9 +1146,9 @@ utilisent des portables gérés par Intune et le VPN FortiClient (cf. exigences 
 
 ### Justification du choix
 
-Le maintien de la marque **Cisco** pour le réseau capitalise sur les compétences déjà en place chez
+Le maintien de la marque Cisco pour le réseau capitalise sur les compétences déjà en place chez
 Solaris et limite la courbe d'apprentissage pour l'équipe interne qui reprendra l'exploitation en fin de
-projet (cf. risque **P12**). Le choix **Fortinet** pour la sécurité périmétrique s'appuie sur sa forte
+projet (cf. risque P12). Le choix Fortinet pour la sécurité périmétrique s'appuie sur sa forte
 intégration avec Fortinet FortiAnalyzer, dont les journaux alimenteront directement le SIEM
 (cf. Microsoft Sentinel).
 
@@ -1104,17 +1161,17 @@ intégration avec Fortinet FortiAnalyzer, dont les journaux alimenteront directe
 - Respect de l'exigence du cahier des charges : aucun arrêt total d'un service.
 - Capacité à ouvrir un site temporaire en moins d'une heure en situation de crise.
 
-## Lot B — Déploiement des postes clients : client léger / client lourd
+## Lot B : Déploiement des postes clients : client léger / client lourd
 
 ### Constats traités
 
 S5 (Windows 8 obsolète, navigateurs non sécurisés), S10 (parc PC/Mac hétérogène, compatibilité jamais
-testée), S11 (serveur d'impression unique) — cf.
+testée), S11 (serveur d'impression unique), cf.
 audit systèmes.
 
 ### Solution proposée
 
-Une approche **mixte client léger / client lourd**, selon le profil d'usage :
+Une approche mixte client léger / client lourd, selon le profil d'usage :
 
 | Profil | Population | Solution |
 |---|---|---|
@@ -1122,12 +1179,12 @@ Une approche **mixte client léger / client lourd**, selon le profil d'usage :
 | Fonctions support, commerciaux, équipes de terrain, direction, informatique | ≈ 320 postes | **Client lourd** Windows 11 Entreprise, chiffrement BitLocker |
 | Création graphique et vidéo (communication, marketing) | ≈ 60 postes | **Mac** récents gérés par Intune, chiffrement FileVault, Adobe Creative Cloud à la place d'Adobe CS3 |
 
-- Image système standardisée, déployée via **Microsoft Intune / MDT** (cf. Lot J).
-- Suite bureautique unifiée : **Microsoft 365 Apps** (cf. Lot C).
+- Image système standardisée, déployée via Microsoft Intune / MDT (cf. Lot J).
+- Suite bureautique unifiée : Microsoft 365 Apps (cf. Lot C).
 - Navigateur unique et à jour (Microsoft Edge, mises à jour automatiques).
 - Postes clients légers administrés depuis le datacenter (cluster VMware, cf. Lot 3) :
   aucune information persistée sur le poste physique, ce qui réduit fortement le risque en cas de vol ou
-  de perte — essentiel pour les données de la plateforme radioactive.
+  de perte, essentiel pour les données de la plateforme radioactive.
 - **Compatibilité testée avant tout déploiement**, pour ne pas reproduire l'échec de 2018 : inventaire
   des applications de chaque service, tests sur un pilote de 30 utilisateurs (dont ceux qui avaient
   demandé le retour à leur ancien poste), validation par le service avant généralisation
@@ -1135,7 +1192,7 @@ Une approche **mixte client léger / client lourd**, selon le profil d'usage :
   réévalués : ceux qui supportent Windows 11 sont réemployés.
 - **Impression gérée** : le serveur d'impression unique devient une machine virtuelle redondée sur le
   cluster (Lot 3), qui conserve l'application
-  propriétaire des impressions en quantité ; la bureautique passe par **Microsoft Universal Print**
+  propriétaire des impressions en quantité ; la bureautique passe par Microsoft Universal Print
   (inclus dans Microsoft 365), avec impression sécurisée libérée au badge et recto verso par défaut.
 
 ### Justification
@@ -1156,36 +1213,36 @@ contraintes que de bénéfices.
 - Réduction du risque de fuite de données sur les postes exposés (vol, perte).
 - Simplification du support (image standard, déploiement centralisé).
 
-## Lot C — Migration des logiciels de bureautique vers Office 365
+## Lot C : Migration des logiciels de bureautique vers Office 365
 
 ### Constats traités
 
 S5 (suites bureautiques hétérogènes et obsolètes), C2 (absence de MFA), C9 (partages FTP et fichiers
-conservés localement) — cf.
+conservés localement), cf.
 audit systèmes et audit cybersécurité.
 
 ### Solution proposée
 
 #### Bureautique
 
-Migration de l'ensemble des postes vers **Microsoft 365 E5**, incluant les applications bureautiques
+Migration de l'ensemble des postes vers Microsoft 365 E5, incluant les applications bureautiques
 (Word, Excel, PowerPoint, Outlook), Teams (collaboration et visioconférence) et SharePoint/OneDrive
 (stockage collaboratif, socle de la GED sécurisée du lot F).
 
-Le choix de la licence **E5** (plutôt que E3) est justifié par l'inclusion native des briques de sécurité
+Le choix de la licence E5 (plutôt que E3) est justifié par l'inclusion native des briques de sécurité
 utilisées dans les lots suivants (Defender for Endpoint, Defender for Office 365, Purview) : un seul
-contrat, une seule console d'administration, une intégration native — cohérent avec le constat d'audit
+contrat, une seule console d'administration, une intégration native, cohérent avec le constat d'audit
 sur la dispersion des outils de sécurité.
 
 #### Identité (IAM)
 
-Mise en place d'une **identité hybride** :
+Mise en place d'une identité hybride :
 
 - **Active Directory** on-premise conservé comme source de vérité (cf. Lot 2) ;
-- synchronisation vers **Microsoft Entra ID** (ex-Azure AD) via Entra Connect ;
-- **Conditional Access** imposant une **authentification multifacteur (MFA)** pour tous les accès aux
+- synchronisation vers Microsoft Entra ID (ex-Azure AD) via Entra Connect ;
+- **Conditional Access** imposant une authentification multifacteur (MFA) pour tous les accès aux
   ressources Microsoft 365 et, via Entra ID Application Proxy, pour les accès distants aux applications
-  internes — corrige directement le constat **C2** (absence d'authentification forte).
+  internes, corrige directement le constat C2 (absence d'authentification forte).
 
 #### Migration
 
@@ -1202,7 +1259,7 @@ Mise en place d'une **identité hybride** :
 
 ### Justification
 
-Une plateforme unique pour la bureautique **et** l'identité réduit le nombre d'annuaires et de points
+Une plateforme unique pour la bureautique et l'identité réduit le nombre d'annuaires et de points
 d'authentification à sécuriser, simplifie l'audit des accès (exigence de NIS2 et de la CNIL) et permet un déploiement du
 MFA sans solution tierce supplémentaire.
 
@@ -1213,16 +1270,16 @@ MFA sans solution tierce supplémentaire.
 - Fin des pertes de fichiers liées aux copies locales et aux partages FTP.
 - Base d'identité unifiée pour l'ensemble des lots de sécurité qui suivent.
 
-## Lot D — Solution antivirus centralisée (EDR/XDR)
+## Lot D : Solution antivirus centralisée (EDR/XDR)
 
 ### Constat traité
 
-C4 (absence d'EDR/XDR centralisé, antivirus géré poste par poste) — cf.
+C4 (absence d'EDR/XDR centralisé, antivirus géré poste par poste), cf.
 audit cybersécurité.
 
 ### Solution proposée
 
-Déploiement de **Microsoft Defender for Endpoint (Plan 2)**, inclus dans les licences Microsoft 365 E5
+Déploiement de Microsoft Defender for Endpoint (Plan 2), inclus dans les licences Microsoft 365 E5
 attribuées au Lot C, sur l'ensemble des postes clients (légers et lourds) et
 des serveurs Windows :
 
@@ -1237,9 +1294,9 @@ des serveurs Windows :
 ### Justification
 
 L'intégration native avec l'identité Entra ID et le SIEM Sentinel permet de corréler automatiquement une
-alerte EDR avec un événement d'authentification suspect — une capacité de détection croisée qui
+alerte EDR avec un événement d'authentification suspect, une capacité de détection croisée qui
 s'inscrit dans l'approche IA de MOM-TECH (détection d'anomalies comportementales) et répond
-directement au constat **C1** (absence de SOC) traité par ailleurs.
+directement au constat C1 (absence de SOC) traité par ailleurs.
 
 ### Bénéfices attendus
 
@@ -1248,21 +1305,21 @@ directement au constat **C1** (absence de SOC) traité par ailleurs.
 - Conformité renforcée avec les exigences de NIS2 et les recommandations de l'ANSSI sur la sécurisation
   des postes de travail.
 
-## Lot E — Système de prévention d'intrusion (IDS/IPS)
+## Lot E : Système de prévention d'intrusion (IDS/IPS)
 
 ### Constats traités
 
-R5 (absence de segmentation/DMZ), C1 (absence de détection) — cf. audits
+R5 (absence de segmentation/DMZ), C1 (absence de détection), cf. audits
 réseau et cybersécurité.
 
 ### Solution proposée
 
-- Activation du module **IPS natif des pare-feu Fortinet FortiGate** (cf. Lot A)
+- Activation du module IPS natif des pare-feu Fortinet FortiGate (cf. Lot A)
   en coupure sur l'ensemble des flux inter-VLAN et sur les flux entrants/sortants Internet, sur les deux
   sites.
 - Signatures mises à jour automatiquement (FortiGuard), avec profils de protection renforcés sur le
   **VLAN 20 (métiers sensibles : SolarisAid, Oracle, plateformes)** et la DMZ.
-- Journaux IPS envoyés vers **Microsoft Sentinel** (cf. SOC) pour
+- Journaux IPS envoyés vers Microsoft Sentinel (cf. SOC) pour
   corrélation avec les événements EDR et identité.
 - Positionnement complémentaire d'une sonde de détection réseau (NDR) sur le cœur de réseau du siège
   pour la détection de mouvements latéraux, alimentant également le SIEM.
@@ -1280,12 +1337,12 @@ stratégie de détection globale du SOC.
 - Blocage en temps réel des tentatives d'intrusion sur les flux des plateformes sensibles.
 - Visibilité consolidée des tentatives d'intrusion au sein du SOC.
 
-## Lot F — Audit de sécurité (et gestion électronique de documents sécurisée)
+## Lot F : Audit de sécurité (et gestion électronique de documents sécurisée)
 
 ### Constats traités
 
 C2 (absence de MFA), C5 (documents sensibles non classifiés, absence de GED), C6 (absence de PSSI
-formalisée), C8 (absence de gestion des comptes à privilèges) — cf.
+formalisée), C8 (absence de gestion des comptes à privilèges), cf.
 audit cybersécurité.
 
 ### 1. Méthodologie d'audit de sécurité continue
@@ -1297,8 +1354,8 @@ cycle d'audit récurrent, conforme à la démarche d'amélioration continue ITIL
 - tests d'intrusion (pentest) externes annuels, réalisés par un prestataire indépendant, conformément
   aux recommandations ANSSI ;
 - revue trimestrielle des droits d'accès (comptes dormants, privilèges excessifs) ;
-- rédaction/mise à jour de la **Politique de Sécurité du Système d'Information (PSSI)**, diffusée et
-  signée par l'ensemble des collaborateurs — corrige **C6**.
+- rédaction/mise à jour de la Politique de Sécurité du Système d'Information (PSSI), diffusée et
+  signée par l'ensemble des collaborateurs, corrige C6.
 
 ### 2. Gestion électronique de documents (GED) sécurisée
 
@@ -1307,21 +1364,21 @@ cycle d'audit récurrent, conforme à la démarche d'amélioration continue ITIL
 L'audit a révélé que les documents sensibles de Solaris (dossiers de la plateforme radioactive,
 bordereaux de suivi des déchets dangereux, contrats avec les établissements de santé, rapports de
 recherche et développement) sont stockés sur un serveur de fichiers classique, sans classification ni
-traçabilité des accès (constat **C5**), et que les obligations de la CNIL ne sont pas tenues (constat
+traçabilité des accès (constat C5), et que les obligations de la CNIL ne sont pas tenues (constat
 **C10**). Ces lacunes exposent l'entreprise à une fuite d'informations intéressant la sûreté nucléaire
 ou le secret des affaires, et aux sanctions de la CNIL.
 
 #### Solution retenue : une GED sécurisée réalisée par MOM-TECH
 
-MOM-TECH réalise et déploie une **GED sécurisée dédiée**, construite avec des outils libres (application web
-Next.js, base PostgreSQL). Elle ne se limite pas au stockage : elle permet de **créer et de faire vivre les
-documents dans la plateforme**, avec des règles de sécurité appliquées par la base de données elle-même.
-Le détail de la réalisation est présenté au chapitre « Lot F (suite) — La GED sécurisée réalisée par
+MOM-TECH réalise et déploie une GED sécurisée dédiée, construite avec des outils libres (application web
+Next.js, base PostgreSQL). Elle ne se limite pas au stockage : elle permet de créer et de faire vivre les
+documents dans la plateforme, avec des règles de sécurité appliquées par la base de données elle-même.
+Le détail de la réalisation est présenté au chapitre « Lot F (suite), La GED sécurisée réalisée par
 MOM-TECH ».
 
-- **Ateliers documentaires intégrés** : rédaction en ligne de documents texte (type **Word**), de tableurs (type **Excel**) et de
-  présentations (type **PowerPoint**), à partir de modèles bilingues (français / anglais), avec export au format
-  natif (.docx, .xlsx, .pptx) et en **PDF**. Les documents sont créés dans la GED : ils naissent classés,
+- **Ateliers documentaires intégrés** : rédaction en ligne de documents texte (type Word), de tableurs (type Excel) et de
+  présentations (type PowerPoint), à partir de modèles bilingues (français / anglais), avec export au format
+  natif (.docx, .xlsx, .pptx) et en PDF. Les documents sont créés dans la GED : ils naissent classés,
   référencés et tracés, sans passer par un poste de travail ni par un partage de fichiers.
 - **Classification des documents** par niveau de confidentialité (public interne / restreint /
   confidentiel), appliquée par la base de données ;
@@ -1331,10 +1388,10 @@ MOM-TECH ».
   publication) ;
 - **Journal d'audit immuable**, consultable par les auditeurs internes, qu'aucun profil ne peut modifier ;
 - **Authentification forte** : double authentification obligatoire (TOTP), imposée par la base ;
-- **Signature numérique du Directeur Général** (QR code, page publique de vérification) et **archivage
-  scellé** (empreinte SHA-256, lecture seule définitive) ;
+- **Signature numérique du Directeur Général** (QR code, page publique de vérification) et archivage
+  scellé (empreinte SHA-256, lecture seule définitive) ;
 - **Chiffrement en transit** (HTTPS) et fichiers servis par des adresses signées de courte durée ;
-- **Messagerie interne** et **service du courrier physique** rattachés à la même plateforme.
+- **Messagerie interne** et service du courrier physique rattachés à la même plateforme.
 
 #### Compléments apportés par le socle Microsoft 365 E5
 
@@ -1342,15 +1399,15 @@ La GED ne remplace pas le socle Microsoft 365 du Lot C : elle en reprend les
 compléments là où ils sont déjà licenciés.
 
 - **Microsoft Purview DLP** : blocage ou alerte en cas de tentative d'envoi externe d'un document classé
-  confidentiel par la **messagerie**, Teams ou OneDrive (la GED, elle, ne transmet aucun document à
+  confidentiel par la messagerie, Teams ou OneDrive (la GED, elle, ne transmet aucun document à
   l'extérieur sans action explicite d'un agent habilité) ;
 - **Microsoft Entra Privileged Identity Management (PIM)**, ci-dessous, pour les comptes à privilèges.
 
 #### Gestion des comptes à privilèges (PAM)
 
-Mise en place de **Microsoft Entra Privileged Identity Management (PIM)** : élévation de privilèges
+Mise en place de Microsoft Entra Privileged Identity Management (PIM) : élévation de privilèges
 temporaire et justifiée pour les comptes administrateurs (réseau, systèmes, sécurité), avec approbation
-et journalisation systématiques — corrige **C8**. Dans la GED, le rôle d'administrateur est lui aussi
+et journalisation systématiques, corrige C8. Dans la GED, le rôle d'administrateur est lui aussi
 tracé dans le journal d'audit, et aucun agent ne peut s'attribuer un rôle.
 
 ### Justification
@@ -1367,9 +1424,10 @@ Pourquoi une GED dédiée plutôt qu'un espace SharePoint :
 - SharePoint Online / OneDrive restent disponibles pour la collaboration courante (Lot C), sans porter les
   documents classés.
 
-Contrepartie assumée : MOM-TECH assure l'exploitation et les évolutions de cette plateforme dans le cadre du
-contrat de maintenance. Son hébergement (cluster de
-virtualisation du Lot G ou cloud) est une décision de la DSI et de la direction QSE de Solaris.
+En contrepartie, MOM-TECH assure l'exploitation et les évolutions de cette plateforme dans le cadre du
+contrat de maintenance. En production, la GED est
+hébergée sur le cluster de virtualisation du Lot G, dans les locaux de Solaris, ce qui
+garde les documents sensibles sur ses propres sites.
 
 ### Bénéfices attendus
 
@@ -1382,11 +1440,11 @@ virtualisation du Lot G ou cloud) est une décision de la DSI et de la direction
 - Documents produits directement dans l'outil, donc classés et référencés dès leur création.
 - Réduction du risque d'abus de privilèges administrateur.
 
-## Lot F (suite) — La GED sécurisée réalisée par MOM-TECH
+## Lot F (suite) : La GED sécurisée réalisée par MOM-TECH
 
 ### 1. Du Lot F à la réalisation
 
-Le Lot F retient une **GED sécurisée dédiée**, réalisée par MOM-TECH avec des outils libres, qui permet de
+Le Lot F retient une GED sécurisée dédiée, réalisée par MOM-TECH avec des outils libres, qui permet de
 **créer, valider, signer et archiver** les documents de Solaris dans un même outil. Ce chapitre présente
 cette réalisation : elle est déployée et utilisable, et les règles de sécurité y sont réellement appliquées
 et testées, et non simplement décrites. Le socle Microsoft 365 E5 du Lot C
@@ -1406,12 +1464,12 @@ DLP, Entra PIM).
 | Traçabilité du courrier physique | C5 | Service du courrier : registres numérotés, numérisation, décharge |
 
 Les fonctions propres à Microsoft 365 (étiquetage automatique par détection de contenu, DLP sur la
-messagerie, Entra PIM) sont **apportées par le socle Microsoft 365 E5** et non par la GED : la classification
+messagerie, Entra PIM) sont apportées par le socle Microsoft 365 E5 et non par la GED : la classification
 est posée par l'agent à la création du document et appliquée par la base.
 
 ### 2. Les ateliers documentaires : Word, Excel et PowerPoint dans la GED
 
-Les agents **créent leurs documents directement dans la plateforme**, sans logiciel installé sur le poste :
+Les agents créent leurs documents directement dans la plateforme, sans logiciel installé sur le poste :
 
 | Atelier | Usage | Contenu |
 |---|---|---|
@@ -1421,7 +1479,7 @@ Les agents **créent leurs documents directement dans la plateforme**, sans logi
 
 - **Modèles bilingues** (français / anglais) : note de service, compte rendu, rapport, etc., réservés à
   l'organisation ou communs à toutes ; l'administrateur gère la bibliothèque de modèles.
-- **Export** au **format natif** (.docx, .xlsx, .pptx), pour un échange avec l'extérieur, et en **PDF**,
+- **Export** au format natif (.docx, .xlsx, .pptx), pour un échange avec l'extérieur, et en PDF,
   avec l'en-tête de l'organisation.
 - **Chaque document naît classé et tracé** : classification, nature (qui fixe la durée de conservation),
   département, référence unique attribuée par la base (`SOL-2026-000123`), historique dans le journal d'audit.
@@ -1429,7 +1487,7 @@ Les agents **créent leurs documents directement dans la plateforme**, sans logi
 - **Versions** : une correction d'un document publié ou archivé crée une nouvelle version (v2, v3…).
 - **Recherche plein texte** (titre, référence, description, contenu), limitée à ce que l'agent a le droit de
   lire.
-- Il est aussi possible de **déposer un fichier existant** : il suit le même circuit
+- Il est aussi possible de déposer un fichier existant : il suit le même circuit
   de validation et de classification.
 
 Le document rédigé dans la GED suit ensuite le circuit de validation, la signature du Directeur Général et
@@ -1453,7 +1511,7 @@ infrastructure maîtrisée par l'organisation est une évolution prévue (voir �
 
 ![Architecture applicative de la GED sécurisée](docs/figures/ged-architecture.png)
 
-Principe central : **la sécurité est portée par la base de données et non par l'application**. Chaque
+Principe central : la sécurité est portée par la base de données et non par l'application. Chaque
 requête, qu'elle vienne de l'interface ou d'un accès direct à l'API, est filtrée par PostgreSQL selon
 l'identité, le rôle, le département et l'organisation de l'appelant.
 
@@ -1462,13 +1520,13 @@ l'identité, le rôle, le département et l'organisation de l'appelant.
 *Row Level Security* (RLS) attache à chaque table des règles évaluées par PostgreSQL à chaque lecture ou
 écriture. La règle de lecture d'un document, simplifiée, est la suivante :
 
-- le **propriétaire** lit toujours son document ;
-- l'**administrateur**, le **superviseur** et l'**auditeur** lisent tout document sorti du brouillon ;
-- un document **publié** est lu selon sa classification : *public interne* par toute l'organisation,
+- le propriétaire lit toujours son document ;
+- l'administrateur, le superviseur et l'auditeur lisent tout document sorti du brouillon ;
+- un document publié est lu selon sa classification : *public interne* par toute l'organisation,
   *restreint* par le département concerné, *confidentiel* par le seul validateur du département
   (en plus du propriétaire, de l'administrateur et de l'auditeur) ;
-- un document **en vérification, validé ou rejeté** est lu par le validateur du département ;
-- un **brouillon** reste privé : seuls son auteur et les personnes avec qui il est partagé le voient.
+- un document en vérification, validé ou rejeté est lu par le validateur du département ;
+- un brouillon reste privé : seuls son auteur et les personnes avec qui il est partagé le voient.
 
 **Les six rôles.** Chaque agent a un rôle, attribué par un administrateur ; la base de données en
 déduit ce qu'il peut lire et faire.
@@ -1482,8 +1540,8 @@ déduit ce qu'il peut lire et faire.
 | Administrateur | Tout ce que fait le superviseur, plus les réglages : comptes et rôles, modèles, archivage, signatures, site public | Lire les brouillons des autres |
 | Auditeur | Consulter tous les documents sortis du brouillon et le journal d'audit | Produire ou modifier quoi que ce soit |
 
-Le rôle **superviseur** a été ajouté pour les personnes qui doivent superviser l'ensemble des
-contenus sans administrer la plateforme : membres de l'équipe projet, jury, direction. Il
+Le rôle superviseur a été ajouté pour les personnes qui doivent superviser l'ensemble des
+contenus sans administrer la plateforme : membres de l'équipe projet, direction, auditeurs externes. Il
 sépare deux responsabilités que l'administrateur cumulait : agir sur les documents de tous les
 départements, et régler la plateforme. Les réglages (rôles et profils, double authentification des
 agents, modèles, actualités, courrier du public, paramètres d'archivage et de messagerie,
@@ -1503,7 +1561,7 @@ Autres dispositions qui renforcent le modèle :
   base. Une tentative de la fixer ou de la modifier est ignorée.
 
 **Preuve en situation.** La capture ci-dessous a été réalisée sur le site déployé. Un agent connecté avec
-le rôle **Rédacteur** (Joël MESSI, département Conformité) a forcé l'adresse de la page d'administration
+le rôle Rédacteur (Joël MESSI, département Conformité) a forcé l'adresse de la page d'administration
 des utilisateurs. L'accès est refusé. Le refus s'appuie sur trois niveaux de contrôle :
 
 1. **interface** : le menu de l'agent ne propose aucune entrée d'administration ;
@@ -1519,11 +1577,11 @@ celles de la base ; un agent d'un autre département ou un lecteur reçoit une r
 
 ### 6. Double authentification obligatoire
 
-La GED exige un second facteur **TOTP** (code à 6 chiffres renouvelé toutes les 30 secondes, application
-Google Authenticator). Elle ne repose pas sur l'interface : sur **toutes les tables**, une règle
+La GED exige un second facteur TOTP (code à 6 chiffres renouvelé toutes les 30 secondes, application
+Google Authenticator). Elle ne repose pas sur l'interface : sur toutes les tables, une règle
 RLS *restrictive* (`mfa_obligatoire`) n'autorise l'accès que si le jeton de session porte le niveau
 d'assurance `aal2`, c'est-à-dire après validation du code. Sans cela, un agent authentifié par mot de
-passe seul ne lit et ne modifie rien, **même en appelant directement l'API de la base**.
+passe seul ne lit et ne modifie rien, même en appelant directement l'API de la base.
 
 Cette mesure répond au constat C2 (absence de MFA) et à l'exigence de chaîne d'authentification forte
 pour la messagerie et les données (compétence C16).
@@ -1532,20 +1590,20 @@ pour la messagerie et les données (compétence C16).
 
 - **Journal d'audit immuable.** Chaque action (dépôt, transition, signature, archivage, courrier…) est
   inscrite dans `audit_log`. Un déclencheur `BEFORE UPDATE OR DELETE` refuse toute modification ou
-  suppression, **y compris avec la clé de service**. L'auditeur consulte le journal sans pouvoir le
+  suppression, y compris avec la clé de service. L'auditeur consulte le journal sans pouvoir le
   modifier.
 - **Archivage scellé.** Un document publié est archivé par le validateur ou l'administrateur, ou
-  automatiquement après *N* mois (12 par défaut). L'empreinte **SHA-256** est calculée et scellée à
-  l'archivage ; le document devient en **lecture seule définitive**, même pour l'administrateur. Une
+  automatiquement après *N* mois (12 par défaut). L'empreinte SHA-256 est calculée et scellée à
+  l'archivage ; le document devient en lecture seule définitive, même pour l'administrateur. Une
   nouvelle version (v2, v3…) est la seule façon de corriger.
 - **Signature du Directeur Général.** Le spécimen de signature et le cachet sont enregistrés une fois et
   protégés. La signature d'un document exige un nouveau code TOTP. Le PDF signé porte un bloc de
-  signature et un **QR code** unique. La page publique `/verifier` permet à toute personne (partenaire,
+  signature et un QR code unique. La page publique `/verifier` permet à toute personne (partenaire,
   régulateur) de contrôler l'authenticité en saisissant le code ou en déposant le fichier, sans compte
   et sans divulguer le contenu. Les qualités de signature, les titulaires et les délégations sont gérés
   par l'administrateur, avec un registre complet.
-- **Fichiers.** Aucun lien public permanent : chaque téléchargement passe par une **URL signée valable
-  5 minutes**. Les pièces jointes de la messagerie passent par une analyse antivirus (type réel du
+- **Fichiers.** Aucun lien public permanent : chaque téléchargement passe par une URL signée valable
+  5 minutes. Les pièces jointes de la messagerie passent par une analyse antivirus (type réel du
   fichier, exécutables cachés, macros, JavaScript dans un PDF), complétée en option par un moteur
   externe.
 - **En-têtes HTTP de sécurité** : `nosniff`, interdiction d'affichage dans le cadre d'un autre site,
@@ -1561,19 +1619,19 @@ dangereux, contrats signés avec les hôpitaux).
   base), récépissé PDF, numérisation par scanner ou photos de téléphone assemblées en PDF, remise au
   destinataire avec accusé, imputation au département.
 - **Courrier départ** : demande d'expédition depuis un document validé (la lettre signée est jointe),
-  numéro `DEP-…`, bordereau d'envoi, relances, et accusé de réception prouvé par une **décharge**
+  numéro `DEP-…`, bordereau d'envoi, relances, et accusé de réception prouvé par une décharge
   (fichier, date réelle de remise, signataire) ; l'exception sans décharge est réservée au chef du
   courrier et doit être motivée (10 caractères au moins).
-- **Conservation** : catégories et durées de conservation (propositions à valider par la conformité),
-  gel de conservation, propositions de destruction validées par le chef du courrier. **Aucune
-  destruction automatique.**
+- **Conservation** : catégories et durées de conservation paramétrées par organisation,
+  gel de conservation, propositions de destruction validées par le chef du courrier. Aucune
+  destruction automatique.
 - **Protection des plis personnels** : un pli signalé comme personnel n'est ni décrit ni numérisé.
 - Le chef du courrier est désigné par un administrateur ; personne ne peut s'attribuer ce rôle.
 
 ### 9. Une plateforme, plusieurs organisations
 
-Le même code et la même base servent plusieurs organisations (Solaris pour la soutenance, l'Agence de
-Promotion des Investissements du Cameroun pour un second cas d'usage réel). Le cloisonnement est
+Le même code et la même base servent plusieurs organisations (Solaris et l'Agence de Promotion
+des Investissements du Cameroun, second cas d'usage réel). Le cloisonnement est
 **garanti par la base** : chaque ligne porte une colonne `organisation`, posée par un déclencheur à
 partir du profil de l'appelant et jamais par le navigateur ; les règles RLS comparent systématiquement
 cette valeur. Un agent d'une organisation ne voit donc jamais les données d'une autre.
@@ -1594,7 +1652,7 @@ Les catégories de conservation du courrier sont paramétrées par organisation.
 - compilation de production (`next build`) et typage TypeScript sans erreur ;
 - mise à niveau de sécurité du framework (Next.js 16.4.5) après audit des dépendances.
 
-**Limites assumées :**
+**Limites :**
 - pas de filtrage DLP ni d'étiquettes de sensibilité automatiques dans la GED elle-même : le DLP sur les
   flux sortants est assuré par Microsoft Purview (messagerie, Teams, OneDrive) ; dans la GED, la
   classification est posée par l'agent et appliquée par la base ;
@@ -1614,23 +1672,23 @@ dans le SIEM.
 
 | Compétence | Apport de la GED |
 |---|---|
-| C11 — Recenser les points de vulnérabilité | Audit de dépendances, correctifs de sécurité du framework, tests de falsification |
-| C12 — Scénarios d'attaque | Tentatives de contournement testées : falsification de références, accès direct à l'API sans second facteur, modification du journal, lecture inter-départements et inter-organisations |
-| C16 — Authentification et protection des comptes | MFA TOTP obligatoire appliquée par la base |
-| C17 — Protection des données au repos et en transit, archivage | HTTPS, URL signées, empreintes SHA-256, archivage en lecture seule, durées de conservation |
-| C18 — Besoins de protection des données | Classification en trois niveaux, cloisonnement par département et par organisation |
+| C11 : Recenser les points de vulnérabilité | Audit de dépendances, correctifs de sécurité du framework, tests de falsification |
+| C12 : Scénarios d'attaque | Tentatives de contournement testées : falsification de références, accès direct à l'API sans second facteur, modification du journal, lecture inter-départements et inter-organisations |
+| C16 : Authentification et protection des comptes | MFA TOTP obligatoire appliquée par la base |
+| C17 : Protection des données au repos et en transit, archivage | HTTPS, URL signées, empreintes SHA-256, archivage en lecture seule, durées de conservation |
+| C18 : Besoins de protection des données | Classification en trois niveaux, cloisonnement par département et par organisation |
 
-## Lot G — PRA / PCA
+## Lot G : PRA / PCA
 
 ### Constats traités
 
 S1 (baie de stockage unique), S2 (sauvegardes sans copie externalisée), S8 (aucun RPO/RTO formalisé),
-C3 (absence de PRA/PCA) — cf. audits systèmes et
+C3 (absence de PRA/PCA), cf. audits systèmes et
 cybersécurité.
 
 ### Solution proposée
 
-#### Plan de Continuité d'Activité (PCA) — RTO = RPO = 0
+#### Plan de Continuité d'Activité (PCA) : RTO = RPO = 0
 
 - **Cluster VMware vSphere HA/DRS** réparti entre le siège et un second équipement à Lyon : bascule
   automatique des machines virtuelles en cas de panne d'un hôte, sans interruption perceptible.
@@ -1640,13 +1698,13 @@ cybersécurité.
 - **Double lien FAI et double tunnel VPN** (cf. Lot A) : continuité de
   l'accès réseau en cas de rupture d'un lien.
 
-#### Plan de Reprise d'Activité (PRA) — RTO > 0, RPO ≥ 0
+#### Plan de Reprise d'Activité (PRA) : RTO > 0, RPO ≥ 0
 
-- **Réplication du stockage** entre la baie principale (siège) et une baie secondaire (Lyon) via **Veeam
-  Backup & Replication**, en réplication asynchrone toutes les 15 minutes pour les VM critiques
+- **Réplication du stockage** entre la baie principale (siège) et une baie secondaire (Lyon) via Veeam
+  Backup & Replication, en réplication asynchrone toutes les 15 minutes pour les VM critiques
   (SolarisAid, applications de gestion Oracle, Active Directory).
-- **Sauvegardes** selon la règle **3-2-1-1** (cf. détail dans le
-  Lot 1 — Stockage et sauvegarde) :
+- **Sauvegardes** selon la règle 3-2-1-1 (cf. détail dans le
+  Lot 1, Stockage et sauvegarde) :
   3 copies, sur 2 supports différents, 1 copie hors site, 1 copie immuable (protection anti-rançongiciel).
 
 #### RPO / RTO définis par service
@@ -1663,7 +1721,7 @@ cybersécurité.
 ### Justification
 
 Le choix d'un cluster VMware réparti entre les deux sites transforme le site de Lyon, jusqu'ici simple
-site secondaire dépendant du siège, en un véritable site de secours actif — condition nécessaire pour
+site secondaire dépendant du siège, en un véritable site de secours actif, condition nécessaire pour
 répondre à l'exigence du cahier des charges (aucun arrêt total d'un service) et aux obligations de
 continuité de NIS2 pour un acteur de la gestion des déchets.
 
@@ -1674,20 +1732,20 @@ continuité de NIS2 pour un acteur de la gestion des déchets.
 - Prise en charge des déchets maintenue en cas de sinistre : registres de traçabilité et demandes des
   clients toujours accessibles.
 
-## Lot H — Monitoring et ticketing
+## Lot H : Monitoring et ticketing
 
 ### Constats traités
 
 S6 (absence d'outil centralisé de gestion des correctifs et de supervision), R8 (lenteurs et saturations
-jamais mesurées) — cf. audits systèmes et réseau.
+jamais mesurées), cf. audits systèmes et réseau.
 
 ### Solution proposée
 
-- **Supervision infrastructure** : **PRTG Network Monitor**, supervision des équipements réseau
+- **Supervision infrastructure** : PRTG Network Monitor, supervision des équipements réseau
   (cf. Lot A), des serveurs et du cluster de virtualisation
   (cf. Lot 3), avec seuils d'alerte et tableaux de bord
   partagés avec la DSI de Solaris.
-- **Ticketing / gestion des incidents** : **GLPI**, aligné sur les pratiques ITIL v4 *Incident Management*
+- **Ticketing / gestion des incidents** : GLPI, aligné sur les pratiques ITIL v4 *Incident Management*
   et *Problem Management* : catégorisation des tickets par lot, SLA par criticité, base de connaissance
   partagée avec le Lot I.
 - Remontée automatique des alertes critiques (rupture de lien, panne matérielle) vers le SOC
@@ -1701,7 +1759,7 @@ jamais mesurées) — cf. audits systèmes et réseau.
 
 GLPI, déjà retenu pour l'inventaire du parc au Lot I, sert
 également de plateforme de ticketing : un seul outil pour la gestion du parc et des incidents simplifie
-l'exploitation par l'équipe interne de Solaris après transfert de compétences (cf. risque **P12**).
+l'exploitation par l'équipe interne de Solaris après transfert de compétences (cf. risque P12).
 
 ### Bénéfices attendus
 
@@ -1709,12 +1767,12 @@ l'exploitation par l'équipe interne de Solaris après transfert de compétences
 - Traçabilité complète du traitement des incidents, exploitable pour les contrôles de la CNIL et
   les obligations de notification d'incident de NIS2.
 
-## Lot I — Gestion de parc informatique et contrat de maintenance
+## Lot I : Gestion de parc informatique et contrat de maintenance
 
 ### Constats traités
 
 S7 (absence d'outil de gestion de parc), R6 (équipements hors garantie), S9 (anciens serveurs de Lyon
-sans rôle connu) — cf.
+sans rôle connu), cf.
 audits systèmes et réseau.
 
 ### Solution proposée
@@ -1740,7 +1798,7 @@ bilan financier et la recette.
 ### Justification
 
 Un inventaire centralisé et à jour est la condition préalable à toute politique de renouvellement matériel
-maîtrisée : il permet d'anticiper les fins de garantie (constat **R6**) avant qu'elles ne deviennent un
+maîtrisée : il permet d'anticiper les fins de garantie (constat R6) avant qu'elles ne deviennent un
 risque opérationnel.
 
 ### Bénéfices attendus
@@ -1748,12 +1806,12 @@ risque opérationnel.
 - Visibilité complète et permanente sur l'état du parc.
 - Anticipation du renouvellement matériel, réduction des ruptures de garantie.
 
-## Lot J — Déploiements et mises à jour (OS et applications)
+## Lot J : Déploiements et mises à jour (OS et applications)
 
 ### Constats traités
 
 S6 (absence d'outil centralisé de gestion des correctifs), S10 (compatibilité jamais testée, échec du
-renouvellement de 2018) — cf.
+renouvellement de 2018), cf.
 audit systèmes.
 
 ### Solution proposée
@@ -1773,7 +1831,7 @@ audit systèmes.
 ### Justification
 
 L'intégration Intune/Entra ID (cf. Lot C) permet un déploiement conditionné
-à la conformité du poste (chiffrement actif, antivirus à jour) avant tout accès aux ressources sensibles —
+à la conformité du poste (chiffrement actif, antivirus à jour) avant tout accès aux ressources sensibles,
 un principe de sécurité *zero trust* cohérent avec la confidentialité extrême des données de Solaris.
 
 ### Bénéfices attendus
@@ -1783,14 +1841,14 @@ un principe de sécurité *zero trust* cohérent avec la confidentialité extrê
 
 ## Lots complémentaires
 
-Conformément au cahier des charges (§4.4), le **lot 1 (Stockage et sauvegarde)** est le lot complémentaire
+Conformément au cahier des charges (§4.4), le lot 1 (Stockage et sauvegarde) est le lot complémentaire
 retenu pour un traitement approfondi ; les lots 2 à 6 sont traités de façon synthétique mais justifiée.
 
 ### Lot 1 - Stockage et sauvegarde (lot approfondi)
 
 #### Constats traités
 
-S1 (baie de stockage unique), S2 (sauvegardes sans copie externalisée) — cf.
+S1 (baie de stockage unique), S2 (sauvegardes sans copie externalisée), cf.
 audit systèmes. Ce lot conditionne directement le
 PRA/PCA (Lot G).
 
@@ -1803,17 +1861,17 @@ PRA/PCA (Lot G).
   Lot 3 et Lot G).
 - **Règle de sauvegarde 3-2-1-1** :
   - **3** copies des données (production + 2 sauvegardes) ;
-  - sur **2** supports différents (disque sur baie secondaire + stockage objet immuable) ;
+  - sur 2 supports différents (disque sur baie secondaire + stockage objet immuable) ;
   - **1** copie hors site (réplication vers le site de Lyon, physiquement distinct du siège) ;
-  - **1** copie **immuable** (verrouillée en écriture pendant une durée définie, sur un stockage objet type
-    Azure Blob avec *immutability policy*) — protection déterminante contre les rançongiciels, qui ciblent
+  - **1** copie immuable (verrouillée en écriture pendant une durée définie, sur un stockage objet type
+    Azure Blob avec *immutability policy*), protection déterminante contre les rançongiciels, qui ciblent
     en priorité les sauvegardes accessibles en écriture. Les sauvegardes sont chiffrées par Veeam avant
     leur envoi, avec des clés détenues par Solaris, dans une région Azure située en France. Les données
     de la plateforme radioactive ne quittent pas les sites de Solaris : leur copie immuable est écrite
     sur un dépôt Linux durci (*hardened repository*) à Lyon, non modifiable même par un administrateur.
 - Suppression des robots de sauvegarde sur bandes conservées en sous-sol (constat S2) au profit de ce
   schéma disque + cloud.
-- **Tests de restauration trimestriels documentés**, avec procès-verbal archivé — condition nécessaire
+- **Tests de restauration trimestriels documentés**, avec procès-verbal archivé, condition nécessaire
   pour qu'un PRA soit considéré comme opérationnel (« une sauvegarde non testée n'est pas une
   sauvegarde »).
 
@@ -1825,13 +1883,13 @@ PRA/PCA (Lot G).
 | Serveur de fichiers / autres VM | Sauvegarde quotidienne incrémentale | 90 jours |
 | Archives réglementaires (registres et bordereaux de suivi des déchets, dossiers nucléaires, contrats) | Sauvegarde hebdomadaire | Conforme aux durées légales de conservation (registres de déchets dangereux, dossiers de la plateforme radioactive) |
 
-> La procédure complète et détaillée de mise en œuvre de ce lot (configuration Veeam, politique de
-> réplication, test de restauration) est fournie dans la section Procédures.
+La procédure complète et détaillée de mise en œuvre de ce lot (configuration Veeam, politique de
+réplication, test de restauration) est fournie dans la section Procédures.
 
 ### Lot 2 - Annuaire LDAP
 
-Modernisation de l'**Active Directory** existant (niveau fonctionnel de forêt mis à jour), avec un
-contrôleur de domaine par site en haute disponibilité et synchronisation vers **Microsoft Entra ID**
+Modernisation de l'Active Directory existant (niveau fonctionnel de forêt mis à jour), avec un
+contrôleur de domaine par site en haute disponibilité et synchronisation vers Microsoft Entra ID
 (cf. Lot C) pour l'identité hybride. Politique de mots de passe renforcée
 (longueur, complexité, verrouillage après échecs) et désactivation automatisée des comptes inactifs.
 
@@ -1845,29 +1903,29 @@ hôtes réduit le matériel à maintenir et à alimenter.
 
 ### Lot 4 - Messagerie
 
-Migration d'**Exchange 2013** vers **Exchange Online** (Microsoft 365 E5, cf. Lot C),
-avec **Microsoft Defender for Office 365** pour le filtrage anti-phishing et anti-malware — l'hameçonnage
+Migration d'Exchange 2013 vers Exchange Online (Microsoft 365 E5, cf. Lot C),
+avec Microsoft Defender for Office 365 pour le filtrage anti-phishing et anti-malware, l'hameçonnage
 ciblé est le premier point d'entrée des rançongiciels et de l'espionnage industriel. Archivage des
 messages conforme aux durées de conservation définies avec la direction QSE.
 
 ### Lot 5 - Bases de données
 
-- Migration de **SQL Server 2012** (base de l'application métier SolarisAid) vers **SQL Server 2022** en
-  configuration **Always On Availability Group** entre le siège et Lyon, pour la haute disponibilité de
+- Migration de SQL Server 2012 (base de l'application métier SolarisAid) vers SQL Server 2022 en
+  configuration Always On Availability Group entre le siège et Lyon, pour la haute disponibilité de
   l'application métier (intranet et CRM).
-- Montée de version des bases **Oracle** hébergées sur les deux serveurs Linux (gestion administrative,
+- Montée de version des bases Oracle hébergées sur les deux serveurs Linux (gestion administrative,
   financière, paye).
-- Outils collaboratifs : **SharePoint Online / Microsoft Teams** (cf. Lot C
+- Outils collaboratifs : SharePoint Online / Microsoft Teams (cf. Lot C
   et GED sécurisée du Lot F).
 
 ### Lot 6 - VOIP
 
-Bascule de la téléphonie vers **Microsoft Teams Phone**, cohérente avec l'investissement Microsoft 365
-déjà retenu, complétée par un **SBC (Session Border Controller)** pour l'interconnexion avec le réseau
+Bascule de la téléphonie vers Microsoft Teams Phone, cohérente avec l'investissement Microsoft 365
+déjà retenu, complétée par un SBC (Session Border Controller) pour l'interconnexion avec le réseau
 téléphonique commuté (RTC). VLAN dédié et QoS assurés par les équipements réseau du
 Lot A.
 
-Le **serveur de fax** (constat S11) est retiré : le fax, encore utilisé par quelques établissements de
+Le serveur de fax (constat S11) est retiré : le fax, encore utilisé par quelques établissements de
 santé et administrations, passe par un service de fax dématérialisé raccordé au SBC. Les fax reçus
 arrivent en PDF dans une boîte partagée et sont archivés dans la GED quand ils portent sur un dossier
 réglementé.
@@ -1884,44 +1942,44 @@ MOM-TECH élabore, en collaboration avec le RSSI de Solaris, l'ensemble des docu
 attendus :
 
 - **Politique de Sécurité du Système d'Information (PSSI)**, structurée selon les grands domaines de la
-  norme **ISO 27001** (contrôle d'accès, cryptographie, sécurité physique, continuité, conformité) ;
+  norme ISO 27001 (contrôle d'accès, cryptographie, sécurité physique, continuité, conformité) ;
 - **Procédure de gestion des incidents de sécurité**, alignée sur la pratique ITIL v4 *Incident
   Management* ;
 - **Procédure de révocation des accès** (départ, changement de poste), intégrée au workflow RH-DSI ;
-- **Registre des traitements** (RGPD) et **cartographie des données** sensibles, en cohérence avec la
+- **Registre des traitements** (RGPD) et cartographie des données sensibles, en cohérence avec la
   GED sécurisée du Lot F.
 
 #### Plan de gestion de la cyber-crise
 
 Un plan de gestion de crise cyber est formalisé, couvrant :
 
-- la **cellule de crise** (RSSI, DSI, Direction Générale, MOM-TECH, communication) et son mode
+- la cellule de crise (RSSI, DSI, Direction Générale, MOM-TECH, communication) et son mode
   d'activation ;
-- les **scénarios de crise** prioritaires pour Solaris : rançongiciel bloquant la prise en charge des
+- les scénarios de crise prioritaires pour Solaris : rançongiciel bloquant la prise en charge des
   déchets, fuite d'informations sur les matières de la plateforme radioactive, perte des registres de
   traçabilité des déchets dangereux, vol de données de recherche et développement ;
-- la **procédure de notification** réglementaire : CNIL sous 72 h en cas de violation de données
+- la procédure de notification réglementaire : CNIL sous 72 h en cas de violation de données
   personnelles, ANSSI (alerte précoce sous 24 h, notification sous 72 h) au titre de NIS2, autorité de
   sûreté nucléaire pour tout incident touchant la plateforme radioactive ;
-- des **exercices de crise** semestriels (simulation d'incident) pour tester la procédure en conditions
+- des exercices de crise semestriels (simulation d'incident) pour tester la procédure en conditions
   réelles.
 
 ### 2. Mise en place du SOC (Security Operations Center)
 
 #### Architecture du SOC
 
-Le SOC repose sur **Microsoft Sentinel**, SIEM/SOAR cloud natif, alimenté par l'ensemble des sources de
+Le SOC repose sur Microsoft Sentinel, SIEM/SOAR cloud natif, alimenté par l'ensemble des sources de
 journalisation mises en place dans les lots précédents :
 
 ![Architecture du SOC : sources d'événements, Microsoft Sentinel et analystes](docs/figures/soc.png)
 
-L'exploitation de l'**intelligence artificielle** (analyse comportementale — UEBA) permet de détecter des
+L'exploitation de l'intelligence artificielle (analyse comportementale : UEBA) permet de détecter des
 scénarios propres à Solaris : connexions atypiques à des heures inhabituelles, extractions massives de
 données clients dans SolarisAid, consultation inhabituelle des dossiers de la plateforme radioactive,
-exfiltration de documents depuis la GED
-— un axe différenciant porté par le pôle IA & Data de MOM-TECH.
+exfiltration de documents depuis la GED. Ces règles de détection sont rédigées et ajustées par le pôle
+IA & Data de MOM-TECH.
 
-Sentinel est enrichi par des flux de **renseignement sur les menaces** (*threat intelligence*) : les
+Sentinel est enrichi par des flux de renseignement sur les menaces (*threat intelligence*) : les
 indicateurs de compromission publiés par Microsoft et par le CERT-FR de l'ANSSI (adresses, domaines,
 empreintes de fichiers malveillants) sont importés et rapprochés automatiquement des journaux.
 
@@ -2002,7 +2060,7 @@ poste et d'horaires dont un membre de l'équipe aurait besoin.
 | Administrateurs | Administration des équipements | Bastion PAM uniquement, via le VPN | Entra PIM : droits accordés à la demande et limités dans le temps |
 
 Le dimensionnement des liens Internet tient compte de ce trafic : un lien principal et un lien de secours
-de deux opérateurs différents par site. Pour la suite, la fonction **SD-WAN** des FortiGate, déjà
+de deux opérateurs différents par site. Pour la suite, la fonction SD-WAN des FortiGate, déjà
 présente dans l'équipement, permettra de répartir le trafic entre les deux liens selon sa criticité
 (SolarisAid et la voix en priorité), sans recourir à un réseau MPLS opérateur plus coûteux.
 
@@ -2017,11 +2075,11 @@ présente dans l'équipement, permettra de répartir le trafic entre les deux li
 Cette section consolide, sous forme de schémas, l'ensemble des choix justifiés dans les
 propositions de solutions :
 
-- Architecture réseau cible — schéma des deux sites, segmentation VLAN,
+- Architecture réseau cible : schéma des deux sites, segmentation VLAN,
   plan d'adressage (VLSM).
-- Architecture systèmes cible — salle serveurs, cluster de
+- Architecture systèmes cible : salle serveurs, cluster de
   virtualisation, stockage et réplication.
-- Architecture sécurité cible — identité, EDR, SOC/SIEM, GED sécurisée,
+- Architecture sécurité cible : identité, EDR, SOC/SIEM, GED sécurisée,
   logique d'accès *zero trust*.
 
 ### Principe directeur de l'architecture
@@ -2030,10 +2088,10 @@ L'architecture cible répond à trois principes, directement issus des constats 
 du cahier des charges :
 
 1. **Aucun point de défaillance unique** sur les composants critiques (réseau, accès Internet, pare-feu,
-   virtualisation, stockage) — traite l'ensemble des constats R1 à R5, R8 et S1.
+   virtualisation, stockage), traite l'ensemble des constats R1 à R5, R8 et S1.
 2. **Isolation stricte des flux des plateformes sensibles** par segmentation VLAN et filtrage applicatif,
    du poste client jusqu'à la base de données SolarisAid.
-3. **Sécurité intégrée dès la conception** (*security by design*) : identité, chiffrement, journalisation et
+3. **Sécurité intégrée dès la conception** : identité, chiffrement, journalisation et
    détection sont pensés comme un ensemble cohérent (socle Microsoft 365 E5/Entra ID + Sentinel), non
    comme des briques ajoutées après coup.
 
@@ -2044,7 +2102,7 @@ du cahier des charges :
 ![Architecture réseau cible des sites de Paris et de Lyon](docs/figures/reseau-cible.png)
 
 Chaque site dispose désormais de son propre cluster de pare-feu en haute disponibilité, de son propre
-double lien Internet et de son propre cœur de réseau redondant — supprimant la dépendance totale du
+double lien Internet et de son propre cœur de réseau redondant, supprimant la dépendance totale du
 site de Lyon envers le siège constatée lors de l'audit (constats R2, R3, R4).
 
 ### 2. Segmentation VLAN
@@ -2060,31 +2118,31 @@ site de Lyon envers le siège constatée lors de l'audit (constats R2, R3, R4).
 
 ### 3. Plan d'adressage (VLSM)
 
-Solaris dispose d'un plan d'adressage privé en **10.0.0.0/8**, décliné par site puis par VLAN selon la
+Solaris dispose d'un plan d'adressage privé en 10.0.0.0/8, décliné par site puis par VLAN selon la
 méthode VLSM (*Variable Length Subnet Masking*), afin d'allouer à chaque segment une taille de
 sous-réseau adaptée à son nombre réel d'hôtes, sans gaspillage d'adresses.
 
-#### Site Paris (siège) — bloc 10.10.0.0/16
+#### Site Paris (siège) : bloc 10.10.0.0/16
 
 | VLAN | Besoin (hôtes) | Sous-réseau alloué | Masque | Hôtes utilisables | Plage utile |
 |---|---:|---|---|---:|---|
-| 10 — Bureautique | 850 (+ marge) | 10.10.0.0/22 | 255.255.252.0 | 1022 | 10.10.0.1 – 10.10.3.254 |
-| 20 — Métiers sensibles (SolarisAid) | ≤ 50 | 10.10.4.0/26 | 255.255.255.192 | 62 | 10.10.4.1 – 10.10.4.62 |
-| 30 — Serveurs | ≤ 30 | 10.10.4.64/27 | 255.255.255.224 | 30 | 10.10.4.65 – 10.10.4.94 |
-| 40 — Wi-Fi invités | ≤ 200 | 10.10.8.0/24 | 255.255.255.0 | 254 | 10.10.8.1 – 10.10.8.254 |
-| 50 — VOIP | ≤ 300 | 10.10.10.0/23 | 255.255.254.0 | 510 | 10.10.10.1 – 10.10.11.254 |
-| 99 — Management | ≤ 50 | 10.10.12.0/26 | 255.255.255.192 | 62 | 10.10.12.1 – 10.10.12.62 |
+| 10 : Bureautique | 850 (+ marge) | 10.10.0.0/22 | 255.255.252.0 | 1022 | 10.10.0.1 – 10.10.3.254 |
+| 20 : Métiers sensibles (SolarisAid) | ≤ 50 | 10.10.4.0/26 | 255.255.255.192 | 62 | 10.10.4.1 – 10.10.4.62 |
+| 30 : Serveurs | ≤ 30 | 10.10.4.64/27 | 255.255.255.224 | 30 | 10.10.4.65 – 10.10.4.94 |
+| 40 : Wi-Fi invités | ≤ 200 | 10.10.8.0/24 | 255.255.255.0 | 254 | 10.10.8.1 – 10.10.8.254 |
+| 50 : VOIP | ≤ 300 | 10.10.10.0/23 | 255.255.254.0 | 510 | 10.10.10.1 – 10.10.11.254 |
+| 99 : Management | ≤ 50 | 10.10.12.0/26 | 255.255.255.192 | 62 | 10.10.12.1 – 10.10.12.62 |
 
-#### Site Lyon (secondaire) — bloc 10.20.0.0/16
+#### Site Lyon (secondaire) : bloc 10.20.0.0/16
 
 | VLAN | Besoin (hôtes) | Sous-réseau alloué | Masque | Hôtes utilisables | Plage utile |
 |---|---:|---|---|---:|---|
-| 10 — Bureautique | 130 (+ marge) | 10.20.0.0/24 | 255.255.255.0 | 254 | 10.20.0.1 – 10.20.0.254 |
-| 20 — Métiers sensibles (SolarisAid) | ≤ 30 | 10.20.1.0/27 | 255.255.255.224 | 30 | 10.20.1.1 – 10.20.1.30 |
-| 30 — Serveurs (DC secours) | ≤ 15 | 10.20.1.32/28 | 255.255.255.240 | 14 | 10.20.1.33 – 10.20.1.46 |
-| 40 — Wi-Fi invités | ≤ 100 | 10.20.2.0/25 | 255.255.255.128 | 126 | 10.20.2.1 – 10.20.2.126 |
-| 50 — VOIP | ≤ 100 | 10.20.2.128/25 | 255.255.255.128 | 126 | 10.20.2.129 – 10.20.2.254 |
-| 99 — Management | ≤ 20 | 10.20.3.0/27 | 255.255.255.224 | 30 | 10.20.3.1 – 10.20.3.30 |
+| 10 : Bureautique | 130 (+ marge) | 10.20.0.0/24 | 255.255.255.0 | 254 | 10.20.0.1 – 10.20.0.254 |
+| 20 : Métiers sensibles (SolarisAid) | ≤ 30 | 10.20.1.0/27 | 255.255.255.224 | 30 | 10.20.1.1 – 10.20.1.30 |
+| 30 : Serveurs (DC secours) | ≤ 15 | 10.20.1.32/28 | 255.255.255.240 | 14 | 10.20.1.33 – 10.20.1.46 |
+| 40 : Wi-Fi invités | ≤ 100 | 10.20.2.0/25 | 255.255.255.128 | 126 | 10.20.2.1 – 10.20.2.126 |
+| 50 : VOIP | ≤ 100 | 10.20.2.128/25 | 255.255.255.128 | 126 | 10.20.2.129 – 10.20.2.254 |
+| 99 : Management | ≤ 20 | 10.20.3.0/27 | 255.255.255.224 | 30 | 10.20.3.1 – 10.20.3.30 |
 
 #### Interconnexion inter-sites et DMZ
 
@@ -2094,9 +2152,9 @@ sous-réseau adaptée à son nombre réel d'hôtes, sans gaspillage d'adresses.
 | Tunnel VPN IPsec secours (Paris ↔ Lyon) | 10.0.0.4/30 | 255.255.255.252 |
 | DMZ (siège) | 10.0.1.0/28 | 255.255.255.240 |
 
-**Exemple de calcul (VLAN 10 — Bureautique Paris) :** pour héberger les 850 utilisateurs du siège avec une marge de
+**Exemple de calcul (VLAN 10 : Bureautique Paris) :** pour héberger les 850 utilisateurs du siège avec une marge de
 croissance, il faut au minimum 2⁹ = 512 adresses (insuffisant), donc 2¹⁰ = 1024 adresses, soit un masque
-en **/22** (32 − 10 = 22), offrant 1024 − 2 = **1022 adresses utilisables** — largement suffisant et cohérent
+en /22 (32 − 10 = 22), offrant 1024 − 2 = 1022 adresses utilisables, largement suffisant et cohérent
 avec la volumétrie cible sans sur-allocation excessive du bloc /16 disponible.
 
 ### 4. Justification
@@ -2136,8 +2194,8 @@ procédure de configuration détaillée fournie plus loin dans le dossier.
 ### 4. Justification
 
 La réplication du cluster de virtualisation et du stockage entre Paris et Lyon transforme le site
-secondaire en véritable **site de secours actif**, condition nécessaire pour respecter les RPO/RTO définis
-au Lot G — PRA/PCA et l'exigence de continuité de service du
+secondaire en véritable site de secours actif, condition nécessaire pour respecter les RPO/RTO définis
+au Lot G, PRA/PCA et l'exigence de continuité de service du
 cahier des charges sur l'application SolarisAid.
 
 ## Architecture sécurité cible
@@ -2147,7 +2205,7 @@ cahier des charges sur l'application SolarisAid.
 ![Logique d'accès zero trust](docs/figures/zero-trust.png)
 
 Chaque accès, qu'il concerne l'application métier SolarisAid, la GED ou l'administration des équipements, est
-conditionné à une authentification forte et journalisé — principe de sécurité *zero trust* : aucune
+conditionné à une authentification forte et journalisé, principe de sécurité *zero trust* : aucune
 confiance implicite n'est accordée du seul fait d'être connecté au réseau interne.
 
 ### 2. Intégration du dispositif de détection (SOC)
@@ -2186,7 +2244,7 @@ Cette section détaille la mise en œuvre opérationnelle de l'architecture cibl
 respectant la contrainte du cahier des charges : une gêne temporaire est admise, mais jamais l'arrêt total
 d'un service ni l'incapacité durable de l'ensemble des services.
 
-- Prérequis techniques d'installation — VM, RAM, disque, OS, frameworks.
+- Prérequis techniques d'installation : VM, RAM, disque, OS, frameworks.
 - Étapes de pré-migration
 - Étapes de migration
 - Étapes post-migration (tests et vérification)
@@ -2194,10 +2252,10 @@ d'un service ni l'incapacité durable de l'ensemble des services.
 
 ### Principe de bascule
 
-La migration suit une logique de **coexistence temporaire** : chaque nouveau composant est déployé en
+La migration suit une logique de coexistence temporaire : chaque nouveau composant est déployé en
 parallèle de l'existant, testé, puis bascule progressivement (par site, par VLAN ou par vague
 d'utilisateurs), avant décommissionnement de l'ancien composant. Cette approche, plus longue qu'une
-bascule « à chaud » globale, élimine le risque d'interruption totale de service (risque **P6** du
+bascule « à chaud » globale, élimine le risque d'interruption totale de service (risque P6 du
 registre des risques).
 
 ## Prérequis techniques d'installation
@@ -2206,10 +2264,10 @@ registre des risques).
 
 | Composant | vCPU | RAM | Disque | OS / Version | Prérequis particuliers |
 |---|:---:|:---:|:---:|---|---|
-| Contrôleur de domaine (AD/DNS/DHCP) — 1 par site | 4 | 8 Go | 80 Go (OS + data) | Windows Server 2022 | Niveau fonctionnel de forêt 2016 minimum |
-| Cluster SQL Server 2022 Always On (SolarisAid) — 2 nœuds | 8 | 32 Go | 500 Go SSD (tempdb séparé) | Windows Server 2022 + SQL Server 2022 Enterprise | Windows Server Failover Cluster (WSFC), témoin de quorum, .NET Framework 4.8 |
+| Contrôleur de domaine (AD/DNS/DHCP) : 1 par site | 4 | 8 Go | 80 Go (OS + data) | Windows Server 2022 | Niveau fonctionnel de forêt 2016 minimum |
+| Cluster SQL Server 2022 Always On (SolarisAid) : 2 nœuds | 8 | 32 Go | 500 Go SSD (tempdb séparé) | Windows Server 2022 + SQL Server 2022 Enterprise | Windows Server Failover Cluster (WSFC), témoin de quorum, .NET Framework 4.8 |
 | Serveur de fichiers / GED transitoire | 4 | 16 Go | 2 To | Windows Server 2022 | Rôle File Server, DFS-R le temps de la bascule vers la GED sécurisée (import des documents classés) |
-| Serveurs applicatifs Oracle 19c (gestion admin./paye) — 2 | 8 | 32 Go | 1 To | Oracle Linux 8 | Oracle Database 19c Enterprise, swap ≥ 16 Go |
+| Serveurs applicatifs Oracle 19c (gestion admin./paye) : 2 | 8 | 32 Go | 1 To | Oracle Linux 8 | Oracle Database 19c Enterprise, swap ≥ 16 Go |
 | Entra Connect (synchronisation AD ↔ Entra ID) | 2 | 4 Go | 100 Go | Windows Server 2022 | Compte de service dédié, SQL Server Express (embarqué) |
 | Collecteur Microsoft Sentinel (Azure Monitor Agent) | 2 | 8 Go | 100 Go (logs) | Windows Server 2022 | Connectivité sortante HTTPS 443 vers Azure |
 | GLPI (gestion de parc / ticketing) | 2 | 4 Go | 50 Go | Ubuntu Server 22.04 LTS | PHP 8.1+, MariaDB 10.6+, Apache 2.4 |
@@ -2246,10 +2304,10 @@ condition préalable à la mise en réseau des nouvelles VM.
 
 1. **Sauvegarde complète de l'existant** : image des serveurs physiques et virtuels, export de
    l'annuaire Active Directory, sauvegarde intégrale de la base SQL Server 2012 (SolarisAid), sauvegarde
-   des configurations des équipements réseau (running-config) — condition préalable à tout retour
+   des configurations des équipements réseau (running-config), condition préalable à tout retour
    arrière.
 2. **Mise en place d'un environnement de test isolé**, réplique fonctionnelle de la production, pour
-   valider en amont la compatibilité de **SolarisAid** avec SQL Server 2022 (traitement du risque **P5**
+   valider en amont la compatibilité de SolarisAid avec SQL Server 2022 (traitement du risque P5
    du registre des risques) et le comportement des
    nouvelles règles de segmentation réseau.
 3. **Vérification des prérequis matériels et logiciels** : réception et test du matériel commandé
@@ -2257,7 +2315,7 @@ condition préalable à la mise en réseau des nouvelles VM.
    Veeam/Fortinet activées.
 4. **Communication et conduite du changement** : calendrier de migration diffusé à l'ensemble des
    collaborateurs, désignation d'un référent par service, FAQ et support dédié pendant la période de
-   bascule — mesure d'atténuation du risque **P4** (résistance au changement).
+   bascule, mesure d'atténuation du risque P4 (résistance au changement).
 5. **Formation préalable des référents pilotes** sur les nouveaux outils (Teams, SharePoint, GLPI) avant
    la généralisation.
 6. **Définition des fenêtres de maintenance**, en dehors des heures ouvrées et hors périodes de forte
@@ -2271,56 +2329,56 @@ condition préalable à la mise en réseau des nouvelles VM.
 
 ## Étapes de la migration
 
-La migration est séquencée en sept étapes, alignées sur la phase **Déploiement** du
+La migration est séquencée en sept étapes, alignées sur la phase Déploiement du
 diagramme de Gantt, chaque étape reposant sur la précédente.
 
-### Étape 1 — Réseau
+### Étape 1 : Réseau
 
-Déploiement des nouveaux équipements (Cisco Catalyst 9300/9200, FortiGate 200F HA) **en parallèle**
+Déploiement des nouveaux équipements (Cisco Catalyst 9300/9200, FortiGate 200F HA) en parallèle
 de l'infrastructure existante. Configuration du plan d'adressage VLSM et des VLAN
 (cf. architecture réseau cible). Bascule progressive
 VLAN par VLAN, avec test de connectivité systématique avant retrait de chaque équipement legacy.
 Activation des deux tunnels VPN inter-sites redondants avant toute autre migration, condition de la
 continuité des étapes suivantes.
 
-### Étape 2 — Systèmes et virtualisation
+### Étape 2 : Systèmes et virtualisation
 
 Déploiement du cluster VMware vSphere (HA/DRS) sur les deux sites. Migration des machines virtuelles
-existantes par conversion **P2V/V2V**. Mise en place de la réplication du stockage (Veeam) entre Paris et
+existantes par conversion P2V/V2V. Mise en place de la réplication du stockage (Veeam) entre Paris et
 Lyon. Ajout de nouveaux contrôleurs de domaine (Windows Server 2022) en coexistence avec l'AD 2016
 existant, puis transfert des rôles FSMO et décommissionnement des anciens contrôleurs. Les données du
 partage « sauvage » de Lyon sont reprises, puis les anciens serveurs de Lyon sont isolés deux semaines
 avant leur retrait définitif (cf. Lot I). Le serveur
 d'impression devient une machine virtuelle redondée.
 
-### Étape 3 — Identité et bureautique (Microsoft 365 / Entra ID)
+### Étape 3 : Identité et bureautique (Microsoft 365 / Entra ID)
 
 Déploiement d'Entra Connect et synchronisation hybride AD ↔ Entra ID. Migration Office 365 par vagues
 de 150 utilisateurs (pilote de 20 utilisateurs en premier lieu), avec bascule progressive de l'activation
-du **MFA obligatoire** via Conditional Access.
+du MFA obligatoire via Conditional Access.
 
-### Étape 4 — Messagerie
+### Étape 4 : Messagerie
 
-Migration hybride des boîtes Exchange 2013 vers **Exchange Online**, par lots, avec coexistence
+Migration hybride des boîtes Exchange 2013 vers Exchange Online, par lots, avec coexistence
 temporaire (double routage) le temps du basculement complet. Redirection finale des enregistrements
 MX une fois l'ensemble des boîtes migrées et validées.
 
-### Étape 5 — Cybersécurité
+### Étape 5 : Cybersécurité
 
 Déploiement de Microsoft Defender for Endpoint sur l'ensemble du parc. Connexion de l'ensemble des
-sources (pare-feu, EDR, identité, messagerie, GED) à **Microsoft Sentinel**. Activation des politiques
+sources (pare-feu, EDR, identité, messagerie, GED) à Microsoft Sentinel. Activation des politiques
 Purview DLP sur la messagerie, Teams et OneDrive ; ouverture de la GED sécurisée aux utilisateurs
 (import des documents classés, enrôlement de la double authentification). Déploiement du bastion PAM (Entra PIM) pour les comptes à
 privilèges.
 
-### Étape 6 — Application métier SolarisAid
+### Étape 6 : Application métier SolarisAid
 
-Bascule finale de la base **SolarisAid** vers le cluster SQL Server 2022 Always On, en présence de
+Bascule finale de la base SolarisAid vers le cluster SQL Server 2022 Always On, en présence de
 l'éditeur du progiciel. Exécution du jeu de tests de non-régression métier avant ouverture aux
-utilisateurs. Cette étape, la plus sensible du projet (risque **P5**), est réalisée en fenêtre de
+utilisateurs. Cette étape, la plus sensible du projet (risque P5), est réalisée en fenêtre de
 maintenance nocturne avec plan de retour arrière activable en moins d'une heure.
 
-### Étape 7 — Postes clients
+### Étape 7 : Postes clients
 
 Déploiement des nouvelles images Windows 11 (client lourd), des postes clients légers/VDI (VMware
 Horizon) et des Mac des équipes de création, par vagues de service, après validation du groupe pilote
@@ -2344,20 +2402,20 @@ jusqu'à validation par l'utilisateur, puis décommissionnement du matériel obs
 
 ### Période d'hypercare
 
-Une période d'**hypercare de deux semaines** suit la mise en production généralisée : support renforcé
+Une période d'hypercare de deux semaines suit la mise en production généralisée : support renforcé
 (présence sur site des ingénieurs MOM-TECH), suivi quotidien des tickets GLPI, ajustement des règles de
 détection Sentinel pour réduire les faux positifs, et point quotidien avec la DSI de Solaris.
 
 ### Validation formelle
 
-L'ensemble de ces tests alimente le **cahier de tests** et donne lieu au **procès-verbal de recette**
+L'ensemble de ces tests alimente le cahier de tests et donne lieu au procès-verbal de recette
 (cf. Recette), condition de la validation contractuelle du
 projet par Solaris.
 
 ## Éléments à surveiller
 
 Au-delà de la période d'hypercare, les indicateurs suivants sont intégrés à la supervision continue
-(PRTG, GLPI, Microsoft Sentinel — cf. Lot H) et font
+(PRTG, GLPI, Microsoft Sentinel, cf. Lot H) et font
 l'objet d'un reporting régulier à la DSI de Solaris dans le cadre du
 contrat de maintenance.
 
@@ -2385,11 +2443,11 @@ définis en phase de pilotage, désormais utilisés en régime de fonctionnement
 
 ## Bilan financier, recette et conclusion
 
-- Bilan financier — investissement (CAPEX) et facturation récurrente (OPEX),
+- Bilan financier : investissement (CAPEX) et facturation récurrente (OPEX),
   au regard du budget annuel de 12 M€ fixé par le cahier des charges.
-- Contrat de maintenance — niveaux de service et obligations MOM-TECH/Solaris.
-- Recette — cahier de tests et procès-verbal de recette.
-- Conclusion — synthèse du dossier au regard des objectifs initiaux.
+- Contrat de maintenance : niveaux de service et obligations MOM-TECH/Solaris.
+- Recette : cahier de tests et procès-verbal de recette.
+- Conclusion : synthèse du dossier au regard des objectifs initiaux.
 
 ## Bilan financier
 
@@ -2406,13 +2464,13 @@ définis en phase de pilotage, désormais utilisés en régime de fonctionnement
 | Licences Microsoft 365 E5 (980 utilisateurs, 1ʳᵉ année) | 57 €/utilisateur/mois × 980 × 12 mois | 670 320 € |
 | Bases de données (Lot 5) | Licences SQL Server 2022 Enterprise (Always On), migration Oracle 19c | 380 000 € |
 | VOIP (Lot 6) | Licences Teams Phone + SBC | 120 000 € |
-| Prestations d'ingénierie MOM-TECH | Audit, conception, déploiement, recette — 4 ingénieurs × 6 mois | 480 000 € |
+| Prestations d'ingénierie MOM-TECH | Audit, conception, déploiement, recette : 4 ingénieurs × 6 mois | 480 000 € |
 | Formation | Utilisateurs et équipes techniques internes | 90 000 € |
 | **Sous-total** | | **4 520 320 €** |
 | Marge pour aléas (cf. risque **P3**, registre des risques) | 10 % | 452 032 € |
 | **Total investissement (CAPEX)** | | **≈ 4 972 000 €** |
 
-### 2. Facturation récurrente (OPEX — contrat de maintenance)
+### 2. Facturation récurrente (OPEX : contrat de maintenance)
 
 | Poste | Coût mensuel | Coût annuel |
 |---|---:|---:|
@@ -2426,12 +2484,12 @@ définis en phase de pilotage, désormais utilisés en régime de fonctionnement
 
 ### 3. Analyse au regard du budget contractuel
 
-Le cahier des charges indique que Solaris dispose d'un **budget annuel de 12 000 000 €** destiné à la
+Le cahier des charges indique que Solaris dispose d'un budget annuel de 12 000 000 € destiné à la
 maintenance de son système d'information (tous postes confondus).
 
-- L'investissement initial (CAPEX, ≈ 5,0 M€) est un coût **ponctuel**, amorti sur la durée du projet
+- L'investissement initial (CAPEX, ≈ 5,0 M€) est un coût ponctuel, amorti sur la durée du projet
   (6 mois) et financé sur l'exercice budgétaire en cours.
-- Le coût de fonctionnement récurrent (OPEX, ≈ 1,6 M€/an) représente environ **13 %** du budget annuel
+- Le coût de fonctionnement récurrent (OPEX, ≈ 1,6 M€/an) représente environ 13 % du budget annuel
   disponible, laissant une marge significative pour les autres postes de dépenses IT de Solaris
   (applicatifs métiers, autres projets, personnel interne).
 
@@ -2443,7 +2501,7 @@ rapport à la situation antérieure, malgré l'investissement initial.
 
 ### 4. Gains de performance et économies attendues
 
-Le cahier des charges (§3.1) demande de chiffrer les **gains de performance** : hausse de productivité,
+Le cahier des charges (§3.1) demande de chiffrer les gains de performance : hausse de productivité,
 délai réduit ou dysfonctionnement supprimé. Les valeurs ci-dessous sont des estimations établies à partir
 de l'audit ; les sondes de supervision du Lot H les
 mesurent avant et après la migration.
@@ -2462,13 +2520,13 @@ mesurent avant et après la migration.
 
 **Entre les soussignés :**
 
-La société **MOM-TECH**, représentée par son Chef de projet en sa qualité d'intervenant,
+La société MOM-TECH, représentée par son Chef de projet en sa qualité d'intervenant,
 
 Ci-après dénommée « le Prestataire », d'une part,
 
 **Et :**
 
-La société **Solaris**, représentée par sa Directrice/son Directeur des Systèmes d'Information en sa
+La société Solaris, représentée par sa Directrice/son Directeur des Systèmes d'Information en sa
 qualité d'intervenant,
 
 Ci-après dénommée « le Client », d'autre part,
@@ -2477,34 +2535,34 @@ Dénommées conjointement « Les parties », il a été préalablement exposé c
 est un contrat de maintenance et de support informatique faisant suite au projet de migration et de
 sécurisation du système d'information de Solaris.
 
-### Article 1 — Objet
+### Article 1 : Objet
 
 Le présent contrat a pour objet de définir les conditions dans lesquelles le Prestataire assure la
 maintenance préventive et corrective de l'infrastructure déployée (réseau, systèmes, virtualisation,
 cybersécurité) ainsi que l'astreinte du SOC, décrits dans les propositions de solutions.
 
-### Article 2 — Durée
+### Article 2 : Durée
 
-Le présent contrat est conclu pour une durée initiale de **trois ans**, à compter du procès-verbal de
+Le présent contrat est conclu pour une durée initiale de trois ans, à compter du procès-verbal de
 recette (cf. Recette), renouvelable par tacite reconduction par périodes d'un an, sauf
 dénonciation par l'une des parties avec un préavis de trois mois.
 
-### Article 3 — Obligations du Prestataire
+### Article 3 : Obligations du Prestataire
 
 Le Prestataire s'engage à :
 
-- assurer la **maintenance préventive** (supervision continue, application des correctifs de sécurité,
+- assurer la maintenance préventive (supervision continue, application des correctifs de sécurité,
   contrôle des sauvegardes et de la réplication PRA/PCA) ;
-- assurer la **maintenance corrective** sur incident, selon les niveaux de service définis à l'Article 4 ;
-- maintenir une **astreinte SOC 24/7** pour les incidents de sécurité critiques ;
-- fournir un **reporting mensuel** des indicateurs de service (disponibilité, incidents, tickets traités) à
+- assurer la maintenance corrective sur incident, selon les niveaux de service définis à l'Article 4 ;
+- maintenir une astreinte SOC 24/7 pour les incidents de sécurité critiques ;
+- fournir un reporting mensuel des indicateurs de service (disponibilité, incidents, tickets traités) à
   la DSI de Solaris ;
-- réaliser une **revue de sécurité trimestrielle** et un **test d'intrusion annuel**
+- réaliser une revue de sécurité trimestrielle et un test d'intrusion annuel
   (cf. Lot F) ;
-- assurer une **veille technologique** en matière d'infrastructure, d'intelligence artificielle et de
+- assurer une veille technologique en matière d'infrastructure, d'intelligence artificielle et de
   cybersécurité, conformément à l'article 3.1 du cahier des charges.
 
-### Article 4 — Niveaux de service (SLA)
+### Article 4 : Niveaux de service (SLA)
 
 | Criticité | Exemple | Délai de prise en charge | Délai de résolution cible |
 |---|---|---|---|
@@ -2513,22 +2571,22 @@ Le Prestataire s'engage à :
 | Mineure | Incident sans impact utilisateur direct | 4 heures | 2 jours ouvrés |
 | Demande standard | Demande d'évolution mineure, question d'exploitation | 1 jour ouvré | Selon planification |
 
-Le non-respect des délais de résolution cibles pour les incidents de criticité **critique** et **majeure**
+Le non-respect des délais de résolution cibles pour les incidents de criticité critique et majeure
 donne lieu à des pénalités contractuelles, définies en annexe financière du contrat.
 
-### Article 5 — Obligations du Client
+### Article 5 : Obligations du Client
 
 Le Client s'engage à désigner un référent technique disponible pour les échanges avec le Prestataire, à
 faciliter l'accès aux locaux et aux équipements pour les interventions programmées, et à respecter les
 échéances de paiement définies à l'Article 6.
 
-### Article 6 — Prix et facturation
+### Article 6 : Prix et facturation
 
 Conformément au bilan financier, la facturation récurrente s'élève à
 **≈ 134 260 € par mois** (licences, maintenance réseau, astreinte SOC, maintenance infrastructure,
 sauvegarde/réplication, licences de création), payable mensuellement à terme échu.
 
-### Article 7 — Confidentialité
+### Article 7 : Confidentialité
 
 Le Prestataire s'engage à respecter la confidentialité des données sensibles et personnelles auxquelles
 il pourrait avoir accès dans le cadre de ses interventions, conformément au RGPD, au secret des affaires
@@ -2536,7 +2594,7 @@ et aux règles de protection des informations nucléaires,
 et à faire signer une clause de confidentialité à l'ensemble de ses collaborateurs intervenant sur le
 périmètre Solaris.
 
-### Article 8 — Résiliation
+### Article 8 : Résiliation
 
 Le contrat peut être résilié de plein droit par l'une des parties en cas de manquement grave de l'autre
 partie à ses obligations, après mise en demeure restée infructueuse pendant trente jours.
@@ -2610,15 +2668,14 @@ dispositif de détection et de continuité (pas de SOC, pas de PRA/PCA formalis�
 insuffisante des données sensibles (pas de MFA, pas de GED sécurisée).
 
 MOM-TECH a répondu à chacun de ces constats par une architecture cible cohérente,
-construite autour de trois piliers technologiques limitant la fragmentation des éditeurs : Cisco/Fortinet
+construite autour de trois familles de technologies qui limitent le nombre d'éditeurs : Cisco/Fortinet
 pour le réseau, VMware/Veeam pour la virtualisation et le PRA/PCA, et un socle Microsoft 365 E5/Entra ID
-pour l'identité, la bureautique et une large part de la cybersécurité — complété par **Microsoft
-Sentinel**, SOC exploitant la détection assistée par intelligence artificielle, cœur de métier de
-MOM-TECH.
+pour l'identité, la bureautique et une large part de la cybersécurité, complété par Microsoft
+Sentinel pour le SOC, avec une détection assistée par intelligence artificielle.
 
 Le plan de migration en sept étapes, construit sur un principe de coexistence
-progressive, a permis d'atteindre l'exigence centrale du cahier des charges : **aucun arrêt total d'un
-service** pendant toute la durée du projet. La recette confirme la conformité de
+progressive, a permis d'atteindre l'exigence centrale du cahier des charges : aucun arrêt total d'un
+service pendant toute la durée du projet. La recette confirme la conformité de
 l'ensemble des lots aux exigences du cahier des charges.
 
 ### Résultats au regard des objectifs initiaux
@@ -2636,14 +2693,14 @@ l'ensemble des lots aux exigences du cahier des charges.
 ### Perspectives
 
 Conformément à l'article 3.1 du cahier des charges, MOM-TECH poursuit dans le cadre du
-contrat de maintenance une **veille technologique continue** en matière
+contrat de maintenance une veille technologique continue en matière
 d'infrastructure, d'intelligence artificielle et de cybersécurité, avec deux axes prioritaires identifiés
 pour les prochaines évolutions :
 
-- l'usage de l'**intelligence artificielle** au service des plateformes : prévision des volumes de
+- l'usage de l'intelligence artificielle au service des plateformes : prévision des volumes de
   déchets à prendre en charge en situation de crise et détection d'anomalies dans les registres de
   traçabilité, à partir des données déjà centralisées ;
-- l'évaluation d'une architecture **cloud souverain** pour les données les plus sensibles, à mesure que
+- l'évaluation d'une architecture cloud souverain pour les données les plus sensibles, à mesure que
   l'offre française/européenne se consolide, en cohérence avec les exigences de souveraineté
   numérique propres aux informations de la plateforme radioactive.
 
@@ -2660,287 +2717,43 @@ d'évolution continue du système d'information de Solaris.
 
 ## Procédures détaillées
 
-Conformément aux exigences du dossier de mise en situation, cette section fournit :
+Cette section détaille la procédure complète du lot complémentaire approfondi, le
+Lot 1, Stockage et sauvegarde (Veeam Backup & Replication). La
+procédure de configuration du commutateur de cœur N3 (Cisco Catalyst 9300, site de Paris : VLAN, routage
+inter-VLAN, spanning-tree, sécurisation, supervision) figure en annexe C.
 
-- la procédure complète de configuration du commutateur cœur N3
-  (Cisco Catalyst 9300, site de Paris) ;
-- la procédure complète du lot complémentaire approfondi — Lot 1, Stockage et sauvegarde
-  (Veeam Backup & Replication).
-
-Ces deux procédures s'appuient directement sur le plan d'adressage VLSM
+Ces procédures s'appuient directement sur le plan d'adressage VLSM
 et les prérequis techniques d'installation définis
 précédemment dans le dossier.
 
-## Procédure de configuration du commutateur cœur N3 (Cisco Catalyst 9300 — site de Paris)
-
-### 1. Contexte et objectifs
-
-Cette procédure détaille la configuration complète du **cœur de réseau N3** du siège de Paris,
-constitué de deux commutateurs **Cisco Catalyst 9300** montés en **stack (StackWise)**, formant un
-plan de commutation et de gestion unique — condition de suppression du point de défaillance unique
-identifié lors de l'audit (constat **R1**, cf. audit réseau).
-
-Elle couvre : la mise en stack, la configuration de base, la création des VLAN et des interfaces
-virtuelles (SVI) selon le plan d'adressage VLSM, le
-relais DHCP, la sécurisation des accès et la supervision. La même méthode est répliquée à l'identique
-sur le cœur de réseau du site de Lyon, avec le plan d'adressage propre à ce site.
-
-### 2. Prérequis
-
-- 2 commutateurs Cisco Catalyst 9300, firmware **IOS-XE 17.x**, licences **DNA Advantage**.
-- 1 câble de stack StackWise entre les deux commutateurs.
-- Accès console (câble console RJ45/USB) pour la configuration initiale.
-- Plan d'adressage VLSM du site de Paris (cf. architecture réseau cible).
-- Serveurs DHCP/DNS déjà positionnés dans le VLAN 30 (cf. prérequis d'installation).
-
-### 3. Étape 1 — Mise en stack des deux commutateurs
-
-Connexion physique des deux commutateurs via le câble StackWise, puis vérification de la formation du
-stack :
-
-```
-Switch> enable
-Switch# show switch
-Switch/Stack Mac Address : xxxx.xxxx.xxxx
-Switch#   Role     Priority   State
- *1       Active     15       Ready
-  2       Standby    14       Ready
-```
-
-Le commutateur avec la priorité la plus élevée devient le membre **actif** (plan de contrôle). La
-priorité peut être ajustée pour forcer le rôle actif sur un membre déterminé :
-
-```
-Switch(config)# switch 1 priority 15
-Switch(config)# switch 2 priority 14
-```
-
-### 4. Étape 2 — Configuration de base
-
-```
-Switch> enable
-Switch# configure terminal
-Switch(config)# hostname CORE-PARIS
-CORE-PARIS(config)# enable secret <mot_de_passe_complexe>
-CORE-PARIS(config)# banner motd #
-ACCES RESERVE - SOLARIS - Toute connexion non autorisee est interdite et tracee.
-#
-CORE-PARIS(config)# username admmomtech privilege 15 secret <mot_de_passe_complexe>
-CORE-PARIS(config)# ip domain-name solaris.internal
-CORE-PARIS(config)# crypto key generate rsa modulus 2048
-CORE-PARIS(config)# line vty 0 15
-CORE-PARIS(config-line)# transport input ssh
-CORE-PARIS(config-line)# login local
-CORE-PARIS(config-line)# exec-timeout 5 0
-CORE-PARIS(config-line)# exit
-CORE-PARIS(config)# ntp server 10.10.4.65
-CORE-PARIS(config)# logging host 10.10.4.70
-CORE-PARIS(config)# logging trap informational
-```
-
-*Explication :* l'accès en gestion (Telnet) est désactivé au profit du **SSH uniquement**, avec
-authentification locale et déconnexion automatique après 5 minutes d'inactivité — conforme au constat
-d'audit sur l'absence de durcissement des accès d'administration (VLAN 99).
-
-### 5. Étape 3 — Création des VLAN
-
-```
-CORE-PARIS(config)# vlan 10
-CORE-PARIS(config-vlan)# name BUREAUTIQUE
-CORE-PARIS(config-vlan)# exit
-CORE-PARIS(config)# vlan 20
-CORE-PARIS(config-vlan)# name METIER-SOLARISAID
-CORE-PARIS(config-vlan)# exit
-CORE-PARIS(config)# vlan 30
-CORE-PARIS(config-vlan)# name SERVEURS
-CORE-PARIS(config-vlan)# exit
-CORE-PARIS(config)# vlan 40
-CORE-PARIS(config-vlan)# name WIFI-INVITES
-CORE-PARIS(config-vlan)# exit
-CORE-PARIS(config)# vlan 50
-CORE-PARIS(config-vlan)# name VOIP
-CORE-PARIS(config-vlan)# exit
-CORE-PARIS(config)# vlan 99
-CORE-PARIS(config-vlan)# name MANAGEMENT
-CORE-PARIS(config-vlan)# exit
-```
-
-### 6. Étape 4 — Configuration des interfaces
-
-#### Liaisons montantes vers la distribution (trunk)
-
-```
-CORE-PARIS(config)# interface range TenGigabitEthernet1/0/1-2
-CORE-PARIS(config-if-range)# switchport mode trunk
-CORE-PARIS(config-if-range)# switchport trunk allowed vlan 10,20,30,40,50,99
-CORE-PARIS(config-if-range)# channel-group 1 mode active
-CORE-PARIS(config-if-range)# exit
-CORE-PARIS(config)# interface Port-channel1
-CORE-PARIS(config-if)# description LIEN-DISTRIBUTION-LACP
-CORE-PARIS(config-if)# exit
-```
-
-*Explication :* les deux liaisons vers la distribution sont agrégées en **LACP (Port-channel)**, apportant
-à la fois de la bande passante supplémentaire et une tolérance de panne sur un lien physique.
-
-### 7. Étape 5 — Interfaces virtuelles (SVI) et routage inter-VLAN
-
-```
-CORE-PARIS(config)# ip routing
-CORE-PARIS(config)# interface Vlan10
-CORE-PARIS(config-if)# description BUREAUTIQUE
-CORE-PARIS(config-if)# ip address 10.10.0.1 255.255.252.0
-CORE-PARIS(config-if)# exit
-CORE-PARIS(config)# interface Vlan20
-CORE-PARIS(config-if)# description METIER-SOLARISAID
-CORE-PARIS(config-if)# ip address 10.10.4.1 255.255.255.192
-CORE-PARIS(config-if)# exit
-CORE-PARIS(config)# interface Vlan30
-CORE-PARIS(config-if)# description SERVEURS
-CORE-PARIS(config-if)# ip address 10.10.4.65 255.255.255.224
-CORE-PARIS(config-if)# exit
-CORE-PARIS(config)# interface Vlan40
-CORE-PARIS(config-if)# description WIFI-INVITES
-CORE-PARIS(config-if)# ip address 10.10.8.1 255.255.255.0
-CORE-PARIS(config-if)# exit
-CORE-PARIS(config)# interface Vlan50
-CORE-PARIS(config-if)# description VOIP
-CORE-PARIS(config-if)# ip address 10.10.10.1 255.255.254.0
-CORE-PARIS(config-if)# exit
-CORE-PARIS(config)# interface Vlan99
-CORE-PARIS(config-if)# description MANAGEMENT
-CORE-PARIS(config-if)# ip address 10.10.12.1 255.255.255.192
-CORE-PARIS(config-if)# exit
-```
-
-*Explication :* chaque SVI reprend exactement l'adressage défini dans le
-plan VLSM, l'adresse `.1` de
-chaque sous-réseau étant systématiquement réservée à la passerelle.
-
-### 8. Étape 6 — Relais DHCP (IP Helper)
-
-Les serveurs DHCP étant hébergés dans le VLAN 30 (10.10.4.66 et 10.10.4.67, cf.
-prérequis d'installation), chaque SVI cliente doit relayer les
-requêtes DHCP broadcast vers ces serveurs :
-
-```
-CORE-PARIS(config)# interface Vlan10
-CORE-PARIS(config-if)# ip helper-address 10.10.4.66
-CORE-PARIS(config-if)# ip helper-address 10.10.4.67
-CORE-PARIS(config-if)# exit
-CORE-PARIS(config)# interface Vlan40
-CORE-PARIS(config-if)# ip helper-address 10.10.4.66
-CORE-PARIS(config-if)# exit
-CORE-PARIS(config)# interface Vlan50
-CORE-PARIS(config-if)# ip helper-address 10.10.4.66
-CORE-PARIS(config-if)# exit
-```
-
-*Explication :* le VLAN 20 (métier) et le VLAN 99 (management) ne disposent volontairement pas de
-relais DHCP : les hôtes qui y résident (serveurs applicatifs, équipements réseau) reçoivent une adresse
-**IP fixe**, conformément à la politique de sécurité (traçabilité renforcée sur ces segments sensibles).
-
-### 9. Étape 7 — Sécurisation
-
-#### Ports d'accès (postes utilisateurs)
-
-```
-CORE-PARIS(config)# interface range GigabitEthernet1/0/1-48
-CORE-PARIS(config-if-range)# switchport mode access
-CORE-PARIS(config-if-range)# switchport access vlan 10
-CORE-PARIS(config-if-range)# switchport port-security
-CORE-PARIS(config-if-range)# switchport port-security maximum 2
-CORE-PARIS(config-if-range)# switchport port-security violation restrict
-CORE-PARIS(config-if-range)# spanning-tree portfast
-CORE-PARIS(config-if-range)# spanning-tree bpduguard enable
-CORE-PARIS(config-if-range)# exit
-```
-
-#### Protections réseau complémentaires
-
-```
-CORE-PARIS(config)# spanning-tree mode rapid-pvst
-CORE-PARIS(config)# ip dhcp snooping
-CORE-PARIS(config)# ip dhcp snooping vlan 10,40,50
-CORE-PARIS(config)# ip arp inspection vlan 10,40,50
-```
-
-#### ACL d'isolement du VLAN invités (VLAN 40)
-
-```
-CORE-PARIS(config)# ip access-list extended ACL-INVITES
-CORE-PARIS(config-ext-nacl)# deny ip 10.10.8.0 0.0.0.255 10.10.0.0 0.0.15.255
-CORE-PARIS(config-ext-nacl)# permit ip any any
-CORE-PARIS(config-ext-nacl)# exit
-CORE-PARIS(config)# interface Vlan40
-CORE-PARIS(config-if)# ip access-group ACL-INVITES in
-CORE-PARIS(config-if)# exit
-```
-
-*Explication :* cette ACL interdit tout trafic du VLAN invités vers l'ensemble des VLAN internes de
-Solaris (10.10.0.0/20), tout en autorisant la sortie vers Internet — conforme au constat d'audit R5 et à
-la segmentation définie dans l'architecture réseau cible.
-Une ACL similaire, plus stricte, isole le VLAN 20 (métier) de manière à n'autoriser que les flux
-applicatifs strictement nécessaires entre les postes métier et les serveurs SolarisAid.
-
-### 10. Étape 8 — Supervision
-
-```
-CORE-PARIS(config)# snmp-server community <chaine_lecture_seule> RO
-CORE-PARIS(config)# snmp-server host 10.10.4.68 version 2c <chaine_lecture_seule>
-CORE-PARIS(config)# snmp-server enable traps
-CORE-PARIS(config)# logging host 10.10.4.69
-CORE-PARIS(config)# logging trap informational
-```
-
-*Explication :* le commutateur est déclaré comme équipement supervisé dans **PRTG** (10.10.4.68) et
-envoie ses journaux vers le collecteur **Microsoft Sentinel** (10.10.4.69), conformément au
-Lot H et au SOC.
-
-### 11. Étape 9 — Vérification
-
-```
-CORE-PARIS# show vlan brief
-CORE-PARIS# show ip interface brief
-CORE-PARIS# show etherchannel summary
-CORE-PARIS# show ip dhcp snooping
-CORE-PARIS# show spanning-tree summary
-CORE-PARIS# copy running-config startup-config
-```
-
-La configuration est sauvegardée en mémoire non volatile (`startup-config`) puis exportée et versionnée
-dans GLPI (documentation technique) conformément au Lot I.
-Un test de connectivité inter-VLAN et un test de bascule du stack (arrêt contrôlé du membre actif)
-concluent la procédure, conformément au cahier de tests (T01).
-
-## Procédure du lot complémentaire approfondi — Lot 1 : Stockage et sauvegarde
+## Procédure du lot complémentaire approfondi : Lot 1 : Stockage et sauvegarde
 
 ### 1. Contexte et objectifs
 
 Cette procédure détaille la mise en œuvre complète de la solution de stockage et de sauvegarde retenue
 au Lot 1, qui
-corrige les constats d'audit **S1** (baie unique) et **S2** (sauvegardes sans copie externalisée) et
+corrige les constats d'audit S1 (baie unique) et S2 (sauvegardes sans copie externalisée) et
 conditionne le PRA/PCA (Lot G). Elle couvre : le déploiement du
 serveur Veeam, la déclaration de l'infrastructure de sauvegarde, la configuration de la réplication
-inter-sites, la mise en œuvre de la règle **3-2-1-1**, et la procédure de test de restauration.
+inter-sites, la mise en œuvre de la règle 3-2-1-1, et la procédure de test de restauration.
 
 ### 2. Prérequis
 
-- Serveur **Veeam Backup & Replication** (Windows Server 2022, 8 vCPU / 32 Go RAM, cf.
+- Serveur Veeam Backup & Replication (Windows Server 2022, 8 vCPU / 32 Go RAM, cf.
   prérequis d'installation).
-- Cluster **VMware vSphere** opérationnel sur les deux sites (Paris/Lyon), avec vCenter Server 8.0.
+- Cluster VMware vSphere opérationnel sur les deux sites (Paris/Lyon), avec vCenter Server 8.0.
 - Baie de stockage principale (Paris) et baie secondaire (Lyon) accessibles en réseau au serveur Veeam.
 - Compte de service disposant des droits d'administration sur vCenter.
 - Accès réseau sortant HTTPS 443 vers le stockage objet cloud (dépôt immuable).
 
-### 3. Étape 1 — Installation et connexion à l'infrastructure de virtualisation
+### 3. Étape 1 : Installation et connexion à l'infrastructure de virtualisation
 
-1. Installer le rôle **Veeam Backup & Replication** sur le serveur dédié (VLAN 30 — Serveurs).
-2. Depuis la console Veeam : **Backup Infrastructure → Managed Servers → Add Server → VMware vSphere**,
+1. Installer le rôle Veeam Backup & Replication sur le serveur dédié (VLAN 30 : Serveurs).
+2. Depuis la console Veeam : Backup Infrastructure → Managed Servers → Add Server → VMware vSphere,
    renseigner l'adresse du vCenter Server de Paris, puis répéter l'opération pour le vCenter de Lyon.
 3. Vérifier la découverte des hôtes ESXi et des machines virtuelles sur les deux sites.
 
-### 4. Étape 2 — Déclaration des dépôts de sauvegarde (Backup Repositories)
+### 4. Étape 2 : Déclaration des dépôts de sauvegarde (Backup Repositories)
 
 | Dépôt | Type | Localisation | Rôle |
 |---|---|---|---|
@@ -2956,12 +2769,12 @@ Backup Infrastructure → Backup Repositories → Add Repository
     → nommer "REPO-CLOUD-IMMUABLE"
 ```
 
-*Explication :* l'activation de l'option **Immutability** verrouille les fichiers de sauvegarde en écriture
+*Explication :* l'activation de l'option Immutability verrouille les fichiers de sauvegarde en écriture
 pendant la durée définie (30 jours) : même un compte administrateur compromis ne peut ni modifier ni
-supprimer ces sauvegardes avant expiration du verrou — protection déterminante contre les
+supprimer ces sauvegardes avant expiration du verrou, protection déterminante contre les
 rançongiciels qui ciblent en priorité les sauvegardes.
 
-### 5. Étape 3 — Configuration du job de réplication (PRA/PCA)
+### 5. Étape 3 : Configuration du job de réplication (PRA/PCA)
 
 ```
 Home → Replication Job → Virtual Machine
@@ -2972,10 +2785,10 @@ Home → Replication Job → Virtual Machine
   → Réseau de réplication : dédié (VLAN 30, flux chiffré)
 ```
 
-*Explication :* l'intervalle de 15 minutes correspond exactement au **RPO cible** défini pour les services
-critiques dans le Lot G — PRA/PCA.
+*Explication :* l'intervalle de 15 minutes correspond exactement au RPO cible défini pour les services
+critiques dans le Lot G, PRA/PCA.
 
-### 6. Étape 4 — Configuration des jobs de sauvegarde (règle 3-2-1-1)
+### 6. Étape 4 : Configuration des jobs de sauvegarde (règle 3-2-1-1)
 
 #### Job de sauvegarde principale
 
@@ -3000,12 +2813,12 @@ Home → Backup Copy Job → Virtual Machine
   → Fenêtre de copie : en dehors des heures ouvrées
 ```
 
-*Explication :* ce schéma applique intégralement la règle **3-2-1-1** définie au
+*Explication :* ce schéma applique intégralement la règle 3-2-1-1 définie au
 Lot 1 :
-**3** copies (production + Lyon + cloud), sur **2** types de support (disque SAN + stockage objet), **1**
-copie hors site (Lyon), **1** copie immuable (cloud).
+**3** copies (production + Lyon + cloud), sur 2 types de support (disque SAN + stockage objet), 1
+copie hors site (Lyon), 1 copie immuable (cloud).
 
-### 7. Étape 5 — Vérification automatisée (SureBackup)
+### 7. Étape 5 : Vérification automatisée (SureBackup)
 
 ```
 Home → SureBackup Job
@@ -3017,25 +2830,25 @@ Home → SureBackup Job
 ```
 
 *Explication :* SureBackup démarre automatiquement les VM restaurées dans un environnement réseau
-isolé et exécute des tests applicatifs, garantissant que les sauvegardes sont **réellement restaurables**
-et non uniquement présentes sur le dépôt — répondant directement au principe retenu dans le
+isolé et exécute des tests applicatifs, garantissant que les sauvegardes sont réellement restaurables
+et non uniquement présentes sur le dépôt, répondant directement au principe retenu dans le
 Lot 1 (« une
 sauvegarde non testée n'est pas une sauvegarde »).
 
-### 8. Étape 6 — Procédure de test de restauration manuelle (trimestrielle)
+### 8. Étape 6 : Procédure de test de restauration manuelle (trimestrielle)
 
-1. Sélectionner un point de restauration récent dans la console Veeam (**Home → Restore → Entire VM**).
+1. Sélectionner un point de restauration récent dans la console Veeam (Home → Restore → Entire VM).
 2. Restaurer vers un environnement de test isolé (réseau sans accès à la production).
 3. Démarrer la VM restaurée et vérifier l'intégrité des données (contrôle applicatif, contrôle de
    cohérence de la base pour SolarisAid).
-4. Consigner le résultat dans un **procès-verbal de test de restauration** (date, VM testée, durée de
+4. Consigner le résultat dans un procès-verbal de test de restauration (date, VM testée, durée de
    restauration constatée, conformité au RTO cible, anomalies éventuelles).
 5. Archiver le procès-verbal dans GLPI (documentation technique, cf.
    Lot I).
 
-### 9. Étape 7 — Supervision
+### 9. Étape 7 : Supervision
 
-Les jobs de sauvegarde et de réplication sont supervisés via **PRTG** (sonde Veeam dédiée) et génèrent
+Les jobs de sauvegarde et de réplication sont supervisés via PRTG (sonde Veeam dédiée) et génèrent
 une alerte en cas d'échec ou de dépassement de la fenêtre de sauvegarde, conformément aux
 éléments à surveiller définis pour la phase post-migration.
 
@@ -3043,7 +2856,7 @@ une alerte en cas d'échec ou de dépassement de la fenêtre de sauvegarde, conf
 
 À l'issue de cette procédure, Solaris dispose d'un dispositif de sauvegarde conforme à la règle
 3-2-1-1, testé automatiquement chaque semaine (SureBackup) et manuellement chaque trimestre, avec une
-protection anti-rançongiciel effective (copie immuable) — élément validé lors de la recette (test **T04**,
+protection anti-rançongiciel effective (copie immuable), élément validé lors de la recette (test T04,
 cf. Recette).
 
 ```{=openxml}
@@ -3052,25 +2865,25 @@ cf. Recette).
 
 # 10. Maquette Cisco Packet Tracer
 
-## Maquette Cisco Packet Tracer — Solaris / MOM-TECH
+## Maquette Cisco Packet Tracer : Solaris / MOM-TECH
 
 Cette section adapte l'architecture cible du dossier en une maquette
 **construite et testable dans Cisco Packet Tracer (PT)**, logiciel de simulation réseau Cisco. Elle
 fournit le plan d'équipements, le câblage, le plan d'adressage, les configurations CLI (Command Line
-Interface — ligne de commande) complètes de chaque équipement et le plan de test. Elle sert de **preuve
-par la pratique** des choix du Lot A : redondance du cœur de réseau (HSRP), segmentation en VLAN,
+Interface, ligne de commande) complètes de chaque équipement et le plan de test. Elle sert de preuve
+par la pratique des choix du Lot A : redondance du cœur de réseau (HSRP), segmentation en VLAN,
 routage inter-VLAN, filtrage, NAT et liaison inter-site.
 
-![Maquette Packet Tracer — sites de Paris et de Lyon reliés par un FAI simulé](docs/10-packet-tracer/maquette-packet-tracer.png)
+![Maquette Packet Tracer, sites de Paris et de Lyon reliés par un FAI simulé](docs/10-packet-tracer/maquette-packet-tracer.png)
 
-- 01 — Topologie et câblage
-- 02 — Plan d'adressage
-- 03 — Guide de construction pas-à-pas
-- 04 — Configuration des serveurs et postes
-- 05 — Plan de test
-- 06 — Résultats de la recette — procès-verbal, anomalies corrigées, limites
-- 07 — Journal brut de la recette
-- configs/ — un fichier `.txt` par équipement réseau, prêt à copier-coller dans sa console
+- 01, Topologie et câblage
+- 02, Plan d'adressage
+- 03, Guide de construction pas-à-pas
+- 04, Configuration des serveurs et postes
+- 05, Plan de test
+- 06, Résultats de la recette : procès-verbal, anomalies corrigées, limites
+- 07, Journal brut de la recette
+- configs/ : un fichier `.txt` par équipement réseau, prêt à copier-coller dans sa console
 
 ### Pourquoi les équipements diffèrent du dossier "réel"
 
@@ -3080,43 +2893,43 @@ FortiGate) qui n'existent pas dans le catalogue de Packet Tracer. La maquette ut
 
 | Rôle | Dossier (cible réelle) | Maquette Packet Tracer |
 |---|---|---|
-| Cœur de réseau (N3) | Cisco Catalyst 9300 en stack | 2 × Switch multicouche **3560-24PS** en **HSRP** (Hot Standby Router Protocol — protocole de redondance de passerelle) |
+| Cœur de réseau (N3) | Cisco Catalyst 9300 en stack | 2 × Switch multicouche **3560-24PS** en **HSRP** (Hot Standby Router Protocol : protocole de redondance de passerelle) |
 | Distribution / Accès | Cisco Catalyst 9200 | Switch **2960-24TT** |
 | Pare-feu périmétrique | Fortinet FortiGate 200F en cluster HA | **ASA 5505** (pare-feu Cisco, un par site) |
 | Routeur de bordure | Intégré au pare-feu | Routeur **1941/2911** |
 | Borne Wi-Fi | Cisco Aironet 2802 | **AccessPoint-PT** |
 | Serveurs (AD/DNS/DHCP, fichiers) | Windows Server 2022 | **Server-PT** (services configurables par onglet GUI) |
 
-### Simplifications assumées (à annoncer en soutenance)
+### Simplifications de la maquette
 
 - **Un seul pare-feu par site** (pas de cluster HA) : la redondance de la maquette porte sur le cœur de
   réseau (HSRP) et sur le double lien FAI (Fournisseur d'Accès à Internet), pas sur le pare-feu lui-même.
   La configuration HA du pare-feu reste documentée dans le Lot A du dossier.
 - **Redondance de l'uplink cœur → pare-feu à Paris** : l'ASA 5505 en licence de base n'accepte que
   2 VLAN actifs (inside/outside), donc pas de trunk vers le cœur. Les deux ports internes disponibles
-  de l'ASA (Ethernet0/1 et 0/2) sont donc affectés au **même VLAN "inside"**, formant un petit segment
-  partagé (VLAN 100, transit) auquel CORE-PARIS-SW1 **et** CORE-PARIS-SW2 sont directement raccordés :
+  de l'ASA (Ethernet0/1 et 0/2) sont donc affectés au même VLAN "inside", formant un petit segment
+  partagé (VLAN 100, transit) auquel CORE-PARIS-SW1 et CORE-PARIS-SW2 sont directement raccordés :
   si l'un des deux cœurs tombe, l'autre conserve un accès direct au pare-feu, sans dépendre de l'HSRP
   (Hot Standby Router Protocol) pour cela.
 - **Un seul lien FAI simulé** par site vers un routeur « ISP-RTR » représentant Internet (la redondance
   FAI réelle à deux opérateurs distincts est documentée mais non doublée physiquement dans la maquette,
   pour rester dans un temps de construction raisonnable).
-- **Liaison inter-site en tunnel GRE** (Generic Routing Encapsulation — encapsulation générique de
-  routage) entre les deux routeurs de site, représentant le VPN (Virtual Private Network — réseau privé
+- **Liaison inter-site en tunnel GRE** (Generic Routing Encapsulation, encapsulation générique de
+  routage) entre les deux routeurs de site, représentant le VPN (Virtual Private Network, réseau privé
   virtuel) IPsec du dossier réel. Le tunnel GRE est fiable et intégralement supporté par PT ; l'ajout
   d'IPsec par-dessus (GRE over IPsec) est indiqué en option dans les configurations routeur.
-- **Échelle réduite** : un seul poste par VLAN plutôt que les 980 postes réels — le plan d'adressage
+- **Échelle réduite** : un seul poste par VLAN plutôt que les 980 postes réels, le plan d'adressage
   (VLSM) reste néanmoins identique à celui du dossier, pour démontrer la cohérence entre la conception
   papier et la maquette pratique.
 - **Un seul switch d'accès et un seul serveur par site** (au lieu de deux) : les VLAN client (postes,
   métier, Wi-Fi, VOIP) partagent le même commutateur d'accès, et un même serveur Packet Tracer cumule
-  DHCP, DNS et fichiers — cela ne change ni les VLAN, ni les règles de sécurité, seulement le nombre
+  DHCP, DNS et fichiers, cela ne change ni les VLAN, ni les règles de sécurité, seulement le nombre
   d'appareils à placer et câbler.
 - **Wi-Fi et téléphonie IP démontrés uniquement à Paris** : la compétence (VLAN voix, VLAN invités
-  isolé) est identique à Lyon ; il suffirait d'y reproduire le même montage si besoin en soutenance.
+  isolé) est identique à Lyon ; le même montage peut être reproduit à Lyon sans modification.
 - **Laptop invité connecté en filaire plutôt qu'en Wi-Fi réel** : le module sans fil (WPC300N) s'est
   révélé incompatible avec le modèle de laptop utilisé, selon la version de Packet Tracer ("Module Not
-  Compatible"). Le poste reste dans le même VLAN 40 (invités), avec les mêmes règles d'isolement — seul
+  Compatible"). Le poste reste dans le même VLAN 40 (invités), avec les mêmes règles d'isolement, seul
   le support physique change, pas la compétence réseau démontrée.
 - **20 équipements au total** (au lieu de 28 dans une première version) : couche distribution supprimée
   (les cœurs se connectent directement à l'accès), imprimante et second poste bureautique retirés
@@ -3202,7 +3015,7 @@ jusqu'au segment défaillant, comparaison du réel et de la configuration, corre
 
 # Annexes
 
-## Annexe A — Cahier des charges Solaris (texte intégral)
+## Annexe A : Cahier des charges Solaris (texte intégral)
 
 ### Cahier des charges pour l'évolution du système d'information de Solaris
 
@@ -3464,13 +3277,13 @@ Rapport détaillé avec recommandations et plan d'action pour le service informa
 
 Plan de formation Contrat de support Démonstration sur une plate-forme de test.
 
-## Annexe B — Maquette Packet Tracer : topologie, adressage, tests, construction et configuration des postes
+## Annexe B : Maquette Packet Tracer, topologie, adressage, tests, construction et configuration des postes
 
 ### Topologie et câblage
 
-> Version allégée (20 équipements au lieu de 28) : mêmes compétences démontrées (VLAN, HSRP, ACL, NAT,
-> VPN, DHCP, sécurité des ports), avec un seul switch d'accès et un seul serveur par site, moins
-> d'appareils terminaux redondants. Voir les simplifications assumées.
+Version allégée (20 équipements au lieu de 28) : mêmes compétences démontrées (VLAN, HSRP, ACL, NAT,
+VPN, DHCP, sécurité des ports), avec un seul switch d'accès et un seul serveur par site, moins
+d'appareils terminaux redondants. Voir les simplifications de la maquette.
 
 #### 1. Inventaire des équipements
 
@@ -3487,7 +3300,7 @@ Plan de formation Contrat de support Démonstration sur une plate-forme de test.
 | SRV-PARIS | Server-PT | DHCP + DNS + fichiers (HTTP/FTP), un seul serveur |
 | PC-BUR-PARIS-1 | PC-PT | Poste bureautique (VLAN 10) |
 | PC-METIER-PARIS-1 | PC-PT | Poste application SolarisAid (VLAN 20) |
-| LAPTOP-WIFI-PARIS-1 | Laptop-PT | Poste invité (VLAN 40) — **branché en filaire**, cf. note ci-dessous |
+| LAPTOP-WIFI-PARIS-1 | Laptop-PT | Poste invité (VLAN 40) : **branché en filaire**, cf. note ci-dessous |
 | IPPHONE-PARIS-1 | IP Phone-PT | Téléphonie (VLAN 50, voix) |
 
 ##### Site Lyon (secondaire)
@@ -3509,12 +3322,12 @@ Plan de formation Contrat de support Démonstration sur une plate-forme de test.
 | ISP-RTR | Router 2911 | Représente le fournisseur d'accès Internet |
 | SRV-INTERNET-TEST | Server-PT | Cible de test (ping, DNS, HTTP) « côté Internet » |
 
-> **Note — LAPTOP-WIFI-PARIS-1 en filaire :** le module Wi-Fi (WPC300N) s'est révélé incompatible avec
-> le modèle Laptop-PT dans certaines versions de Packet Tracer ("Module Not Compatible"). Le laptop est
-> donc connecté par câble, sur un port d'accès VLAN 40 dédié de ACC-PARIS-SW — la compétence démontrée
-> (isolement du VLAN invités) reste strictement identique, seul le support physique change.
+**Note, LAPTOP-WIFI-PARIS-1 en filaire :** le module Wi-Fi (WPC300N) s'est révélé incompatible avec
+le modèle Laptop-PT dans certaines versions de Packet Tracer ("Module Not Compatible"). Le laptop est
+donc connecté par câble, sur un port d'accès VLAN 40 dédié de ACC-PARIS-SW, la compétence démontrée
+(isolement du VLAN invités) reste strictement identique, seul le support physique change.
 
-**Total : 20 équipements** (contre 28 dans la version initiale — Wi-Fi et téléphonie ne sont démontrés
+**Total : 20 équipements** (contre 28 dans la version initiale, Wi-Fi et téléphonie ne sont démontrés
 qu'à Paris, un site suffit à prouver la compétence ; un seul serveur et un seul switch d'accès par site).
 
 #### 2. Ce qui change par rapport à la version initiale
@@ -3560,7 +3373,7 @@ qu'à Paris, un site suffit à prouver la compétence ; un seul serveur et un se
 
 ### Plan d'adressage
 
-Le plan VLAN et VLSM reprend **exactement** celui du dossier,
+Le plan VLAN et VLSM reprend exactement celui du dossier,
 pour démontrer la cohérence entre la conception et la maquette. Seules les adresses des liaisons
 routeur/pare-feu/WAN (non présentes dans le dossier, propres à la construction Packet Tracer) sont
 ajoutées ici.
@@ -3635,7 +3448,7 @@ ajoutées ici.
 #### Logique de routage (résumé)
 
 - **RTR-PARIS / RTR-LYON** : route par défaut vers `ISP-RTR` (Internet) + route statique spécifique vers
-  le réseau distant (10.20.0.0/16 ou 10.10.0.0/16) via le **Tunnel0**.
+  le réseau distant (10.20.0.0/16 ou 10.10.0.0/16) via le Tunnel0.
 - **FW-PARIS / FW-LYON** : route par défaut vers le routeur de site (`outside`) ; exemption de NAT
   (Network Address Translation) pour le trafic à destination du site distant (trafic inter-site jamais
   traduit, uniquement le trafic réellement destiné à Internet).
@@ -3661,40 +3474,40 @@ est concrètement observable dans la maquette Packet Tracer.
 | PT07 | Connectivité inter-site | `ping` de PC-BUR-PARIS-1 vers PC-BUR-LYON-1 | Réponse OK, via le tunnel GRE |
 | PT08 | Exemption de NAT inter-site | `show ip nat translations` sur RTR-PARIS après PT07 | **Aucune** entrée pour la destination 10.20.x.x |
 | PT09 | Téléphonie | Sur IPPHONE-PARIS-1, vérifier l'obtention d'une IP dans `10.10.10.0/23` | Voice VLAN fonctionnel |
-| PT10 | Filtrage du pare-feu | Depuis RTR-PARIS (zone *outside*), `ping 10.10.254.2` (interface outside de l'ASA) puis `ping 10.10.0.11` (PC-BUR-PARIS-1) | Les deux **échouent** : l'ASA reste muet côté Internet et l'ACL `OUTSIDE-IN` n'admet en entrée que le LAN de Lyon — alors que la route existe (`10.10.0.0/16 via 10.10.254.2`, utilisée avec succès par PT07) |
+| PT10 | Filtrage du pare-feu | Depuis RTR-PARIS (zone *outside*), `ping 10.10.254.2` (interface outside de l'ASA) puis `ping 10.10.0.11` (PC-BUR-PARIS-1) | Les deux **échouent** : l'ASA reste muet côté Internet et l'ACL `OUTSIDE-IN` n'admet en entrée que le LAN de Lyon : alors que la route existe (`10.10.0.0/16 via 10.10.254.2`, utilisée avec succès par PT07) |
 
-#### Tests de résilience (les plus importants pour la soutenance)
+#### Tests de résilience
 
-##### PT11 — Bascule HSRP (Hot Standby Router Protocol)
+##### PT11 : Bascule HSRP (Hot Standby Router Protocol)
 
 1. Lancer un `ping -t 10.10.0.1` en continu depuis PC-BUR-PARIS-1 (onglet Desktop → Command Prompt).
-2. Sur CORE-PARIS-SW1, exécuter `show standby brief` pour confirmer qu'il est **Active**.
+2. Sur CORE-PARIS-SW1, exécuter `show standby brief` pour confirmer qu'il est Active.
 3. Mettre CORE-PARIS-SW1 hors service : le 3560 de Packet Tracer n'a pas d'interrupteur, on coupe donc
    tous ses ports (`interface range FastEthernet0/1 - 24 , GigabitEthernet0/1 - 2` puis `shutdown`),
    ce qui équivaut, vu du réseau, à une perte totale de l'équipement.
-4. Observer le ping : quelques paquets perdus puis reprise automatique — CORE-PARIS-SW2 devient actif.
-5. Vérifier avec `show standby brief` sur CORE-PARIS-SW2 qu'il est passé à l'état **Active**.
+4. Observer le ping : quelques paquets perdus puis reprise automatique, CORE-PARIS-SW2 devient actif.
+5. Vérifier avec `show standby brief` sur CORE-PARIS-SW2 qu'il est passé à l'état Active.
 
 **Résultat attendu :** interruption de quelques secondes maximum, aucune reconfiguration manuelle
-nécessaire — démontre la suppression du point de défaillance unique identifié en audit (constat **R1**).
+nécessaire, démontre la suppression du point de défaillance unique identifié en audit (constat R1).
 
-##### PT12 — Redondance de l'uplink cœur → pare-feu
+##### PT12 : Redondance de l'uplink cœur → pare-feu
 
 1. Avec CORE-PARIS-SW1 toujours éteint (suite du test précédent), tenter `ping 203.0.113.10` depuis
    PC-METIER-PARIS-1.
-2. **Résultat attendu :** la réponse fonctionne toujours — le trafic emprunte désormais CORE-PARIS-SW2,
+2. **Résultat attendu :** la réponse fonctionne toujours, le trafic emprunte désormais CORE-PARIS-SW2,
    raccordé indépendamment au pare-feu via le VLAN de transit 100 (cf. README).
 3. Rallumer CORE-PARIS-SW1 et vérifier, avec `show standby brief`, qu'il reprend le rôle actif après
    convergence (préemption activée).
 
-##### PT13 — Panne du lien inter-site
+##### PT13 : Panne du lien inter-site
 
 1. Débrancher (ou désactiver l'interface Tunnel0/l'interface physique sous-jacente) le lien entre
    RTR-PARIS et ISP-RTR.
 2. Tenter `ping` de PC-BUR-PARIS-1 vers PC-BUR-LYON-1.
-3. **Résultat attendu :** échec — confirme que la redondance inter-site réelle nécessiterait un second
+3. **Résultat attendu :** échec, confirme que la redondance inter-site réelle nécessiterait un second
    tunnel sur un second lien FAI, comme documenté dans le
-   Lot A du dossier (simplification assumée de la
+   Lot A du dossier (simplification de la
    maquette, cf. README).
 
 #### Vérifications complémentaires (commandes `show`)
@@ -3708,7 +3521,6 @@ nécessaire — démontre la suppression du point de défaillance unique identif
 | `show ip nat translations` / `show ip nat statistics` | RTR-PARIS, RTR-LYON | NAT actif uniquement pour le trafic Internet |
 | `show interfaces trunk` | Tous les switches | VLAN autorisés cohérents avec le plan |
 | `show port-security` | Switches d'accès | Nombre d'adresses MAC autorisées par port |
-| `show crypto session` *(si IPsec ajouté en option)* | RTR-PARIS, RTR-LYON | Tunnel IPsec établi au-dessus du GRE |
 
 ### Guide de construction pas-à-pas
 
@@ -3716,14 +3528,14 @@ nécessaire — démontre la suppression du point de défaillance unique identif
 
 Dans Packet Tracer, les catégories d'équipements se trouvent dans la barre en bas à gauche :
 
-1. **Routeurs** (icône routeur) → glisser 3× **Router 2911** : `ISP-RTR`, `RTR-PARIS`, `RTR-LYON`.
-2. **Pare-feu / sécurité** → glisser 2× **ASA 5505** : `FW-PARIS`, `FW-LYON`.
+1. **Routeurs** (icône routeur) → glisser 3× Router 2911 : `ISP-RTR`, `RTR-PARIS`, `RTR-LYON`.
+2. **Pare-feu / sécurité** → glisser 2× ASA 5505 : `FW-PARIS`, `FW-LYON`.
 3. **Switches** → glisser :
-   - 3× **Multilayer Switch 3560-24PS** : `CORE-PARIS-SW1`, `CORE-PARIS-SW2`, `CORE-LYON-SW`
-   - 2× **Switch 2960-24TT** : `ACC-PARIS-SW`, `ACC-LYON-SW`
-4. **Sans fil** → glisser 1× **AccessPoint-PT** : `AP-PARIS` (le Wi-Fi n'est démontré qu'à Paris).
-5. **Fin de chaîne (End Devices)** → glisser les 2 serveurs (**Server-PT**), les 4 PC (**PC-PT**), 1
-   **Laptop-PT** et 1 **IP Phone** — cf. inventaire complet
+   - 3× Multilayer Switch 3560-24PS : `CORE-PARIS-SW1`, `CORE-PARIS-SW2`, `CORE-LYON-SW`
+   - 2× Switch 2960-24TT : `ACC-PARIS-SW`, `ACC-LYON-SW`
+4. **Sans fil** → glisser 1× AccessPoint-PT : `AP-PARIS` (le Wi-Fi n'est démontré qu'à Paris).
+5. **Fin de chaîne (End Devices)** → glisser les 2 serveurs (Server-PT), les 4 PC (PC-PT), 1
+   **Laptop-PT** et 1 IP Phone, cf. inventaire complet
    (20 équipements au total).
 
 Renommez chaque appareil (clic sur son nom sous l'icône) exactement comme dans l'inventaire : les noms
@@ -3732,36 +3544,36 @@ sont repris tels quels dans les fichiers de configuration.
 #### 2. Câbler
 
 Suivez le plan de câblage dans l'ordre indiqué, en
-utilisant le câble **« Automatique »** (l'icône éclair dans la palette de câbles) : Packet Tracer choisit
+utilisant le câble « Automatique » (l'icône éclair dans la palette de câbles) : Packet Tracer choisit
 alors automatiquement croisé/droit selon les deux extrémités.
 
-> Pour le laptop : reliez-le **en filaire** à `ACC-PARIS-SW` (FastEthernet0/7) comme n'importe quel PC —
-> le module Wi-Fi (WPC300N) s'est révélé incompatible avec ce modèle dans certaines versions de Packet
-> Tracer ("Module Not Compatible"), voir la note dans 01. La compétence
-> démontrée (isolement du VLAN invités) est identique.
+Pour le laptop : reliez-le en filaire à `ACC-PARIS-SW` (FastEthernet0/7) comme n'importe quel PC,
+le module Wi-Fi (WPC300N) s'est révélé incompatible avec ce modèle dans certaines versions de Packet
+Tracer ("Module Not Compatible"), voir la note dans 01. La compétence
+démontrée (isolement du VLAN invités) est identique.
 
 #### 3. Configurer, dans cet ordre
 
 L'ordre compte : chaque étape dépend de la précédente pour être testable.
 
 1. **ISP-RTR** (copier `configs/ISP-RTR.txt` dans sa console).
-2. **RTR-PARIS** puis **RTR-LYON** (`RTR-PARIS.txt`, `RTR-LYON.txt`) —
+2. **RTR-PARIS** puis RTR-LYON (`RTR-PARIS.txt`, `RTR-LYON.txt`),
    testez `ping 203.0.113.1` depuis chaque routeur avant de continuer.
-3. **FW-PARIS** puis **FW-LYON** (`FW-PARIS.txt`, `FW-LYON.txt`).
-4. **CORE-PARIS-SW1**, **CORE-PARIS-SW2**, **CORE-LYON-SW** (cœurs en premier, avant l'accès,
+3. **FW-PARIS** puis FW-LYON (`FW-PARIS.txt`, `FW-LYON.txt`).
+4. **CORE-PARIS-SW1**, CORE-PARIS-SW2, CORE-LYON-SW (cœurs en premier, avant l'accès,
    car ce sont eux qui portent les VLAN et le routage inter-VLAN).
-5. **ACC-PARIS-SW**, puis **ACC-LYON-SW**.
-6. Configurez les **serveurs** (cf. 04), puis les **PC en IP
-   statique**, puis laissez le PC/laptop/téléphone en **DHCP** démarrer normalement.
-7. Configurez la **borne Wi-Fi** (`AP-PARIS`) pour le SSID du VLAN invités — elle reste en place dans la
+5. **ACC-PARIS-SW**, puis ACC-LYON-SW.
+6. Configurez les serveurs (cf. 04), puis les PC en IP
+   statique, puis laissez le PC/laptop/téléphone en DHCP démarrer normalement.
+7. Configurez la borne Wi-Fi (`AP-PARIS`) pour le SSID du VLAN invités, elle reste en place dans la
    maquette même si le laptop de test, lui, y est relié en filaire (cf. note ci-dessus).
 
 #### 4. Copier-coller une configuration dans Packet Tracer
 
-1. Cliquer sur l'équipement → onglet **CLI**.
+1. Cliquer sur l'équipement → onglet CLI.
 2. Appuyer sur Entrée pour obtenir l'invite, taper `enable` si l'appareil vient d'être allumé.
 3. Coller le contenu du fichier `.txt` correspondant (clic droit → Coller, ou `Ctrl+Maj+V` selon l'OS).
-4. Vérifier qu'aucune ligne n'affiche `% Invalid input` — si c'est le cas, il manque probablement un
+4. Vérifier qu'aucune ligne n'affiche `% Invalid input`, si c'est le cas, il manque probablement un
    `exit` avant la ligne suivante (mode de configuration mal refermé).
 
 #### 5. Sauvegarder
@@ -3772,12 +3584,12 @@ Une fois l'ensemble opérationnel, enregistrez le projet (`Fichier → Enregistr
 ### Configuration des serveurs, postes et équipements terminaux
 
 Contrairement aux routeurs/commutateurs/pare-feu, les serveurs, PC et bornes Wi-Fi de Packet Tracer se
-configurent principalement via leur **onglet graphique** (Desktop / Config / Services), pas en CLI.
+configurent principalement via leur onglet graphique (Desktop / Config / Services), pas en CLI.
 
 #### SRV-PARIS (DHCP + DNS + fichiers, un seul serveur)
 
 **Onglet Desktop → IP Configuration** (adressage statique) :
-- IP : `10.10.4.70` — Masque : `255.255.255.224` — Passerelle : `10.10.4.65` — DNS : `10.10.4.70` (lui-même)
+- IP : `10.10.4.70`, Masque : `255.255.255.224`, Passerelle : `10.10.4.65`, DNS : `10.10.4.70` (lui-même)
 
 **Onglet Services → DHCP** (activer, puis créer un pool par VLAN client) :
 
@@ -3810,7 +3622,7 @@ lecture/écriture, pour démontrer un partage de fichiers accessible depuis les 
 #### SRV-INTERNET-TEST
 
 **IP Configuration** : IP `203.0.113.10` / masque `255.255.255.252` / passerelle `203.0.113.9`.
-**Services → HTTP** : activé (page « Vous avez atteint Internet ») — sert de cible de test pour vérifier
+**Services → HTTP** : activé (page « Vous avez atteint Internet »), sert de cible de test pour vérifier
 que le NAT (Network Address Translation) fonctionne depuis les deux sites.
 
 #### Postes et périphériques
@@ -3819,19 +3631,263 @@ que le NAT (Network Address Translation) fonctionne depuis les deux sites.
 |---|---|
 | PC-BUR-PARIS-1 | DHCP (automatique, VLAN 10) |
 | PC-METIER-PARIS-1 | IP statique `10.10.4.10` / `255.255.255.192` / passerelle `10.10.4.1` / DNS `10.10.4.70` |
-| LAPTOP-WIFI-PARIS-1 | **Filaire** (module Wi-Fi incompatible dans PT, cf. 01) — DHCP, VLAN 40 (invités), branché sur ACC-PARIS-SW Fa0/6 |
+| LAPTOP-WIFI-PARIS-1 | **Filaire** (module Wi-Fi incompatible dans PT, cf. 01) : DHCP, VLAN 40 (invités), branché sur ACC-PARIS-SW Fa0/6 |
 | IPPHONE-PARIS-1 | DHCP automatique via VLAN voix (aucune configuration manuelle) |
 | PC-BUR-LYON-1 | DHCP (VLAN 10) |
 | PC-METIER-LYON-1 | IP statique `10.20.1.10` / `255.255.255.224` / passerelle `10.20.1.1` / DNS `10.20.1.40` |
 
 #### Borne Wi-Fi (AP-PARIS)
 
-Sur `AP-PARIS`, onglet **Config → Port1 (Wireless)** :
+Sur `AP-PARIS`, onglet Config → Port1 (Wireless) :
 - SSID : `SOLARIS-GUEST-PARIS`
-- Authentification : **WPA2-PSK**, phrase de passe `SolGuest2026!`
+- Authentification : WPA2-PSK, phrase de passe `SolGuest2026!`
 - Canal : laisser par défaut
 
-> Cette borne ne fait que ponter le VLAN invités (40) déjà défini sur son port filaire d'accès — aucune
-> configuration réseau supplémentaire n'est nécessaire côté commutateur. Le Wi-Fi et la téléphonie IP ne
-> sont démontrés qu'à Paris : la compétence est la même à Lyon, il suffirait d'y répéter exactement ce
-> montage (cf. simplifications assumées).
+Cette borne ne fait que ponter le VLAN invités (40) déjà défini sur son port filaire d'accès, aucune
+configuration réseau supplémentaire n'est nécessaire côté commutateur. Le Wi-Fi et la téléphonie IP ne
+sont démontrés qu'à Paris : la compétence est la même à Lyon, il suffirait d'y répéter exactement ce
+montage (cf. simplifications de la maquette).
+
+## Annexe C : Procédure de configuration du commutateur de cœur
+
+### Procédure de configuration du commutateur cœur N3 (Cisco Catalyst 9300 : site de Paris)
+
+#### 1. Contexte et objectifs
+
+Cette procédure détaille la configuration complète du cœur de réseau N3 du siège de Paris,
+constitué de deux commutateurs Cisco Catalyst 9300 montés en stack (StackWise), formant un
+plan de commutation et de gestion unique, condition de suppression du point de défaillance unique
+identifié lors de l'audit (constat R1, cf. audit réseau).
+
+Elle couvre : la mise en stack, la configuration de base, la création des VLAN et des interfaces
+virtuelles (SVI) selon le plan d'adressage VLSM, le
+relais DHCP, la sécurisation des accès et la supervision. La même méthode est répliquée à l'identique
+sur le cœur de réseau du site de Lyon, avec le plan d'adressage propre à ce site.
+
+#### 2. Prérequis
+
+- 2 commutateurs Cisco Catalyst 9300, firmware IOS-XE 17.x, licences DNA Advantage.
+- 1 câble de stack StackWise entre les deux commutateurs.
+- Accès console (câble console RJ45/USB) pour la configuration initiale.
+- Plan d'adressage VLSM du site de Paris (cf. architecture réseau cible).
+- Serveurs DHCP/DNS déjà positionnés dans le VLAN 30 (cf. prérequis d'installation).
+
+#### 3. Étape 1 : Mise en stack des deux commutateurs
+
+Connexion physique des deux commutateurs via le câble StackWise, puis vérification de la formation du
+stack :
+
+```
+Switch> enable
+Switch# show switch
+Switch/Stack Mac Address : xxxx.xxxx.xxxx
+Switch#   Role     Priority   State
+ *1       Active     15       Ready
+  2       Standby    14       Ready
+```
+
+Le commutateur avec la priorité la plus élevée devient le membre actif (plan de contrôle). La
+priorité peut être ajustée pour forcer le rôle actif sur un membre déterminé :
+
+```
+Switch(config)# switch 1 priority 15
+Switch(config)# switch 2 priority 14
+```
+
+#### 4. Étape 2 : Configuration de base
+
+```
+Switch> enable
+Switch# configure terminal
+Switch(config)# hostname CORE-PARIS
+CORE-PARIS(config)# enable secret <mot_de_passe_complexe>
+CORE-PARIS(config)# banner motd #
+ACCES RESERVE - SOLARIS - Toute connexion non autorisee est interdite et tracee.
+#
+CORE-PARIS(config)# username admmomtech privilege 15 secret <mot_de_passe_complexe>
+CORE-PARIS(config)# ip domain-name solaris.internal
+CORE-PARIS(config)# crypto key generate rsa modulus 2048
+CORE-PARIS(config)# line vty 0 15
+CORE-PARIS(config-line)# transport input ssh
+CORE-PARIS(config-line)# login local
+CORE-PARIS(config-line)# exec-timeout 5 0
+CORE-PARIS(config-line)# exit
+CORE-PARIS(config)# ntp server 10.10.4.65
+CORE-PARIS(config)# logging host 10.10.4.70
+CORE-PARIS(config)# logging trap informational
+```
+
+*Explication :* l'accès en gestion (Telnet) est désactivé au profit du SSH uniquement, avec
+authentification locale et déconnexion automatique après 5 minutes d'inactivité, conforme au constat
+d'audit sur l'absence de durcissement des accès d'administration (VLAN 99).
+
+#### 5. Étape 3 : Création des VLAN
+
+```
+CORE-PARIS(config)# vlan 10
+CORE-PARIS(config-vlan)# name BUREAUTIQUE
+CORE-PARIS(config-vlan)# exit
+CORE-PARIS(config)# vlan 20
+CORE-PARIS(config-vlan)# name METIER-SOLARISAID
+CORE-PARIS(config-vlan)# exit
+CORE-PARIS(config)# vlan 30
+CORE-PARIS(config-vlan)# name SERVEURS
+CORE-PARIS(config-vlan)# exit
+CORE-PARIS(config)# vlan 40
+CORE-PARIS(config-vlan)# name WIFI-INVITES
+CORE-PARIS(config-vlan)# exit
+CORE-PARIS(config)# vlan 50
+CORE-PARIS(config-vlan)# name VOIP
+CORE-PARIS(config-vlan)# exit
+CORE-PARIS(config)# vlan 99
+CORE-PARIS(config-vlan)# name MANAGEMENT
+CORE-PARIS(config-vlan)# exit
+```
+
+#### 6. Étape 4 : Configuration des interfaces
+
+##### Liaisons montantes vers la distribution (trunk)
+
+```
+CORE-PARIS(config)# interface range TenGigabitEthernet1/0/1-2
+CORE-PARIS(config-if-range)# switchport mode trunk
+CORE-PARIS(config-if-range)# switchport trunk allowed vlan 10,20,30,40,50,99
+CORE-PARIS(config-if-range)# channel-group 1 mode active
+CORE-PARIS(config-if-range)# exit
+CORE-PARIS(config)# interface Port-channel1
+CORE-PARIS(config-if)# description LIEN-DISTRIBUTION-LACP
+CORE-PARIS(config-if)# exit
+```
+
+*Explication :* les deux liaisons vers la distribution sont agrégées en LACP (Port-channel), apportant
+à la fois de la bande passante supplémentaire et une tolérance de panne sur un lien physique.
+
+#### 7. Étape 5 : Interfaces virtuelles (SVI) et routage inter-VLAN
+
+```
+CORE-PARIS(config)# ip routing
+CORE-PARIS(config)# interface Vlan10
+CORE-PARIS(config-if)# description BUREAUTIQUE
+CORE-PARIS(config-if)# ip address 10.10.0.1 255.255.252.0
+CORE-PARIS(config-if)# exit
+CORE-PARIS(config)# interface Vlan20
+CORE-PARIS(config-if)# description METIER-SOLARISAID
+CORE-PARIS(config-if)# ip address 10.10.4.1 255.255.255.192
+CORE-PARIS(config-if)# exit
+CORE-PARIS(config)# interface Vlan30
+CORE-PARIS(config-if)# description SERVEURS
+CORE-PARIS(config-if)# ip address 10.10.4.65 255.255.255.224
+CORE-PARIS(config-if)# exit
+CORE-PARIS(config)# interface Vlan40
+CORE-PARIS(config-if)# description WIFI-INVITES
+CORE-PARIS(config-if)# ip address 10.10.8.1 255.255.255.0
+CORE-PARIS(config-if)# exit
+CORE-PARIS(config)# interface Vlan50
+CORE-PARIS(config-if)# description VOIP
+CORE-PARIS(config-if)# ip address 10.10.10.1 255.255.254.0
+CORE-PARIS(config-if)# exit
+CORE-PARIS(config)# interface Vlan99
+CORE-PARIS(config-if)# description MANAGEMENT
+CORE-PARIS(config-if)# ip address 10.10.12.1 255.255.255.192
+CORE-PARIS(config-if)# exit
+```
+
+*Explication :* chaque SVI reprend exactement l'adressage défini dans le
+plan VLSM, l'adresse `.1` de
+chaque sous-réseau étant systématiquement réservée à la passerelle.
+
+#### 8. Étape 6 : Relais DHCP (IP Helper)
+
+Les serveurs DHCP étant hébergés dans le VLAN 30 (10.10.4.66 et 10.10.4.67, cf.
+prérequis d'installation), chaque SVI cliente doit relayer les
+requêtes DHCP broadcast vers ces serveurs :
+
+```
+CORE-PARIS(config)# interface Vlan10
+CORE-PARIS(config-if)# ip helper-address 10.10.4.66
+CORE-PARIS(config-if)# ip helper-address 10.10.4.67
+CORE-PARIS(config-if)# exit
+CORE-PARIS(config)# interface Vlan40
+CORE-PARIS(config-if)# ip helper-address 10.10.4.66
+CORE-PARIS(config-if)# exit
+CORE-PARIS(config)# interface Vlan50
+CORE-PARIS(config-if)# ip helper-address 10.10.4.66
+CORE-PARIS(config-if)# exit
+```
+
+*Explication :* le VLAN 20 (métier) et le VLAN 99 (management) ne disposent volontairement pas de
+relais DHCP : les hôtes qui y résident (serveurs applicatifs, équipements réseau) reçoivent une adresse
+**IP fixe**, conformément à la politique de sécurité (traçabilité renforcée sur ces segments sensibles).
+
+#### 9. Étape 7 : Sécurisation
+
+##### Ports d'accès (postes utilisateurs)
+
+```
+CORE-PARIS(config)# interface range GigabitEthernet1/0/1-48
+CORE-PARIS(config-if-range)# switchport mode access
+CORE-PARIS(config-if-range)# switchport access vlan 10
+CORE-PARIS(config-if-range)# switchport port-security
+CORE-PARIS(config-if-range)# switchport port-security maximum 2
+CORE-PARIS(config-if-range)# switchport port-security violation restrict
+CORE-PARIS(config-if-range)# spanning-tree portfast
+CORE-PARIS(config-if-range)# spanning-tree bpduguard enable
+CORE-PARIS(config-if-range)# exit
+```
+
+##### Protections réseau complémentaires
+
+```
+CORE-PARIS(config)# spanning-tree mode rapid-pvst
+CORE-PARIS(config)# ip dhcp snooping
+CORE-PARIS(config)# ip dhcp snooping vlan 10,40,50
+CORE-PARIS(config)# ip arp inspection vlan 10,40,50
+```
+
+##### ACL d'isolement du VLAN invités (VLAN 40)
+
+```
+CORE-PARIS(config)# ip access-list extended ACL-INVITES
+CORE-PARIS(config-ext-nacl)# deny ip 10.10.8.0 0.0.0.255 10.10.0.0 0.0.15.255
+CORE-PARIS(config-ext-nacl)# permit ip any any
+CORE-PARIS(config-ext-nacl)# exit
+CORE-PARIS(config)# interface Vlan40
+CORE-PARIS(config-if)# ip access-group ACL-INVITES in
+CORE-PARIS(config-if)# exit
+```
+
+*Explication :* cette ACL interdit tout trafic du VLAN invités vers l'ensemble des VLAN internes de
+Solaris (10.10.0.0/20), tout en autorisant la sortie vers Internet, conforme au constat d'audit R5 et à
+la segmentation définie dans l'architecture réseau cible.
+Une ACL similaire, plus stricte, isole le VLAN 20 (métier) de manière à n'autoriser que les flux
+applicatifs strictement nécessaires entre les postes métier et les serveurs SolarisAid.
+
+#### 10. Étape 8 : Supervision
+
+```
+CORE-PARIS(config)# snmp-server community <chaine_lecture_seule> RO
+CORE-PARIS(config)# snmp-server host 10.10.4.68 version 2c <chaine_lecture_seule>
+CORE-PARIS(config)# snmp-server enable traps
+CORE-PARIS(config)# logging host 10.10.4.69
+CORE-PARIS(config)# logging trap informational
+```
+
+*Explication :* le commutateur est déclaré comme équipement supervisé dans PRTG (10.10.4.68) et
+envoie ses journaux vers le collecteur Microsoft Sentinel (10.10.4.69), conformément au
+Lot H et au SOC.
+
+#### 11. Étape 9 : Vérification
+
+```
+CORE-PARIS# show vlan brief
+CORE-PARIS# show ip interface brief
+CORE-PARIS# show etherchannel summary
+CORE-PARIS# show ip dhcp snooping
+CORE-PARIS# show spanning-tree summary
+CORE-PARIS# copy running-config startup-config
+```
+
+La configuration est sauvegardée en mémoire non volatile (`startup-config`) puis exportée et versionnée
+dans GLPI (documentation technique) conformément au Lot I.
+Un test de connectivité inter-VLAN et un test de bascule du stack (arrêt contrôlé du membre actif)
+concluent la procédure, conformément au cahier de tests (T01).

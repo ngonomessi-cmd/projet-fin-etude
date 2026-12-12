@@ -5,7 +5,7 @@
 ![Logique d'accès zero trust](../figures/zero-trust.png)
 
 Chaque accès, qu'il concerne l'application métier SolarisAid, la GED ou l'administration des équipements, est
-conditionné à une authentification forte et journalisé — principe de sécurité *zero trust* : aucune
+conditionné à une authentification forte et journalisé, principe de sécurité *zero trust* : aucune
 confiance implicite n'est accordée du seul fait d'être connecté au réseau interne.
 
 ## 2. Intégration du dispositif de détection (SOC)

@@ -27,6 +27,6 @@
 ## 4. Justification
 
 La réplication du cluster de virtualisation et du stockage entre Paris et Lyon transforme le site
-secondaire en véritable **site de secours actif**, condition nécessaire pour respecter les RPO/RTO définis
-au [Lot G — PRA/PCA](../05-solutions/lot-g-pra-pca.md) et l'exigence de continuité de service du
+secondaire en véritable site de secours actif, condition nécessaire pour respecter les RPO/RTO définis
+au [Lot G, PRA/PCA](../05-solutions/lot-g-pra-pca.md) et l'exigence de continuité de service du
 cahier des charges sur l'application SolarisAid.

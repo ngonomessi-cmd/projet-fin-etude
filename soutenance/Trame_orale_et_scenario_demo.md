@@ -119,7 +119,7 @@ référence, contrôle le rôle et inscrit chaque action dans un journal que per
 
 ## 4.5 Démonstration de la maquette Packet Tracer (4 à 6 minutes)
 
-Ouvrir le fichier `.pkt` avant la soutenance, tous les équipements démarrés, une console de poste déjà ouverte.
+Ouvrir le fichier `.pkt` avant la soutenance, tous les équipements démarrés, une console de poste déjà ouverte. La procédure détaillée de la bascule HSRP (commandes, équipements, phrases à dire, dépannage) est dans `Procedure_demo_HSRP.docx`.
 
 | # | Action | Ce que le jury doit voir (résultat de la recette du 15/11) |
 |---:|---|---|

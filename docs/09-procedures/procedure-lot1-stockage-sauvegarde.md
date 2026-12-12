@@ -1,31 +1,31 @@
-# Procédure du lot complémentaire approfondi — Lot 1 : Stockage et sauvegarde
+# Procédure du lot complémentaire approfondi : Lot 1 : Stockage et sauvegarde
 
 ## 1. Contexte et objectifs
 
 Cette procédure détaille la mise en œuvre complète de la solution de stockage et de sauvegarde retenue
 au [Lot 1](../05-solutions/lots-complementaires.md#lot-1---stockage-et-sauvegarde-lot-approfondi), qui
-corrige les constats d'audit **S1** (baie unique) et **S2** (sauvegardes sans copie externalisée) et
+corrige les constats d'audit S1 (baie unique) et S2 (sauvegardes sans copie externalisée) et
 conditionne le [PRA/PCA (Lot G)](../05-solutions/lot-g-pra-pca.md). Elle couvre : le déploiement du
 serveur Veeam, la déclaration de l'infrastructure de sauvegarde, la configuration de la réplication
-inter-sites, la mise en œuvre de la règle **3-2-1-1**, et la procédure de test de restauration.
+inter-sites, la mise en œuvre de la règle 3-2-1-1, et la procédure de test de restauration.
 
 ## 2. Prérequis
 
-- Serveur **Veeam Backup & Replication** (Windows Server 2022, 8 vCPU / 32 Go RAM, cf.
+- Serveur Veeam Backup & Replication (Windows Server 2022, 8 vCPU / 32 Go RAM, cf.
   [prérequis d'installation](../07-migration/prerequis-installation.md)).
-- Cluster **VMware vSphere** opérationnel sur les deux sites (Paris/Lyon), avec vCenter Server 8.0.
+- Cluster VMware vSphere opérationnel sur les deux sites (Paris/Lyon), avec vCenter Server 8.0.
 - Baie de stockage principale (Paris) et baie secondaire (Lyon) accessibles en réseau au serveur Veeam.
 - Compte de service disposant des droits d'administration sur vCenter.
 - Accès réseau sortant HTTPS 443 vers le stockage objet cloud (dépôt immuable).
 
-## 3. Étape 1 — Installation et connexion à l'infrastructure de virtualisation
+## 3. Étape 1 : Installation et connexion à l'infrastructure de virtualisation
 
-1. Installer le rôle **Veeam Backup & Replication** sur le serveur dédié (VLAN 30 — Serveurs).
-2. Depuis la console Veeam : **Backup Infrastructure → Managed Servers → Add Server → VMware vSphere**,
+1. Installer le rôle Veeam Backup & Replication sur le serveur dédié (VLAN 30 : Serveurs).
+2. Depuis la console Veeam : Backup Infrastructure → Managed Servers → Add Server → VMware vSphere,
    renseigner l'adresse du vCenter Server de Paris, puis répéter l'opération pour le vCenter de Lyon.
 3. Vérifier la découverte des hôtes ESXi et des machines virtuelles sur les deux sites.
 
-## 4. Étape 2 — Déclaration des dépôts de sauvegarde (Backup Repositories)
+## 4. Étape 2 : Déclaration des dépôts de sauvegarde (Backup Repositories)
 
 | Dépôt | Type | Localisation | Rôle |
 |---|---|---|---|
@@ -41,12 +41,12 @@ Backup Infrastructure → Backup Repositories → Add Repository
     → nommer "REPO-CLOUD-IMMUABLE"
 ```
 
-*Explication :* l'activation de l'option **Immutability** verrouille les fichiers de sauvegarde en écriture
+*Explication :* l'activation de l'option Immutability verrouille les fichiers de sauvegarde en écriture
 pendant la durée définie (30 jours) : même un compte administrateur compromis ne peut ni modifier ni
-supprimer ces sauvegardes avant expiration du verrou — protection déterminante contre les
+supprimer ces sauvegardes avant expiration du verrou, protection déterminante contre les
 rançongiciels qui ciblent en priorité les sauvegardes.
 
-## 5. Étape 3 — Configuration du job de réplication (PRA/PCA)
+## 5. Étape 3 : Configuration du job de réplication (PRA/PCA)
 
 ```
 Home → Replication Job → Virtual Machine
@@ -57,10 +57,10 @@ Home → Replication Job → Virtual Machine
   → Réseau de réplication : dédié (VLAN 30, flux chiffré)
 ```
 
-*Explication :* l'intervalle de 15 minutes correspond exactement au **RPO cible** défini pour les services
-critiques dans le [Lot G — PRA/PCA](../05-solutions/lot-g-pra-pca.md).
+*Explication :* l'intervalle de 15 minutes correspond exactement au RPO cible défini pour les services
+critiques dans le [Lot G, PRA/PCA](../05-solutions/lot-g-pra-pca.md).
 
-## 6. Étape 4 — Configuration des jobs de sauvegarde (règle 3-2-1-1)
+## 6. Étape 4 : Configuration des jobs de sauvegarde (règle 3-2-1-1)
 
 ### Job de sauvegarde principale
 
@@ -85,12 +85,12 @@ Home → Backup Copy Job → Virtual Machine
   → Fenêtre de copie : en dehors des heures ouvrées
 ```
 
-*Explication :* ce schéma applique intégralement la règle **3-2-1-1** définie au
+*Explication :* ce schéma applique intégralement la règle 3-2-1-1 définie au
 [Lot 1](../05-solutions/lots-complementaires.md#lot-1---stockage-et-sauvegarde-lot-approfondi) :
-**3** copies (production + Lyon + cloud), sur **2** types de support (disque SAN + stockage objet), **1**
-copie hors site (Lyon), **1** copie immuable (cloud).
+**3** copies (production + Lyon + cloud), sur 2 types de support (disque SAN + stockage objet), 1
+copie hors site (Lyon), 1 copie immuable (cloud).
 
-## 7. Étape 5 — Vérification automatisée (SureBackup)
+## 7. Étape 5 : Vérification automatisée (SureBackup)
 
 ```
 Home → SureBackup Job
@@ -102,25 +102,25 @@ Home → SureBackup Job
 ```
 
 *Explication :* SureBackup démarre automatiquement les VM restaurées dans un environnement réseau
-isolé et exécute des tests applicatifs, garantissant que les sauvegardes sont **réellement restaurables**
-et non uniquement présentes sur le dépôt — répondant directement au principe retenu dans le
+isolé et exécute des tests applicatifs, garantissant que les sauvegardes sont réellement restaurables
+et non uniquement présentes sur le dépôt, répondant directement au principe retenu dans le
 [Lot 1](../05-solutions/lots-complementaires.md#lot-1---stockage-et-sauvegarde-lot-approfondi) (« une
 sauvegarde non testée n'est pas une sauvegarde »).
 
-## 8. Étape 6 — Procédure de test de restauration manuelle (trimestrielle)
+## 8. Étape 6 : Procédure de test de restauration manuelle (trimestrielle)
 
-1. Sélectionner un point de restauration récent dans la console Veeam (**Home → Restore → Entire VM**).
+1. Sélectionner un point de restauration récent dans la console Veeam (Home → Restore → Entire VM).
 2. Restaurer vers un environnement de test isolé (réseau sans accès à la production).
 3. Démarrer la VM restaurée et vérifier l'intégrité des données (contrôle applicatif, contrôle de
    cohérence de la base pour SolarisAid).
-4. Consigner le résultat dans un **procès-verbal de test de restauration** (date, VM testée, durée de
+4. Consigner le résultat dans un procès-verbal de test de restauration (date, VM testée, durée de
    restauration constatée, conformité au RTO cible, anomalies éventuelles).
 5. Archiver le procès-verbal dans GLPI (documentation technique, cf.
    [Lot I](../05-solutions/lot-i-gestion-parc-maintenance.md)).
 
-## 9. Étape 7 — Supervision
+## 9. Étape 7 : Supervision
 
-Les jobs de sauvegarde et de réplication sont supervisés via **PRTG** (sonde Veeam dédiée) et génèrent
+Les jobs de sauvegarde et de réplication sont supervisés via PRTG (sonde Veeam dédiée) et génèrent
 une alerte en cas d'échec ou de dépassement de la fenêtre de sauvegarde, conformément aux
 [éléments à surveiller](../07-migration/elements-a-surveiller.md) définis pour la phase post-migration.
 
@@ -128,5 +128,5 @@ une alerte en cas d'échec ou de dépassement de la fenêtre de sauvegarde, conf
 
 À l'issue de cette procédure, Solaris dispose d'un dispositif de sauvegarde conforme à la règle
 3-2-1-1, testé automatiquement chaque semaine (SureBackup) et manuellement chaque trimestre, avec une
-protection anti-rançongiciel effective (copie immuable) — élément validé lors de la recette (test **T04**,
+protection anti-rançongiciel effective (copie immuable), élément validé lors de la recette (test T04,
 cf. [Recette](../08-bilan-financier-recette/recette.md)).

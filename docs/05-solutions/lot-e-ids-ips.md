@@ -1,18 +1,18 @@
-# Lot E — Système de prévention d'intrusion (IDS/IPS)
+# Lot E : Système de prévention d'intrusion (IDS/IPS)
 
 ## Constats traités
 
-R5 (absence de segmentation/DMZ), C1 (absence de détection) — cf. audits
+R5 (absence de segmentation/DMZ), C1 (absence de détection), cf. audits
 [réseau](../04-audit-existant/audit-reseau.md) et [cybersécurité](../04-audit-existant/audit-cybersecurite.md).
 
 ## Solution proposée
 
-- Activation du module **IPS natif des pare-feu Fortinet FortiGate** (cf. [Lot A](lot-a-architecture-reseau.md))
+- Activation du module IPS natif des pare-feu Fortinet FortiGate (cf. [Lot A](lot-a-architecture-reseau.md))
   en coupure sur l'ensemble des flux inter-VLAN et sur les flux entrants/sortants Internet, sur les deux
   sites.
 - Signatures mises à jour automatiquement (FortiGuard), avec profils de protection renforcés sur le
   **VLAN 20 (métiers sensibles : SolarisAid, Oracle, plateformes)** et la DMZ.
-- Journaux IPS envoyés vers **Microsoft Sentinel** (cf. [SOC](cybersecurity-framework-soc.md)) pour
+- Journaux IPS envoyés vers Microsoft Sentinel (cf. [SOC](cybersecurity-framework-soc.md)) pour
   corrélation avec les événements EDR et identité.
 - Positionnement complémentaire d'une sonde de détection réseau (NDR) sur le cœur de réseau du siège
   pour la détection de mouvements latéraux, alimentant également le SIEM.

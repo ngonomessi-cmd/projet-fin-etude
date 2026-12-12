@@ -2,7 +2,7 @@
 
 ## Planning macro
 
-Le projet est planifié sur **26 semaines** (≈ 6 mois), du **5 janvier 2026** au **26 juin 2026**, réparties en
+Le projet est planifié sur 26 semaines (≈ 6 mois), du 5 janvier 2026 au 26 juin 2026, réparties en
 six phases séquencées avec chevauchement limité entre la fin de l'audit et le début de la conception.
 
 | Phase | Durée | Début | Fin |
@@ -61,5 +61,5 @@ Le déploiement (phase 5, 45 jours) concentre la charge la plus forte et le plus
 parallèle : les quatre ressources y sont mobilisées simultanément, avec un chevauchement volontaire
 entre le déploiement réseau/systèmes (dès le 30/03) et le déploiement cybersécurité (à partir du 20/04),
 ce dernier nécessitant que l'infrastructure cible soit en place. Cette charge concentrée constitue un point
-de vigilance identifié dans le [registre des risques](gestion-des-risques.md) (risque **P2** — indisponibilité
+de vigilance identifié dans le [registre des risques](gestion-des-risques.md) (risque P2, indisponibilité
 d'un membre clé de l'équipe).

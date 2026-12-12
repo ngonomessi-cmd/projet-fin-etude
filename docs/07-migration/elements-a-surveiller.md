@@ -1,7 +1,7 @@
 # Éléments à surveiller
 
 Au-delà de la période d'hypercare, les indicateurs suivants sont intégrés à la supervision continue
-(PRTG, GLPI, Microsoft Sentinel — cf. [Lot H](../05-solutions/lot-h-monitoring-ticketing.md)) et font
+(PRTG, GLPI, Microsoft Sentinel, cf. [Lot H](../05-solutions/lot-h-monitoring-ticketing.md)) et font
 l'objet d'un reporting régulier à la DSI de Solaris dans le cadre du
 [contrat de maintenance](../05-solutions/lot-i-gestion-parc-maintenance.md).
 

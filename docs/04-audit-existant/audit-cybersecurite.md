@@ -2,14 +2,14 @@
 
 ## 1. Contexte de l'audit
 
-Le traitement des déchets est une activité sensible : la directive européenne **NIS2** range la gestion
+Le traitement des déchets est une activité sensible : la directive européenne NIS2 range la gestion
 des déchets parmi les secteurs dont la cybersécurité doit être renforcée, et la plateforme radioactive
 manipule des informations dont la diffusion intéresse la sûreté et la sécurité nucléaires. Les menaces
 principales sont le rançongiciel (arrêt de la prise en charge des déchets, perte des registres de
 traçabilité), l'espionnage industriel (recherche et développement du tri sélectif, contrats clients) et
 l'hameçonnage ciblé (*spear phishing*). L'audit cybersécurité évalue le niveau de maturité de Solaris
 au regard de ces menaces et des exigences applicables (RGPD et CNIL, sûreté nucléaire, traçabilité des
-déchets dangereux, secret des affaires, NIS2), en s'appuyant sur les recommandations de l'**ANSSI**.
+déchets dangereux, secret des affaires, NIS2), en s'appuyant sur les recommandations de l'ANSSI.
 
 ## 2. Audit organisationnel et physique
 
@@ -46,9 +46,9 @@ largement sur des habitudes non documentées.
 | Partages non maîtrisés | Partages FTP temporaires réservés aux liens de secours, utilisés pour échanger des fichiers ; partage « sauvage » de Lyon ; fichiers conservés localement sur les smartphones et les postes, hors sauvegarde |
 | Conformité RGPD / CNIL | Pas de registre des traitements à jour, durées de conservation non définies, pas de procédure de notification des violations de données à la CNIL sous 72 h |
 
-## 4. Analyse de l'audit — niveau de maturité
+## 4. Analyse de l'audit : niveau de maturité
 
-Le niveau de maturité cybersécurité de Solaris est jugé **insuffisant** au regard de la confidentialité
+Le niveau de maturité cybersécurité de Solaris est jugé insuffisant au regard de la confidentialité
 extrême de ses données : absence de détection (pas de SOC/SIEM), absence de plan de continuité formalisé,
 authentification faible (pas de MFA), absence de gestion sécurisée des documents sensibles, usages
 parallèles (4G, FTP, partage « sauvage ») hors de tout contrôle. Comme le souligne le cahier des charges,

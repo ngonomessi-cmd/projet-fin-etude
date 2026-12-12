@@ -15,12 +15,12 @@
 
 ## Période d'hypercare
 
-Une période d'**hypercare de deux semaines** suit la mise en production généralisée : support renforcé
+Une période d'hypercare de deux semaines suit la mise en production généralisée : support renforcé
 (présence sur site des ingénieurs MOM-TECH), suivi quotidien des tickets GLPI, ajustement des règles de
 détection Sentinel pour réduire les faux positifs, et point quotidien avec la DSI de Solaris.
 
 ## Validation formelle
 
-L'ensemble de ces tests alimente le **cahier de tests** et donne lieu au **procès-verbal de recette**
+L'ensemble de ces tests alimente le cahier de tests et donne lieu au procès-verbal de recette
 (cf. [Recette](../08-bilan-financier-recette/recette.md)), condition de la validation contractuelle du
 projet par Solaris.

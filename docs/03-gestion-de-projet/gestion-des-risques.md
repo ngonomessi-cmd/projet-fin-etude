@@ -1,8 +1,8 @@
 # Gestion des risques projet
 
-> À ne pas confondre avec les constats de l'[audit de l'existant](../04-audit-existant/conclusion-audit.md),
-> qui portent sur l'état du SI de Solaris. Cette section couvre les **risques liés à la conduite du
-> projet** lui-même (délais, ressources, budget, conduite du changement, réglementation).
+À ne pas confondre avec les constats de l'[audit de l'existant](../04-audit-existant/conclusion-audit.md),
+qui portent sur l'état du SI de Solaris. Cette section couvre les risques liés à la conduite du
+projet lui-même (délais, ressources, budget, conduite du changement, réglementation).
 
 ## Échelle d'évaluation
 
@@ -37,8 +37,8 @@ Criticité = Impact × Probabilité (sur 25).
 
 ## Priorisation
 
-Trois risques dépassent le seuil de criticité 12 avant mitigation (**P4**, **P5**, **P1**) et concentrent
-l'attention du COPIL en début de projet. Le risque **P5** (incompatibilité de SolarisAid), le plus critique du
+Trois risques dépassent le seuil de criticité 12 avant mitigation (P4, P5, P1) et concentrent
+l'attention du COPIL en début de projet. Le risque P5 (incompatibilité de SolarisAid), le plus critique du
 registre, justifie la mise en place systématique d'un environnement de test isolé avant toute migration en
-production — cohérent avec les [étapes de pré-migration](../07-migration/pre-migration.md) détaillées
+production, cohérent avec les [étapes de pré-migration](../07-migration/pre-migration.md) détaillées
 plus loin dans le dossier.

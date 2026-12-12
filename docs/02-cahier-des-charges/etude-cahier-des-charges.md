@@ -1,8 +1,8 @@
 # Étude du cahier des charges et évaluation du besoin
 
-> Analyse du [cahier des charges Solaris](cahier-des-charges-solaris.md) par MOM-TECH, préalable à
-> toute proposition de solution. Cette étude structure les besoins exprimés par domaine, formalise les
-> contraintes à respecter et fixe la méthode d'audit qui sera mise en œuvre (cf. [audit de l'existant](../04-audit-existant/)).
+Analyse du [cahier des charges Solaris](cahier-des-charges-solaris.md) par MOM-TECH, préalable à
+toute proposition de solution. Cette étude structure les besoins exprimés par domaine, formalise les
+contraintes à respecter et fixe la méthode d'audit qui sera mise en œuvre (cf. [audit de l'existant](../04-audit-existant/)).
 
 ## 1. Synthèse des objectifs du projet
 
@@ -51,7 +51,7 @@ l'audit devra confirmer.
 - Inventorier, documenter puis rationaliser les serveurs (une dizaine de serveurs rack, anciens serveurs
   de Lyon, serveur d'impression, serveur de fax).
 - Unifier le déploiement des postes PC et Mac, en tenant compte des outils Apple et Adobe de création.
-- Garantir la continuité de **SolarisAid** (intranet et CRM) et des applications de gestion sur Oracle
+- Garantir la continuité de SolarisAid (intranet et CRM) et des applications de gestion sur Oracle
   (gestion des clients, finance, demandes, plannings, paye).
 
 ### 3.3 Besoins en cybersécurité
@@ -61,7 +61,7 @@ l'audit devra confirmer.
 - Gérer les identités et les accès avec une authentification forte.
 - Détecter et traiter les incidents : SOC, SIEM, antivirus centralisé, prévention d'intrusion.
 - Formaliser la politique de sécurité, le plan de gestion de crise cyber et le PRA/PCA.
-- Réaliser un **audit de sécurité après la mise en place de l'infrastructure** (exigence du cahier des
+- Réaliser un audit de sécurité après la mise en place de l'infrastructure (exigence du cahier des
   charges).
 
 ## 4. Contraintes identifiées
@@ -88,15 +88,15 @@ parallèle par les deux sous-équipes projet :
 3. **Audit cybersécurité** (transverse) : politiques de sécurité, accès, exposition, conformité, selon le
    chapitre 5 du cahier des charges.
 
-Chaque volet suit la même méthode en quatre étapes : **inventaire exhaustif** → **entretiens avec les
-parties prenantes** (DSI, direction QSE, responsables de plateforme, utilisateurs représentatifs des
-deux sites) → **analyse des écarts** par rapport aux exigences du cahier des charges → **restitution
-structurée** (constats, risques, recommandations).
+Chaque volet suit la même méthode en quatre étapes : inventaire exhaustif → entretiens avec les
+parties prenantes (DSI, direction QSE, responsables de plateforme, utilisateurs représentatifs des
+deux sites) → analyse des écarts par rapport aux exigences du cahier des charges → restitution
+structurée (constats, risques, recommandations).
 
 ## 6. Résultats attendus, délais et évaluation
 
 - **Résultats attendus** : diagnostic global, architecture cible justifiée, plan de migration sans arrêt
-  total de service, description des coûts, des délais et des **gains de performance** (productivité,
+  total de service, description des coûts, des délais et des gains de performance (productivité,
   délais réduits ou dysfonctionnements supprimés, conformément au §3.1 du cahier des charges).
 - **Délais** : planning détaillé dans le diagramme de Gantt (cf. [gestion de projet](../03-gestion-de-projet/)).
 - **Évaluation** : recette contractuelle lot par lot (cf. [Recette](../08-bilan-financier-recette/)),

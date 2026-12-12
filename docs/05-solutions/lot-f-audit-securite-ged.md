@@ -1,9 +1,9 @@
-# Lot F — Audit de sécurité (et gestion électronique de documents sécurisée)
+# Lot F : Audit de sécurité (et gestion électronique de documents sécurisée)
 
 ## Constats traités
 
 C2 (absence de MFA), C5 (documents sensibles non classifiés, absence de GED), C6 (absence de PSSI
-formalisée), C8 (absence de gestion des comptes à privilèges) — cf.
+formalisée), C8 (absence de gestion des comptes à privilèges), cf.
 [audit cybersécurité](../04-audit-existant/audit-cybersecurite.md).
 
 ## 1. Méthodologie d'audit de sécurité continue
@@ -15,8 +15,8 @@ cycle d'audit récurrent, conforme à la démarche d'amélioration continue ITIL
 - tests d'intrusion (pentest) externes annuels, réalisés par un prestataire indépendant, conformément
   aux recommandations ANSSI ;
 - revue trimestrielle des droits d'accès (comptes dormants, privilèges excessifs) ;
-- rédaction/mise à jour de la **Politique de Sécurité du Système d'Information (PSSI)**, diffusée et
-  signée par l'ensemble des collaborateurs — corrige **C6**.
+- rédaction/mise à jour de la Politique de Sécurité du Système d'Information (PSSI), diffusée et
+  signée par l'ensemble des collaborateurs, corrige C6.
 
 ## 2. Gestion électronique de documents (GED) sécurisée
 
@@ -25,21 +25,21 @@ cycle d'audit récurrent, conforme à la démarche d'amélioration continue ITIL
 L'audit a révélé que les documents sensibles de Solaris (dossiers de la plateforme radioactive,
 bordereaux de suivi des déchets dangereux, contrats avec les établissements de santé, rapports de
 recherche et développement) sont stockés sur un serveur de fichiers classique, sans classification ni
-traçabilité des accès (constat **C5**), et que les obligations de la CNIL ne sont pas tenues (constat
+traçabilité des accès (constat C5), et que les obligations de la CNIL ne sont pas tenues (constat
 **C10**). Ces lacunes exposent l'entreprise à une fuite d'informations intéressant la sûreté nucléaire
 ou le secret des affaires, et aux sanctions de la CNIL.
 
 ### Solution retenue : une GED sécurisée réalisée par MOM-TECH
 
-MOM-TECH réalise et déploie une **GED sécurisée dédiée**, construite avec des outils libres (application web
-Next.js, base PostgreSQL). Elle ne se limite pas au stockage : elle permet de **créer et de faire vivre les
-documents dans la plateforme**, avec des règles de sécurité appliquées par la base de données elle-même.
-Le détail de la réalisation est présenté au chapitre « Lot F (suite) — La GED sécurisée réalisée par
+MOM-TECH réalise et déploie une GED sécurisée dédiée, construite avec des outils libres (application web
+Next.js, base PostgreSQL). Elle ne se limite pas au stockage : elle permet de créer et de faire vivre les
+documents dans la plateforme, avec des règles de sécurité appliquées par la base de données elle-même.
+Le détail de la réalisation est présenté au chapitre « Lot F (suite), La GED sécurisée réalisée par
 MOM-TECH ».
 
-- **Ateliers documentaires intégrés** : rédaction en ligne de documents texte (type **Word**), de tableurs (type **Excel**) et de
-  présentations (type **PowerPoint**), à partir de modèles bilingues (français / anglais), avec export au format
-  natif (.docx, .xlsx, .pptx) et en **PDF**. Les documents sont créés dans la GED : ils naissent classés,
+- **Ateliers documentaires intégrés** : rédaction en ligne de documents texte (type Word), de tableurs (type Excel) et de
+  présentations (type PowerPoint), à partir de modèles bilingues (français / anglais), avec export au format
+  natif (.docx, .xlsx, .pptx) et en PDF. Les documents sont créés dans la GED : ils naissent classés,
   référencés et tracés, sans passer par un poste de travail ni par un partage de fichiers.
 - **Classification des documents** par niveau de confidentialité (public interne / restreint /
   confidentiel), appliquée par la base de données ;
@@ -49,10 +49,10 @@ MOM-TECH ».
   publication) ;
 - **Journal d'audit immuable**, consultable par les auditeurs internes, qu'aucun profil ne peut modifier ;
 - **Authentification forte** : double authentification obligatoire (TOTP), imposée par la base ;
-- **Signature numérique du Directeur Général** (QR code, page publique de vérification) et **archivage
-  scellé** (empreinte SHA-256, lecture seule définitive) ;
+- **Signature numérique du Directeur Général** (QR code, page publique de vérification) et archivage
+  scellé (empreinte SHA-256, lecture seule définitive) ;
 - **Chiffrement en transit** (HTTPS) et fichiers servis par des adresses signées de courte durée ;
-- **Messagerie interne** et **service du courrier physique** rattachés à la même plateforme.
+- **Messagerie interne** et service du courrier physique rattachés à la même plateforme.
 
 ### Compléments apportés par le socle Microsoft 365 E5
 
@@ -60,15 +60,15 @@ La GED ne remplace pas le socle Microsoft 365 du [Lot C](lot-c-office365-entra-i
 compléments là où ils sont déjà licenciés.
 
 - **Microsoft Purview DLP** : blocage ou alerte en cas de tentative d'envoi externe d'un document classé
-  confidentiel par la **messagerie**, Teams ou OneDrive (la GED, elle, ne transmet aucun document à
+  confidentiel par la messagerie, Teams ou OneDrive (la GED, elle, ne transmet aucun document à
   l'extérieur sans action explicite d'un agent habilité) ;
 - **Microsoft Entra Privileged Identity Management (PIM)**, ci-dessous, pour les comptes à privilèges.
 
 ### Gestion des comptes à privilèges (PAM)
 
-Mise en place de **Microsoft Entra Privileged Identity Management (PIM)** : élévation de privilèges
+Mise en place de Microsoft Entra Privileged Identity Management (PIM) : élévation de privilèges
 temporaire et justifiée pour les comptes administrateurs (réseau, systèmes, sécurité), avec approbation
-et journalisation systématiques — corrige **C8**. Dans la GED, le rôle d'administrateur est lui aussi
+et journalisation systématiques, corrige C8. Dans la GED, le rôle d'administrateur est lui aussi
 tracé dans le journal d'audit, et aucun agent ne peut s'attribuer un rôle.
 
 ## Justification
@@ -85,9 +85,10 @@ Pourquoi une GED dédiée plutôt qu'un espace SharePoint :
 - SharePoint Online / OneDrive restent disponibles pour la collaboration courante (Lot C), sans porter les
   documents classés.
 
-Contrepartie assumée : MOM-TECH assure l'exploitation et les évolutions de cette plateforme dans le cadre du
-[contrat de maintenance](../08-bilan-financier-recette/contrat-maintenance.md). Son hébergement (cluster de
-virtualisation du [Lot G](lot-g-pra-pca.md) ou cloud) est une décision de la DSI et de la direction QSE de Solaris.
+En contrepartie, MOM-TECH assure l'exploitation et les évolutions de cette plateforme dans le cadre du
+[contrat de maintenance](../08-bilan-financier-recette/contrat-maintenance.md). En production, la GED est
+hébergée sur le cluster de virtualisation du [Lot G](lot-g-pra-pca.md), dans les locaux de Solaris, ce qui
+garde les documents sensibles sur ses propres sites.
 
 ## Bénéfices attendus
 

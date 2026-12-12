@@ -1,13 +1,13 @@
-# Lot D — Solution antivirus centralisée (EDR/XDR)
+# Lot D : Solution antivirus centralisée (EDR/XDR)
 
 ## Constat traité
 
-C4 (absence d'EDR/XDR centralisé, antivirus géré poste par poste) — cf.
+C4 (absence d'EDR/XDR centralisé, antivirus géré poste par poste), cf.
 [audit cybersécurité](../04-audit-existant/audit-cybersecurite.md).
 
 ## Solution proposée
 
-Déploiement de **Microsoft Defender for Endpoint (Plan 2)**, inclus dans les licences Microsoft 365 E5
+Déploiement de Microsoft Defender for Endpoint (Plan 2), inclus dans les licences Microsoft 365 E5
 attribuées au [Lot C](lot-c-office365-entra-id.md), sur l'ensemble des postes clients (légers et lourds) et
 des serveurs Windows :
 
@@ -22,9 +22,9 @@ des serveurs Windows :
 ## Justification
 
 L'intégration native avec l'identité Entra ID et le SIEM Sentinel permet de corréler automatiquement une
-alerte EDR avec un événement d'authentification suspect — une capacité de détection croisée qui
+alerte EDR avec un événement d'authentification suspect, une capacité de détection croisée qui
 s'inscrit dans l'approche IA de MOM-TECH (détection d'anomalies comportementales) et répond
-directement au constat **C1** (absence de SOC) traité par ailleurs.
+directement au constat C1 (absence de SOC) traité par ailleurs.
 
 ## Bénéfices attendus
 

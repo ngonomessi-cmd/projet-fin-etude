@@ -1,14 +1,14 @@
-# Lot B — Déploiement des postes clients : client léger / client lourd
+# Lot B : Déploiement des postes clients : client léger / client lourd
 
 ## Constats traités
 
 S5 (Windows 8 obsolète, navigateurs non sécurisés), S10 (parc PC/Mac hétérogène, compatibilité jamais
-testée), S11 (serveur d'impression unique) — cf.
+testée), S11 (serveur d'impression unique), cf.
 [audit systèmes](../04-audit-existant/audit-systemes.md).
 
 ## Solution proposée
 
-Une approche **mixte client léger / client lourd**, selon le profil d'usage :
+Une approche mixte client léger / client lourd, selon le profil d'usage :
 
 | Profil | Population | Solution |
 |---|---|---|
@@ -16,12 +16,12 @@ Une approche **mixte client léger / client lourd**, selon le profil d'usage :
 | Fonctions support, commerciaux, équipes de terrain, direction, informatique | ≈ 320 postes | **Client lourd** Windows 11 Entreprise, chiffrement BitLocker |
 | Création graphique et vidéo (communication, marketing) | ≈ 60 postes | **Mac** récents gérés par Intune, chiffrement FileVault, Adobe Creative Cloud à la place d'Adobe CS3 |
 
-- Image système standardisée, déployée via **Microsoft Intune / MDT** (cf. [Lot J](lot-j-deploiements-mises-a-jour.md)).
-- Suite bureautique unifiée : **Microsoft 365 Apps** (cf. [Lot C](lot-c-office365-entra-id.md)).
+- Image système standardisée, déployée via Microsoft Intune / MDT (cf. [Lot J](lot-j-deploiements-mises-a-jour.md)).
+- Suite bureautique unifiée : Microsoft 365 Apps (cf. [Lot C](lot-c-office365-entra-id.md)).
 - Navigateur unique et à jour (Microsoft Edge, mises à jour automatiques).
 - Postes clients légers administrés depuis le datacenter (cluster VMware, cf. [Lot 3](lots-complementaires.md#lot-3--virtualisation)) :
   aucune information persistée sur le poste physique, ce qui réduit fortement le risque en cas de vol ou
-  de perte — essentiel pour les données de la plateforme radioactive.
+  de perte, essentiel pour les données de la plateforme radioactive.
 - **Compatibilité testée avant tout déploiement**, pour ne pas reproduire l'échec de 2018 : inventaire
   des applications de chaque service, tests sur un pilote de 30 utilisateurs (dont ceux qui avaient
   demandé le retour à leur ancien poste), validation par le service avant généralisation
@@ -29,7 +29,7 @@ Une approche **mixte client léger / client lourd**, selon le profil d'usage :
   réévalués : ceux qui supportent Windows 11 sont réemployés.
 - **Impression gérée** : le serveur d'impression unique devient une machine virtuelle redondée sur le
   cluster ([Lot 3](lots-complementaires.md#lot-3--virtualisation)), qui conserve l'application
-  propriétaire des impressions en quantité ; la bureautique passe par **Microsoft Universal Print**
+  propriétaire des impressions en quantité ; la bureautique passe par Microsoft Universal Print
   (inclus dans Microsoft 365), avec impression sécurisée libérée au badge et recto verso par défaut.
 
 ## Justification
