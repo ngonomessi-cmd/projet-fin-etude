@@ -599,8 +599,8 @@ anime(s, [pic] + blocs + [b])
 
 # ---------------------------------------------------------------- 16. Démonstration
 s = slide("Démonstration", 4, "demo", presente=True)
-parcours = [("Parcours 1 · un document", "Rita, rédactrice → Victor, validateur",
-             [("file-text", "Dépôt pour\nvérification"), ("circle-check", "Validation\npar le validateur"), ("history", "Trace dans\nle journal d'audit")]),
+parcours = [("Parcours 1 · un document", "Rita → Victor → Marc, Directeur général",
+             [("file-text", "Dépôt pour\nvérification"), ("circle-check", "Validation\npar le validateur"), ("pen-tool", "Signature du DG,\nQR code vérifiable")]),
             ("Parcours 2 · un courrier arrivé", "Camille, agent du courrier",
              [("mail", "Enregistrement\nsans ouvrir le pli"), ("file-text", "Numéro ARR-2026-…\net récépissé PDF"), ("history", "Remise tracée\ndans le journal")])]
 blocs = []
@@ -622,7 +622,7 @@ g = groupe(s)
 rect(g, 6.27, 3.6, 0.8, 0.36, fill=GOLD, shape=MSO_SHAPE.ROUNDED_RECTANGLE, rayon=0.5)
 text(g, 6.27, 3.6, 0.8, 0.36, "ou", size=14, bold=True, color=WHITE, align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
 blocs.insert(1, g)
-blocs.append(bandeau(s, 6.1, "En direct : connexion avec double authentification · référence et statut posés par la base · chaque action inscrite au journal", nom_icone="scan-eye", size=15, h=0.65))
+blocs.append(bandeau(s, 6.1, "En direct : double authentification · référence posée par la base · PDF signé vérifiable par QR code · journal d'audit", nom_icone="scan-eye", size=15, h=0.65))
 anime(s, blocs)
 
 # ================================================================ Partie 5

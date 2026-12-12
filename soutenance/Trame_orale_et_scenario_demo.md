@@ -11,9 +11,9 @@ title: "Soutenance Solaris — Trame orale, scénario de démonstration et quest
 | Actions réalisées (gestion de projet, audit, solutions, architecture, migration) | 7 min | 9 à 13 |
 | **Maquette Cisco Packet Tracer** (présentation, puis tests en direct ou captures) | **4 à 6 min** | 14 et 15 |
 | Focus GED sécurisée (présentation) | 3 min | 16 à 19 |
-| **Démonstration de la GED** (un seul parcours) | **3 à 4 min** | 20 |
+| **Démonstration de la GED** (un seul parcours) | **4 à 5 min** | 20 |
 | Synthèse (bilan, recette, conclusion) | 4 min | 21 à 25 |
-| **Total** | **≈ 26 à 29 min** (dont 7 à 10 min de démonstrations) | |
+| **Total** | **≈ 27 à 30 min** (dont 8 à 11 min de démonstrations) | |
 
 Le plan suit celui attendu à la soutenance : entreprise et acteurs, éléments clés du cahier des charges, actions réalisées (aspects techniques et méthodologiques), synthèse et conclusion. **Adaptez les durées** à celles annoncées par votre jury. Si la présentation doit être plus courte : la démonstration de la GED se limite au dépôt et à la validation (§ 4.2), sans le journal, et la maquette Packet Tracer à un seul test (la bascule HSRP, PT11).
 
@@ -56,19 +56,18 @@ Les mêmes textes figurent dans les notes du fichier PowerPoint (mode présentat
 | 17 | Lot F : une GED réalisée par MOM-TECH, avec ateliers Word/Excel/PowerPoint intégrés | « Les agents créent leurs documents directement dans la GED : ils naissent classés, référencés et tracés. Microsoft 365 reste le socle des postes et de l'identité. » |
 | 18 | La sécurité est dans la base, pas dans le code | « Même si l'application avait un défaut, la base refuserait l'accès. » |
 | 19 | Preuve en situation : un rédacteur refusé | « Voici le site déployé : un rédacteur force l'adresse d'administration. Refus à trois niveaux : menu, page, et surtout la base. » |
-| 20 | Démonstration : un seul parcours, au choix | « Démonstration courte : un document déposé puis validé, ou un courrier arrivé enregistré. À chaque fois, la base pose la référence et le journal garde la trace. » |
+| 20 | Démonstration : un seul parcours, au choix | « Démonstration courte : un document déposé, validé puis signé par le Directeur général, ou un courrier arrivé enregistré. La base pose la référence, le QR code prouve la signature, le journal garde la trace. » |
 | 21 | Intercalaire : Partie 5, la synthèse | « Pour finir, la synthèse. » |
 | 22 | ≈ 5,0 M€ d'investissement, ≈ 1,6 M€/an, ≈ 13 % du budget | « Le coût récurrent laisse de la marge sur le budget de 12 M€, et on rend environ 28 700 heures de travail par an. » |
 | 23 | Recette : tous les tests de l'extrait sont conformes | « Chaque exigence critique a un test et un résultat attendu. » |
 | 24 | Objectifs atteints, perspectives | « 21 constats critiques traités, aucun arrêt de service. Prochaines étapes : l'IA pour anticiper les pics de crise, un cloud souverain. » |
 | 25 | Remerciements | « Nous sommes à votre disposition pour vos questions. » |
 
-# 4. Scénario de démonstration (3 à 4 minutes)
+# 4. Scénario de démonstration (4 à 5 minutes)
 
 La démonstration est volontairement courte pour ne pas allonger la soutenance : **un seul parcours**, choisi
-selon le temps restant. La signature, la vérification publique par QR code et l'archivage scellé ne sont pas
-montrés en direct ; ils sont décrits dans le dossier (partie 5, Lot F) et peuvent être évoqués pendant les
-questions.
+selon le temps restant. L'archivage scellé n'est pas montré en direct ; il est décrit dans le dossier
+(partie 5, Lot F) et peut être évoqué pendant les questions.
 
 ## 4.1 Comptes à préparer
 
@@ -79,19 +78,22 @@ déjà connecté.
 | Personnage | Rôle de la plateforme | Département | Parcours |
 |---|---|---|---|
 | Rita, rédactrice | `redacteur` | Finance | 1 : dépose le document |
-| Victor, validateur | `validateur` | Finance | 1 : valide le document |
+| Victor, validateur | `validateur` | Finance | 1 : valide et publie le document |
+| Marc, Directeur général | `administrateur`, titulaire de la signature | Direction générale | 1 : signe le document (signature enregistrée la veille, page Signatures) |
 | Camille, agent du courrier | `redacteur` + rôle courrier « agent » | Finance | 2 : enregistre le courrier arrivé |
 | Aude, auditrice | `auditeur` | Audit | 1 et 2 : montre le journal (facultatif) |
 
 ## 4.2 Déroulé
 
-**Parcours 1 — un document (3 min)**
+**Parcours 1 — un document déposé, validé puis signé (4 min)**
 
 | # | Qui | Action | Ce que le jury doit voir | Durée |
 |---:|---|---|---|---:|
 | 1 | Rita | Ouvrir « Mes brouillons », la fiche d'un document préparé à l'avance, cliquer « Déposer pour vérification » | Le statut passe à « En vérification » ; la référence `SOL-2026-…` est attribuée par la base (après la migration 0036) | 1 min |
-| 2 | Victor | Saisir un commentaire, cliquer « Valider » | Seul le validateur du département peut valider ; le statut change | 1 min |
-| 3 | Aude (facultatif) | Ouvrir le **Journal d'audit** | Le dépôt et la validation sont inscrits ; aucune action de suppression n'existe | 1 min |
+| 2 | Victor | Saisir un commentaire, cliquer « Valider », puis « Publier » | Seul le validateur du département peut valider ; le statut change | 1 min |
+| 3 | Marc | Fiche du document publié : **Signer en qualité de** « Le Directeur Général », saisir un nouveau code Authenticator, **Signer le document** | Le PDF signé porte un bloc de signature et un QR code ; le code est redemandé au moment de signer | 1 min |
+| 4 | Marc, ou un téléphone | **Page de vérification ↗**, ou scanner le QR code | « Signature authentique », sans compte et sans afficher le contenu | 0,5 min |
+| 5 | Aude (facultatif) | Ouvrir le **Journal d'audit** | Le dépôt, la validation et la signature sont inscrits ; aucune action de suppression n'existe | 0,5 min |
 
 **Parcours 2 — un courrier arrivé (3 min)**
 
