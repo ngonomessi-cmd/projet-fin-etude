@@ -4,6 +4,7 @@ import { NavBar } from "@/components/NavBar";
 import type { EntreeAudit } from "@/lib/types";
 import { libelleAction } from "@/lib/labels";
 import { traductionServeur } from "@/lib/i18n/serveur";
+import { chargerNomsAudit, resumerDetails } from "@/lib/audit";
 
 export default async function PageAudit() {
   const supabase = await creerClientServeur();
@@ -18,6 +19,14 @@ export default async function PageAudit() {
     .order("created_at", { ascending: false })
     .limit(200);
   const entrees = (data ?? []) as EntreeAudit[];
+  const noms = await chargerNomsAudit(supabase, entrees);
+  // Référence des documents cités (seulement ceux que l'agent a le droit de lire).
+  const idsDocuments = [...new Set(entrees.map((e) => e.document_id).filter((x): x is string => Boolean(x)))];
+  const references: Record<string, string> = {};
+  if (idsDocuments.length > 0) {
+    const { data: docs } = await supabase.from("documents").select("id, reference").in("id", idsDocuments);
+    for (const d of (docs ?? []) as { id: string; reference: string | null }[]) if (d.reference) references[d.id] = d.reference;
+  }
 
   return (
     <div className="flex min-h-screen flex-col lg:flex-row">
@@ -38,11 +47,12 @@ export default async function PageAudit() {
             </p>
           ) : (
             <div className="overflow-x-auto rounded-lg border border-paper-200 bg-white shadow-sm">
-              <table className="tableau-empilable w-full min-w-[640px] text-sm">
+              <table className="tableau-empilable w-full min-w-[760px] text-sm">
                 <thead className="bg-paper-50 text-left text-paper-muted">
                   <tr>
                     <th className="px-4 py-2.5 font-medium">Date</th>
                     <th className="px-4 py-2.5 font-medium">Action</th>
+                    <th className="px-4 py-2.5 font-medium">{t("Par", "By")}</th>
                     <th className="px-4 py-2.5 font-medium">Document</th>
                     <th className="px-4 py-2.5 font-medium">{t("Détails", "Details")}</th>
                   </tr>
@@ -53,18 +63,19 @@ export default async function PageAudit() {
                       <td className="px-4 py-2.5 whitespace-nowrap text-paper-muted">
                         {new Date(entree.created_at).toLocaleString(dl)}
                       </td>
-                      <td data-label="Action" className="px-4 py-2.5 font-medium text-[#1c2029]">{langue === "en" ? libelleAction(entree.action, langue) : entree.action}</td>
+                      <td data-label="Action" className="px-4 py-2.5 font-medium text-[#1c2029]">{libelleAction(entree.action, langue)}</td>
+                      <td data-label={t("Par", "By")} className="px-4 py-2.5 text-paper-muted">{noms[entree.acteur_id] ?? "—"}</td>
                       <td data-label="Document" className="px-4 py-2.5">
                         {entree.document_id ? (
                           <Link href={`/documents/${entree.document_id}`} className="text-gold-600 hover:underline">
-                            {t("Voir le document", "View document")}
+                            {references[entree.document_id] ?? t("Voir le document", "View document")}
                           </Link>
                         ) : (
                           <span className="text-paper-soft">—</span>
                         )}
                       </td>
-                      <td data-label={t("Détails", "Details")} className="break-all px-4 py-2.5 text-paper-muted">
-                        {JSON.stringify(entree.details)}
+                      <td data-label={t("Détails", "Details")} className="px-4 py-2.5 text-paper-muted">
+                        {resumerDetails(entree.action, entree.details, langue, noms) || "—"}
                       </td>
                     </tr>
                   ))}
