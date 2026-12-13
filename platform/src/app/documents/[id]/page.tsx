@@ -7,6 +7,7 @@ import { COULEUR_CLASSIFICATION, ROLES_PRODUCTEURS, libelleAction, libelleNature
 import { LABEL_FORMAT_COURT, libelleFormat } from "@/lib/atelier/contenus";
 import { traducteurDepartements, traductionServeur } from "@/lib/i18n/serveur";
 import { COURRIER_ACTIF } from "@/lib/organisation";
+import { chargerNomsAudit, resumerDetails } from "@/lib/audit";
 import type { Document, EntreeAudit, PartageDocument, Profil } from "@/lib/types";
 import { BoutonsTransition } from "./BoutonsTransition";
 import { PanneauPartage, type ConversationPubliable, type PersonneContactable } from "./PanneauPartage";
@@ -52,6 +53,7 @@ export default async function PageDetailDocument({ params }: { params: Promise<{
     supabase.rpc("partage_avec_moi", { p_document_id: id, p_edition: true }),
   ]);
   const audit = (auditData ?? []) as EntreeAudit[];
+  const nomsAudit = await chargerNomsAudit(supabase, audit);
   const partages = (partagesData ?? []) as PartageDocument[];
 
   const estProprietaire = document.owner_id === user!.id;
@@ -390,16 +392,19 @@ export default async function PageDetailDocument({ params }: { params: Promise<{
               <p className="text-sm text-paper-soft">{t("Aucune entrée d'audit visible pour votre rôle.", "No audit entries visible for your role.")}</p>
             ) : (
               <ul className="space-y-1 rounded-lg border border-paper-200 bg-white p-3 text-sm shadow-sm">
-                {audit.map((entree) => (
-                  <li key={entree.id} className="text-paper-muted">
-                    <span className="text-paper-soft">{new Date(entree.created_at).toLocaleString(dl)}</span>
-                    {" — "}
-                    {libelleAction(entree.action, langue)}
-                    {entree.details && Object.keys(entree.details).length > 0 && (
-                      <span className="break-all text-paper-soft"> ({JSON.stringify(entree.details)})</span>
-                    )}
-                  </li>
-                ))}
+                {audit.map((entree) => {
+                  const resume = resumerDetails(entree.action, entree.details, langue, nomsAudit);
+                  const auteur = nomsAudit[entree.acteur_id];
+                  return (
+                    <li key={entree.id} className="text-paper-muted">
+                      <span className="text-paper-soft">{new Date(entree.created_at).toLocaleString(dl)}</span>
+                      {" · "}
+                      <span className="font-medium text-[#1c2029]">{libelleAction(entree.action, langue)}</span>
+                      {resume && <span>{" : "}{resume}</span>}
+                      {auteur && <span className="text-paper-soft">{" · "}{t("par", "by")} {auteur}</span>}
+                    </li>
+                  );
+                })}
               </ul>
             )}
           </section>

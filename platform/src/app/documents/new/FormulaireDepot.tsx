@@ -36,7 +36,7 @@ export function FormulaireDepot() {
           <option value="" disabled>
             {t("Choisir un niveau de confidentialité…", "Choose a confidentiality level…")}
           </option>
-          <option value="public_interne">{t("Public interne", "Internal public")}</option>
+          <option value="public_interne">{t("Interne", "Internal")}</option>
           <option value="restreint">{t("Restreint", "Restricted")}</option>
           <option value="confidentiel">{t("Confidentiel", "Confidential")}</option>
         </select>

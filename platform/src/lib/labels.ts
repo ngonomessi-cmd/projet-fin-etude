@@ -32,7 +32,7 @@ export const DESCRIPTION_ROLE: Record<RoleUtilisateur, string> = {
 };
 
 export const LABEL_CLASSIFICATION: Record<ClassificationDocument, string> = {
-  public_interne: "Public interne",
+  public_interne: "Interne",
   restreint: "Restreint",
   confidentiel: "Confidentiel",
 };
@@ -179,7 +179,7 @@ const DESCRIPTION_ROLE_EN: Record<RoleUtilisateur, string> = {
 };
 
 const LABEL_CLASSIFICATION_EN: Record<ClassificationDocument, string> = {
-  public_interne: "Internal public",
+  public_interne: "Internal",
   restreint: "Restricted",
   confidentiel: "Confidential",
 };
