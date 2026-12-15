@@ -8,3 +8,4 @@
 - `Renommage_Solaris_Packet_Tracer.docx` / `.md` — commandes à taper dans la maquette Packet Tracer pour remplacer KHS Bank par Solaris (bannières, domaine, VLAN 20, noms des postes, SSID).
 - `Textes_moderateur_et_phrases_cles.docx` / `.md` — ouverture et clôture par le modérateur, passages de parole, phrases clés par thème, conduite de la séance de questions.
 - `Preparation_gestion_de_projet.docx` / `.md` — partie gestion de projet de Julien Joël : essentiel à retenir avec les pages du dossier, définitions, questions probables du jury et réponses, points faibles à connaître.
+- `Fiche_questions_cles.docx` / `.md` — réponses orales aux questions clés : RSE, PRA et PCA, RPO et RTO, SOC et SOC hybride, audit et outils d'audit, sauvegarde immuable.
